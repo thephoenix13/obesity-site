@@ -305,7 +305,8 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
   <!-- Gallery column -->
   <div class="gallery">
     <div class="gallery-main" id="main-img">
-      <span style="font-size:110px;position:relative;z-index:1">🥛</span>
+      <img id="main-product-img" src="" alt="" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none">
+      <span id="main-product-emoji" style="font-size:110px;position:relative;z-index:1">🥛</span>
       <span class="bg-emoji">🥛</span>
     </div>
     <div class="gallery-thumbs">
@@ -768,9 +769,20 @@ function switchTab(btn,panel){
       } else {
         priceEl.textContent = 'Price on request';
       }
-      // Emoji gallery
+      // Product image / emoji gallery
       var e = p.categoryEmoji;
-      document.getElementById('main-img').querySelector('span:first-child').textContent = e;
+      var mainImg = document.getElementById('main-product-img');
+      var mainEmoji = document.getElementById('main-product-emoji');
+      if (p.image) {
+        mainImg.src = p.image;
+        mainImg.alt = p.name;
+        mainImg.style.display = 'block';
+        mainEmoji.style.display = 'none';
+      } else {
+        mainImg.style.display = 'none';
+        mainEmoji.style.display = '';
+        mainEmoji.textContent = e;
+      }
       document.getElementById('main-img').querySelector('.bg-emoji').textContent = e;
       document.querySelectorAll('.thumb').forEach(function(t){t.textContent=e;});
       // Breadcrumb

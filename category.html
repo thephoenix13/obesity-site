@@ -464,7 +464,9 @@ function cardHtml(p) {
   return '<div class="product-card" data-id="' + p.id + '" data-price="' + (p.price||0) + '" data-rating="' + p.rating + '" data-subcat="' + p.subcategory + '">' +
     badgeHtml +
     '<button class="card-wishlist" aria-label="Wishlist">🤍</button>' +
-    '<a href="product.html#' + p.id + '" class="card-img"><span>' + p.categoryEmoji + '</span><span class="emoji-bg">' + p.categoryEmoji + '</span></a>' +
+    (p.image
+      ? '<a href="product.html#' + p.id + '" class="card-img"><img src="' + p.image + '" alt="' + p.name + '" loading="lazy" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"></a>'
+      : '<a href="product.html#' + p.id + '" class="card-img"><span>' + p.categoryEmoji + '</span><span class="emoji-bg">' + p.categoryEmoji + '</span></a>') +
     '<div class="card-body">' +
       '<div class="card-category">' + p.subcategory + '</div>' +
       '<a href="product.html#' + p.id + '" class="card-name">' + p.name + '</a>' +
