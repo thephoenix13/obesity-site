@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="ObeWell — India's first dedicated obesity wellness store. Science-backed products for protein, monitoring, fitness, and mindset.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ObeWell | India's Obesity Wellness Store">
+<meta property="og:description" content="India's first dedicated obesity wellness store. Doctor-reviewed protein, monitoring, fitness and mindset products.">
+<meta property="og:site_name" content="ObeWell">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ObeWell | India's Obesity Wellness Store">
+<meta name="twitter:description" content="122+ doctor-reviewed products for obesity management. Free delivery above ₹499.">
+<title>ObeWell | India's Obesity Wellness Store</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   Layout: ugaoo-pattern — announce → header → hero → trust →
+           categories → products → bundles → story → compare →
+           reviews → blog → footer
+   Colors: Deep teal (trust/medical) + Amber (energy/warmth)
+   ============================================================ */
+:root {
+  --teal:        #0A4A6B;
+  --teal-mid:    #1A6E96;
+  --teal-lt:     #E0EEF7;
+  --teal-xlt:    #F0F7FC;
+  --amber:       #C96A08;
+  --amber-lt:    #FEF3E6;
+  --amber-dark:  #A35406;
+  --mint:        #0D9488;
+  --mint-lt:     #E6F7F5;
+  --bg:          #F5F7F9;
+  --bg2:         #FFFFFF;
+  --bg3:         #EEF3F7;
+  --fg:          #111A22;
+  --fg2:         #3D5166;
+  --fg3:         #7A91A5;
+  --border:      #D5E2EC;
+  --star:        #F59E0B;
+  --sale:        #DC2626;
+  --radius-sm:   8px;
+  --radius-md:   14px;
+  --radius-lg:   20px;
+  --shadow-sm:   0 1px 4px rgba(10,74,107,.07);
+  --shadow-md:   0 3px 14px rgba(10,74,107,.10);
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+
+/* ── UTILS ── */
+.inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left,0px));
+  padding-right: max(20px, env(safe-area-inset-right,0px));
+}
+.section-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--fg3); margin-bottom: 6px;
+}
+.section-title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 400; letter-spacing: -.01em; text-wrap: balance;
+  color: var(--fg); margin-bottom: 8px;
+}
+.section-title em { font-style: italic; color: var(--teal); }
+.section-sub { color: var(--fg2); font-size: 14.5px; max-width: 540px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 12px 22px; border-radius: 50px; font-weight: 700;
+  font-size: 14px; border: none; transition: transform .15s, opacity .15s;
+}
+.btn:hover { transform: translateY(-1px); opacity: .93; }
+.btn-amber  { background: var(--amber); color: #fff; }
+.btn-teal   { background: var(--teal); color: #fff; }
+.btn-outline { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
+.btn-sm { padding: 8px 16px; font-size: 13px; }
+.badge-sale {
+  display: inline-block; background: var(--sale); color: #fff;
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+  letter-spacing: .04em;
+}
+.badge-new {
+  display: inline-block; background: var(--mint); color: #fff;
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+  letter-spacing: .04em;
+}
+.stars { color: var(--star); font-size: 13px; letter-spacing: 1px; }
+.view-all {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 14px; font-weight: 600; color: var(--teal);
+  border-bottom: 1.5px solid var(--teal); padding-bottom: 1px;
+  transition: gap .15s;
+}
+.view-all:hover { gap: 9px; }
+
+/* ══════════════════════════════════════════
+   ANNOUNCEMENT BAR
+══════════════════════════════════════════ */
+.announce-bar {
+  background: var(--teal);
+  color: #fff;
+  text-align: center;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  position: relative;
+}
+.announce-bar a { color: #76D7F0; font-weight: 700; margin-left: 6px; }
+.announce-items { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+.announce-item::before { content: '⚡ '; }
+
+/* ══════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════ */
+.header {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+.header-inner {
+  display: flex; align-items: center; gap: 20px;
+  padding-block: 14px;
+}
+.logo {
+  font-family: 'Instrument Serif', serif;
+  font-size: 26px; font-weight: 400; letter-spacing: -.02em;
+  color: var(--teal); flex-shrink: 0;
+}
+.logo em { font-style: italic; color: var(--amber); }
+.search-bar {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center;
+  background: var(--bg3); border: 1.5px solid var(--border);
+  border-radius: 50px; padding: 8px 16px; gap: 10px;
+  transition: border-color .2s;
+}
+.search-bar:focus-within { border-color: var(--teal-mid); }
+.search-bar input {
+  flex: 1; border: none; background: transparent;
+  font-family: inherit; font-size: 14px; color: var(--fg); outline: none;
+}
+.search-bar input::placeholder { color: var(--fg3); }
+.search-bar svg { flex-shrink: 0; }
+.header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.icon-btn {
+  width: 40px; height: 40px; border: none; background: transparent;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: var(--fg2); transition: background .15s;
+  position: relative;
+}
+.icon-btn:hover { background: var(--bg3); }
+.icon-btn .badge {
+  position: absolute; top: 4px; right: 4px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--amber); color: #fff;
+  font-size: 9px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-strip {
+  border-top: 1px solid var(--border);
+  overflow-x: auto; scrollbar-width: none;
+}
+.nav-strip::-webkit-scrollbar { display: none; }
+.nav-links {
+  display: flex; gap: 0; padding-block: 0;
+  white-space: nowrap;
+}
+.nav-link {
+  font-size: 13px; font-weight: 600; color: var(--fg2);
+  padding: 10px 16px; border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+  flex-shrink: 0;
+}
+.nav-link:hover { color: var(--teal); }
+.nav-link.active { color: var(--teal); border-bottom-color: var(--teal); }
+.nav-link.highlight { color: var(--amber); }
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  background: var(--teal);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  min-height: 400px;
+  align-items: center;
+}
+.hero-content {
+  padding: 56px max(20px, env(safe-area-inset-left,0px)) 56px;
+  padding-left: calc(max(20px, env(safe-area-inset-left,0px)) + max(0px, (100vw - 1160px)/2));
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: rgba(255,255,255,.6);
+  margin-bottom: 14px;
+}
+.hero-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.08; letter-spacing: -.02em;
+  color: #fff; margin-bottom: 18px; text-wrap: balance;
+}
+.hero-title em { font-style: italic; color: #76D7F0; }
+.hero-desc {
+  font-size: 16px; color: rgba(255,255,255,.8);
+  max-width: 440px; margin-bottom: 30px; line-height: 1.65;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.hero-actions .btn-amber { font-size: 15px; padding: 14px 28px; }
+.hero-note { font-size: 12.5px; color: rgba(255,255,255,.55); margin-top: 18px; }
+.hero-visual {
+  background: var(--teal-mid);
+  display: flex; align-items: center; justify-content: center;
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-visual-inner {
+  text-align: center; padding: 40px 30px; color: #fff;
+}
+.hero-offer-badge {
+  background: var(--amber); color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; padding: 5px 14px; border-radius: 4px;
+  display: inline-block; margin-bottom: 16px;
+}
+.hero-offer-num {
+  font-family: 'Instrument Serif', serif;
+  font-size: 90px; line-height: 1; letter-spacing: -.03em; color: #fff;
+}
+.hero-offer-pct { font-size: 44px; vertical-align: super; color: rgba(255,255,255,.8); }
+.hero-offer-label { font-size: 15px; color: rgba(255,255,255,.75); margin-top: 6px; }
+.hero-icons {
+  display: flex; justify-content: center; gap: 20px; margin-top: 24px; flex-wrap: wrap;
+}
+.hero-icon-item { font-size: 28px; }
+
+/* ══════════════════════════════════════════
+   TRUST BADGES
+══════════════════════════════════════════ */
+.trust-strip {
+  background: var(--amber);
+  padding: 20px 0;
+}
+.trust-items {
+  display: flex; justify-content: center; gap: 10px 40px;
+  flex-wrap: wrap; align-items: center;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 10px;
+  color: #fff;
+}
+.trust-icon {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.trust-text strong { display: block; font-size: 14px; font-weight: 700; }
+.trust-text span { font-size: 12px; opacity: .82; }
+
+/* ══════════════════════════════════════════
+   CATEGORIES
+══════════════════════════════════════════ */
+.categories-section { padding: 48px 0 40px; background: var(--bg2); }
+.cat-grid {
+  display: flex; gap: 10px; justify-content: center;
+  flex-wrap: wrap; margin-top: 32px;
+}
+.cat-item {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  cursor: pointer; transition: transform .2s;
+  width: 100px;
+}
+.cat-item:hover { transform: translateY(-4px); }
+.cat-circle {
+  width: 76px; height: 76px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  border: 2px solid transparent;
+  transition: border-color .2s, box-shadow .2s;
+  box-shadow: var(--shadow-sm);
+}
+.cat-item:hover .cat-circle {
+  border-color: var(--teal-mid);
+  box-shadow: 0 4px 16px rgba(10,74,107,.15);
+}
+.cat-label {
+  font-size: 12px; font-weight: 600; color: var(--fg2);
+  text-align: center; line-height: 1.3;
+}
+
+/* ══════════════════════════════════════════
+   PRODUCT ROWS
+══════════════════════════════════════════ */
+.products-section { padding: 48px 0; }
+.section-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; margin-bottom: 28px; flex-wrap: wrap;
+}
+.products-scroll {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.product-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .2s, transform .2s;
+  display: flex; flex-direction: column;
+}
+.product-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.product-img {
+  aspect-ratio: 1;
+  background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 56px;
+  position: relative;
+}
+.product-img-badge {
+  position: absolute; top: 10px; left: 10px;
+}
+.product-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.product-name { font-weight: 700; font-size: 14px; color: var(--fg); line-height: 1.35; }
+.product-desc { font-size: 12.5px; color: var(--fg3); line-height: 1.4; }
+.product-rating { display: flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.product-rating .count { color: var(--fg3); }
+.product-price { margin-top: auto; padding-top: 8px; }
+.product-price .current { font-size: 17px; font-weight: 800; color: var(--fg); }
+.product-price .original { font-size: 13px; color: var(--fg3); text-decoration: line-through; margin-left: 6px; }
+.product-price .discount { font-size: 12px; color: var(--sale); font-weight: 700; margin-left: 4px; }
+.product-action {
+  margin-top: 10px;
+  display: flex; gap: 8px;
+}
+.btn-add {
+  flex: 1; padding: 9px; border-radius: 50px; border: none;
+  background: var(--teal); color: #fff;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: background .15s;
+}
+.btn-add:hover { background: var(--teal-mid); }
+.btn-wish {
+  width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--border);
+  background: transparent; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; cursor: pointer; transition: background .15s, border-color .15s;
+}
+.btn-wish:hover { background: var(--amber-lt); border-color: var(--amber); }
+
+/* ══════════════════════════════════════════
+   BUNDLES
+══════════════════════════════════════════ */
+.bundles-section { padding: 48px 0; background: var(--teal-xlt); }
+.bundles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px; margin-top: 28px;
+}
+.bundle-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 12px;
+  transition: box-shadow .2s, transform .2s;
+}
+.bundle-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.bundle-icon { font-size: 36px; }
+.bundle-name { font-weight: 800; font-size: 16px; color: var(--fg); }
+.bundle-for { font-size: 12.5px; color: var(--fg3); }
+.bundle-items { display: flex; flex-wrap: wrap; gap: 6px; }
+.bundle-tag {
+  background: var(--teal-lt); color: var(--teal);
+  font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px;
+}
+.bundle-price { margin-top: auto; }
+.bundle-price .from { font-size: 11px; color: var(--fg3); display: block; }
+.bundle-price .amount { font-size: 20px; font-weight: 800; color: var(--teal); }
+.bundle-cta {
+  width: 100%; padding: 10px; border-radius: 50px; border: none;
+  background: var(--teal); color: #fff;
+  font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s;
+}
+.bundle-cta:hover { background: var(--teal-mid); }
+
+/* ══════════════════════════════════════════
+   STORY / PROVENANCE
+══════════════════════════════════════════ */
+.story-section { padding: 56px 0; background: var(--bg2); }
+.story-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.story-visual {
+  background: var(--teal-lt);
+  border-radius: var(--radius-lg);
+  padding: 40px; text-align: center;
+}
+.story-visual-emoji { font-size: 72px; }
+.story-visual-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 22px; color: var(--teal); margin-top: 16px; font-style: italic;
+}
+.story-pillars { display: flex; flex-direction: column; gap: 18px; margin-top: 24px; }
+.story-pillar { display: flex; align-items: flex-start; gap: 14px; }
+.story-pillar-icon {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--teal-lt); display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.story-pillar-text strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.story-pillar-text span { font-size: 13px; color: var(--fg2); line-height: 1.5; }
+
+/* ══════════════════════════════════════════
+   COMPARE TABLE
+══════════════════════════════════════════ */
+.compare-section { padding: 48px 0; background: var(--bg3); }
+.compare-wrap { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); margin-top: 28px; }
+.compare-table { width: 100%; border-collapse: collapse; min-width: 580px; }
+.compare-table th, .compare-table td { padding: 13px 18px; text-align: left; font-size: 13.5px; border-bottom: 1px solid var(--border); }
+.compare-table thead th { background: var(--teal); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.compare-table thead th:first-child { background: var(--teal); border-radius: 0; }
+.compare-table td:first-child { font-weight: 600; color: var(--fg2); background: var(--bg2); }
+.compare-table td.obewell { font-weight: 700; color: var(--teal); background: var(--teal-xlt); }
+.compare-table td.obewell::before { content: '✓ '; color: var(--mint); }
+.compare-table td.generic { color: var(--fg3); }
+.compare-table td.generic::before { content: '✗ '; color: #ccc; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:hover td:not(:first-child) { opacity: .9; }
+
+/* ══════════════════════════════════════════
+   REVIEWS
+══════════════════════════════════════════ */
+.reviews-section { padding: 48px 0; background: var(--bg2); }
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px; margin-top: 28px;
+}
+.review-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.review-quote { font-size: 14px; color: var(--fg2); line-height: 1.65; margin-bottom: 14px; font-style: italic; }
+.review-quote::before { content: '"'; font-size: 24px; color: var(--teal); font-family: 'Instrument Serif', serif; line-height: 0; vertical-align: -6px; margin-right: 2px; }
+.review-author { display: flex; align-items: center; gap: 10px; }
+.review-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--teal-lt); display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.review-name { font-weight: 700; font-size: 13.5px; }
+.review-city { font-size: 12px; color: var(--fg3); }
+
+/* ══════════════════════════════════════════
+   BLOG
+══════════════════════════════════════════ */
+.blog-section { padding: 48px 0; background: var(--bg3); }
+.blog-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px; margin-top: 28px;
+}
+.blog-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-md); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: box-shadow .2s, transform .2s;
+}
+.blog-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.blog-thumb {
+  aspect-ratio: 16/9; background: var(--teal-lt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px;
+}
+.blog-body { padding: 16px; }
+.blog-tag {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 7px;
+}
+.blog-title { font-weight: 700; font-size: 15px; line-height: 1.4; color: var(--fg); margin-bottom: 6px; }
+.blog-excerpt { font-size: 13px; color: var(--fg3); line-height: 1.55; }
+.blog-read { display: flex; justify-content: flex-end; padding: 0 16px 14px; }
+.blog-read a { font-size: 13px; font-weight: 700; color: var(--teal); }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.footer {
+  background: var(--teal);
+  color: rgba(255,255,255,.75);
+  padding: 52px 0 24px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px; margin-bottom: 40px;
+}
+.footer-brand .logo { font-size: 28px; color: #fff; margin-bottom: 12px; }
+.footer-brand p { font-size: 13.5px; line-height: 1.65; max-width: 280px; }
+.footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 14px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.footer-col ul li a { font-size: 13.5px; transition: color .15s; }
+.footer-col ul li a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 20px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.footer-bottom p { font-size: 12.5px; }
+.footer-badges { display: flex; gap: 10px; }
+.footer-badge {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+  border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.8);
+}
+
+/* WhatsApp float */
+.wa-btn {
+  position: fixed; bottom: 24px; right: 24px;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: #25D366; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; box-shadow: 0 4px 18px rgba(37,211,102,.4);
+  z-index: 200; transition: transform .2s;
+  text-decoration: none;
+}
+.wa-btn:hover { transform: scale(1.1); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 860px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 220px; }
+  .hero-offer-num { font-size: 60px; }
+  .story-inner { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .header-inner { flex-wrap: wrap; }
+  .search-bar { order: 3; flex-basis: 100%; }
+  .nav-link { padding: 10px 12px; font-size: 12px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-content { padding-top: 36px; padding-bottom: 36px; }
+  .trust-items { gap: 10px 20px; }
+  .products-scroll { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+}
+@media (max-width: 400px) {
+  .products-scroll { grid-template-columns: 1fr; }
+  .cat-item { width: 80px; }
+  .cat-circle { width: 60px; height: 60px; font-size: 26px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ObeWell",
+  "url": "https://obewell.in",
+  "logo": "https://obewell.in/images/logo.png",
+  "description": "India's first doctor-curated obesity wellness store. Evidence-based nutrition, fitness and monitoring products recommended by specialists.",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "availableLanguage": ["English", "Hindi"]
+  },
+  "sameAs": []
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ObeWell",
+  "url": "https://obewell.in",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://obewell.in/category.html?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- ══ ANNOUNCEMENT BAR ══ -->
+<div class="announce-bar">
+  <div class="announce-items">
+    <span class="announce-item">Free expert consultation with every order</span>
+    <span class="announce-item">Science-backed, clinician-curated products</span>
+    <span class="announce-item">Pan-India delivery<a href="category.html">Shop Now →</a></span>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header class="header">
+  <div class="inner header-inner">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <div class="search-bar">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" color="var(--fg3)">
+        <circle cx="8.5" cy="8.5" r="5.75"/><path d="M13.5 13.5L18 18"/>
+      </svg>
+      <input type="text" placeholder="Search protein, scales, fitness gear…">
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" aria-label="Account">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <a href="cart.html" class="icon-btn" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge">3</span>
+      </a>
+      <button id="mobMenuBtn" class="icon-btn mob-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-strip inner" style="padding-block:0">
+    <nav class="nav-links">
+      <a class="nav-link highlight" href="bundles.html">🔥 Offers</a>
+      <a class="nav-link active" href="category.html#nutrition">Protein & Nutrition</a>
+      <a class="nav-link" href="category.html#fibre">Fibre & Satiety</a>
+      <a class="nav-link" href="category.html#monitoring">Monitoring</a>
+      <a class="nav-link" href="category.html#fitness">Fitness</a>
+      <a class="nav-link" href="category.html#activity">Activity & Walking</a>
+      <a class="nav-link" href="category.html#kitchen">Healthy Kitchen</a>
+      <a class="nav-link" href="category.html#mindset">Mindset</a>
+      <a class="nav-link" href="category.html#digital">Digital Services</a>
+      <a class="nav-link" href="bundles.html">Bundles & Kits</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-inner inner" style="padding-left:0;padding-right:0;max-width:100%">
+    <div class="hero-content">
+      <div class="hero-eyebrow">India's obesity wellness store</div>
+      <h1 class="hero-title">Your <em>complete</em> weight wellness companion</h1>
+      <p class="hero-desc">From protein and monitoring to fitness gear and mindset tools — every evidence-backed product your obesity care journey needs, in one place.</p>
+      <div class="hero-actions">
+        <a href="#categories" class="btn btn-amber">Shop All Categories</a>
+        <a href="contact.html" class="btn" style="background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);">Free Consultation</a>
+      </div>
+      <p class="hero-note">✓ Clinician-curated  ✓ Evidence-based  ✓ 30-day returns</p>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-inner">
+        <div class="hero-offer-badge">Wellness Sale</div>
+        <div class="hero-offer-num"><span class="hero-offer-pct">Up to</span><br>30<span class="hero-offer-pct">%</span></div>
+        <div class="hero-offer-label">OFF on starter kits</div>
+        <div class="hero-icons">
+          <div class="hero-icon-item" title="Protein">🥛</div>
+          <div class="hero-icon-item" title="Scales">⚖️</div>
+          <div class="hero-icon-item" title="Fitness">💪</div>
+          <div class="hero-icon-item" title="Kitchen">🍽️</div>
+          <div class="hero-icon-item" title="Mindset">📔</div>
+        </div>
+        <a href="bundles.html" class="btn btn-amber" style="margin-top:20px;font-size:14px">Shop Kits →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST BADGES ══ -->
+<div class="trust-strip">
+  <div class="inner trust-items">
+    <div class="trust-item">
+      <div class="trust-icon">🔬</div>
+      <div class="trust-text"><strong>Science-Backed</strong><span>Every product evidence-reviewed</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">👨‍⚕️</div>
+      <div class="trust-text"><strong>Clinician-Curated</strong><span>Shortlisted by obesity specialists</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🔄</div>
+      <div class="trust-text"><strong>30-Day Returns</strong><span>No-questions hassle-free returns</span></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">💬</div>
+      <div class="trust-text"><strong>Expert Support</strong><span>Dietitian & physician helpline</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CATEGORIES ══ -->
+<section class="categories-section" id="categories">
+  <div class="inner" style="text-align:center">
+    <div class="section-eyebrow">Browse by category</div>
+    <div class="section-title">Everything for your <em>wellness journey</em></div>
+    <div class="cat-grid">
+      <a href="category.html#nutrition" class="cat-item">
+        <div class="cat-circle" style="background:#E0EEF7">🥛</div>
+        <div class="cat-label">Protein & Nutrition</div>
+      </a>
+      <a href="category.html#fibre" class="cat-item">
+        <div class="cat-circle" style="background:#E6F7F5">🌾</div>
+        <div class="cat-label">Fibre & Satiety</div>
+      </a>
+      <a href="category.html#monitoring" class="cat-item">
+        <div class="cat-circle" style="background:#FEF3E6">⚖️</div>
+        <div class="cat-label">Monitoring & Scales</div>
+      </a>
+      <a href="category.html#fitness" class="cat-item">
+        <div class="cat-circle" style="background:#EDE9FE">💪</div>
+        <div class="cat-label">Fitness & Muscle</div>
+      </a>
+      <a href="category.html#activity" class="cat-item">
+        <div class="cat-circle" style="background:#FEF9C3">🚶</div>
+        <div class="cat-label">Activity & Walking</div>
+      </a>
+      <a href="category.html#kitchen" class="cat-item">
+        <div class="cat-circle" style="background:#FFE4E6">🍽️</div>
+        <div class="cat-label">Healthy Kitchen</div>
+      </a>
+      <a href="category.html#mindset" class="cat-item">
+        <div class="cat-circle" style="background:#ECFDF5">📔</div>
+        <div class="cat-label">Mindset & Behaviour</div>
+      </a>
+      <a href="category.html#digital" class="cat-item">
+        <div class="cat-circle" style="background:#EFF6FF">💻</div>
+        <div class="cat-label">Digital & Services</div>
+      </a>
+      <a href="bundles.html" class="cat-item">
+        <div class="cat-circle" style="background:#FDF4FF">🎁</div>
+        <div class="cat-label">Bundles & Kits</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURED PRODUCTS — Start Here ══ -->
+<section class="products-section" style="background:var(--bg2)">
+  <div class="inner">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Most popular</div>
+        <div class="section-title">Start <em>here</em></div>
+      </div>
+      <a href="category.html" class="view-all">View all →</a>
+    </div>
+    <div class="products-scroll">
+      <div class="product-card">
+        <div class="product-img" style="background:#E0EEF7">🥛
+          <div class="product-img-badge"><span class="badge-sale">SALE</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Whey Protein Concentrate</div>
+          <div class="product-desc">High-quality protein for muscle preservation during weight loss</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>4.8</span><span class="count">| 312</span></div>
+          <div class="product-price">
+            <span class="current">₹1,299</span>
+            <span class="original">₹1,799</span>
+            <span class="discount">28% off</span>
+          </div>
+          <div class="product-action">
+            <a href="category.html#nutrition" class="btn-add">View Product</a>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#FEF3E6">⚖️
+          <div class="product-img-badge"><span class="badge-sale">SALE</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Bluetooth Smart Scale</div>
+          <div class="product-desc">Tracks weight, BMI, body fat, muscle mass via app</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>4.9</span><span class="count">| 189</span></div>
+          <div class="product-price">
+            <span class="current">₹2,499</span>
+            <span class="original">₹3,500</span>
+            <span class="discount">29% off</span>
+          </div>
+          <div class="product-action">
+            <a href="category.html#monitoring" class="btn-add">View Product</a>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#E6F7F5">🌾
+          <div class="product-img-badge"><span class="badge-new">NEW</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Psyllium Husk</div>
+          <div class="product-desc">Increases satiety, supports gut health and regularity</div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span>4.6</span><span class="count">| 241</span></div>
+          <div class="product-price">
+            <span class="current">₹349</span>
+            <span class="original">₹499</span>
+            <span class="discount">30% off</span>
+          </div>
+          <div class="product-action">
+            <a href="category.html#fibre" class="btn-add">View Product</a>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#EDE9FE">💪
+          <div class="product-img-badge"><span class="badge-sale">SALE</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Resistance Bands Set</div>
+          <div class="product-desc">5-band progressive set for home strength training</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>4.7</span><span class="count">| 158</span></div>
+          <div class="product-price">
+            <span class="current">₹699</span>
+            <span class="original">₹999</span>
+            <span class="discount">30% off</span>
+          </div>
+          <div class="product-action">
+            <a href="category.html#fitness" class="btn-add">View Product</a>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#FEF9C3">🚶</div>
+        <div class="product-body">
+          <div class="product-name">Fitness Band</div>
+          <div class="product-desc">Step tracking, heart rate & calorie monitoring all day</div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span>4.5</span><span class="count">| 97</span></div>
+          <div class="product-price">
+            <span class="current">₹1,999</span>
+            <span class="original">₹2,799</span>
+            <span class="discount">29% off</span>
+          </div>
+          <div class="product-action">
+            <a href="category.html#activity" class="btn-add">View Product</a>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#FFE4E6">🍽️
+          <div class="product-img-badge"><span class="badge-new">NEW</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Portion-Control Plate</div>
+          <div class="product-desc">Divided sections for balanced Indian meal portions</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>4.8</span><span class="count">| 203</span></div>
+          <div class="product-price">
+            <span class="current">₹549</span>
+            <span class="original">₹799</span>
+            <span class="discount">31% off</span>
+          </div>
+          <div class="product-action">
+            <a href="category.html#kitchen" class="btn-add">View Product</a>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#ECFDF5">📔</div>
+        <div class="product-body">
+          <div class="product-name">Weight-Management Diary</div>
+          <div class="product-desc">Structured weekly tracker for food, mood and progress</div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span>4.6</span><span class="count">| 134</span></div>
+          <div class="product-price">
+            <span class="current">₹299</span>
+            <span class="original">₹449</span>
+            <span class="discount">33% off</span>
+          </div>
+          <div class="product-action">
+            <a href="category.html#mindset" class="btn-add">View Product</a>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img" style="background:#EFF6FF">💻
+          <div class="product-img-badge"><span class="badge-new">NEW</span></div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Dietitian Consultation</div>
+          <div class="product-desc">1-on-1 video session with a registered obesity dietitian</div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>4.9</span><span class="count">| 76</span></div>
+          <div class="product-price">
+            <span class="current">₹999</span>
+            <span class="original">₹1,500</span>
+            <span class="discount">33% off</span>
+          </div>
+          <div class="product-action">
+            <a href="category.html#digital" class="btn-add">Book Now</a>
+            <button class="btn-wish">♡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BUNDLES ══ -->
+<section class="bundles-section" id="bundles">
+  <div class="inner">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Curated for your goal</div>
+        <div class="section-title">Bundles & <em>Kits</em></div>
+      </div>
+      <a href="bundles.html" class="view-all">View all kits →</a>
+    </div>
+    <div class="bundles-grid">
+      <div class="bundle-card">
+        <div class="bundle-icon">🚀</div>
+        <div class="bundle-name">Weight-Loss Starter Kit</div>
+        <div class="bundle-for">For beginners starting their journey</div>
+        <div class="bundle-items">
+          <span class="bundle-tag">Protein powder</span>
+          <span class="bundle-tag">Smart scale</span>
+          <span class="bundle-tag">Food journal</span>
+          <span class="bundle-tag">Portion plate</span>
+        </div>
+        <div class="bundle-price">
+          <span class="from">Starting from</span>
+          <span class="amount">₹2,499</span>
+        </div>
+        <button class="bundle-cta">Add Kit to Cart</button>
+      </div>
+
+      <div class="bundle-card">
+        <div class="bundle-icon">💉</div>
+        <div class="bundle-name">GLP-1 Support Kit</div>
+        <div class="bundle-for">For users on GLP-1 medications</div>
+        <div class="bundle-items">
+          <span class="bundle-tag">Protein powder</span>
+          <span class="bundle-tag">Protein bars</span>
+          <span class="bundle-tag">Resistance bands</span>
+          <span class="bundle-tag">Habit tracker</span>
+        </div>
+        <div class="bundle-price">
+          <span class="from">Starting from</span>
+          <span class="amount">₹3,299</span>
+        </div>
+        <button class="bundle-cta">Add Kit to Cart</button>
+      </div>
+
+      <div class="bundle-card">
+        <div class="bundle-icon">📏</div>
+        <div class="bundle-name">Body-Transformation Tracking Kit</div>
+        <div class="bundle-for">Track every metric that matters</div>
+        <div class="bundle-items">
+          <span class="bundle-tag">BIA scale</span>
+          <span class="bundle-tag">Waist tape</span>
+          <span class="bundle-tag">Progress calendar</span>
+          <span class="bundle-tag">BP monitor</span>
+        </div>
+        <div class="bundle-price">
+          <span class="from">Starting from</span>
+          <span class="amount">₹4,999</span>
+        </div>
+        <button class="bundle-cta">Add Kit to Cart</button>
+      </div>
+
+      <div class="bundle-card">
+        <div class="bundle-icon">🏠</div>
+        <div class="bundle-name">Home Resistance-Training Kit</div>
+        <div class="bundle-for">Muscle preservation at home</div>
+        <div class="bundle-items">
+          <span class="bundle-tag">Dumbbells</span>
+          <span class="bundle-tag">Resistance bands</span>
+          <span class="bundle-tag">Exercise mat</span>
+          <span class="bundle-tag">Fitness band</span>
+        </div>
+        <div class="bundle-price">
+          <span class="from">Starting from</span>
+          <span class="amount">₹3,799</span>
+        </div>
+        <button class="bundle-cta">Add Kit to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STORY ══ -->
+<section class="story-section">
+  <div class="inner story-inner">
+    <div class="story-visual">
+      <div class="story-visual-emoji">🏥</div>
+      <div class="story-visual-title">From clinic to your doorstep</div>
+      <p style="font-size:13px;color:var(--teal);margin-top:8px;opacity:.8">Every product reviewed by our medical advisory board</p>
+    </div>
+    <div>
+      <div class="section-eyebrow">Our commitment</div>
+      <h2 class="section-title">Products your <em>doctor would approve</em></h2>
+      <p style="color:var(--fg2);font-size:14.5px;margin-bottom:28px;line-height:1.65">ObeWell was built because obesity management deserves dedicated, evidence-driven tools — not generic wellness products repurposed with vague claims. Every item on ObeWell is reviewed for clinical relevance.</p>
+      <div class="story-pillars">
+        <div class="story-pillar">
+          <div class="story-pillar-icon">🔬</div>
+          <div class="story-pillar-text">
+            <strong>Evidence-reviewed catalogue</strong>
+            <span>Products are shortlisted based on published evidence in obesity management, not marketing claims.</span>
+          </div>
+        </div>
+        <div class="story-pillar">
+          <div class="story-pillar-icon">🏷️</div>
+          <div class="story-pillar-text">
+            <strong>Transparent labelling</strong>
+            <span>Allergens, serving sizes, contraindications and licensing information front-and-centre on every listing.</span>
+          </div>
+        </div>
+        <div class="story-pillar">
+          <div class="story-pillar-icon">🤝</div>
+          <div class="story-pillar-text">
+            <strong>Specialist-led support</strong>
+            <span>Questions answered by obesity physicians, registered dietitians, and certified exercise coaches.</span>
+          </div>
+        </div>
+        <div class="story-pillar">
+          <div class="story-pillar-icon">🇮🇳</div>
+          <div class="story-pillar-text">
+            <strong>Built for India</strong>
+            <span>Portion guidance for Indian meals, pricing for Indian budgets, and delivery across all major cities.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMPARE ══ -->
+<section class="compare-section">
+  <div class="inner">
+    <div class="section-eyebrow" style="text-align:center">Why choose ObeWell</div>
+    <h2 class="section-title" style="text-align:center">ObeWell <em>vs</em> generic e-commerce</h2>
+    <div class="compare-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th style="color:#76D7F0">ObeWell</th>
+            <th>Generic Platforms</th>
+            <th>Local Pharmacy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Products reviewed for obesity relevance</td>
+            <td class="obewell">Every product</td>
+            <td class="generic">Never</td>
+            <td class="generic">Rarely</td>
+          </tr>
+          <tr>
+            <td>Clinician-written descriptions</td>
+            <td class="obewell">All 123 products</td>
+            <td class="generic">Not applicable</td>
+            <td class="generic">Not applicable</td>
+          </tr>
+          <tr>
+            <td>Specialist support (dietitian / physician)</td>
+            <td class="obewell">Included with order</td>
+            <td class="generic">Not offered</td>
+            <td class="generic">Basic pharmacist</td>
+          </tr>
+          <tr>
+            <td>Allergen & contraindication guidance</td>
+            <td class="obewell">On every listing</td>
+            <td class="generic">Missing or incomplete</td>
+            <td class="generic">On request only</td>
+          </tr>
+          <tr>
+            <td>Curated kit bundles</td>
+            <td class="obewell">10 goal-specific kits</td>
+            <td class="generic">Generic packs</td>
+            <td class="generic">None</td>
+          </tr>
+          <tr>
+            <td>Indian meal portion context</td>
+            <td class="obewell">Built-in guidance</td>
+            <td class="generic">None</td>
+            <td class="generic">None</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section class="reviews-section">
+  <div class="inner">
+    <div class="section-eyebrow" style="text-align:center">Real results</div>
+    <h2 class="section-title" style="text-align:center">What our <em>customers</em> say</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars" style="margin-bottom:10px">★★★★★</div>
+        <div class="review-quote">The GLP-1 support kit was exactly what I needed after starting my medication. The protein bars kept me hitting my targets even when my appetite was low.</div>
+        <div class="review-author">
+          <div class="review-avatar">👩</div>
+          <div>
+            <div class="review-name">Priya Nair</div>
+            <div class="review-city">Mumbai · GLP-1 Support Kit</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars" style="margin-bottom:10px">★★★★★</div>
+        <div class="review-quote">First time I found a scale that actually syncs with my doctor's measurements. The BIA body composition numbers match my clinic's readings closely.</div>
+        <div class="review-author">
+          <div class="review-avatar">👨</div>
+          <div>
+            <div class="review-name">Rahul Verma</div>
+            <div class="review-city">Delhi · Bluetooth Smart Scale</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars" style="margin-bottom:10px">★★★★★</div>
+        <div class="review-quote">The portion-control plate changed how I look at my thali. Having a visual guide for rice, dal, and vegetables made the difference in my first month.</div>
+        <div class="review-author">
+          <div class="review-avatar">👩</div>
+          <div>
+            <div class="review-name">Deepa Krishnan</div>
+            <div class="review-city">Chennai · Portion-Control Plate</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars" style="margin-bottom:10px">★★★★☆</div>
+        <div class="review-quote">The expert consultation that came with my order was genuinely useful — the dietitian reviewed my current medications before recommending protein powder.</div>
+        <div class="review-author">
+          <div class="review-avatar">👨</div>
+          <div>
+            <div class="review-name">Amit Sharma</div>
+            <div class="review-city">Bangalore · Dietitian Consultation</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars" style="margin-bottom:10px">★★★★★</div>
+        <div class="review-quote">The resistance band set came with a guide for beginners with obesity. Exercises that actually work for my body size, not generic YouTube workouts.</div>
+        <div class="review-author">
+          <div class="review-avatar">👩</div>
+          <div>
+            <div class="review-name">Meena Joshi</div>
+            <div class="review-city">Pune · Resistance Bands Set</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars" style="margin-bottom:10px">★★★★★</div>
+        <div class="review-quote">Was sceptical about a food journal but the ObeWell one has prompts I actually fill in — hunger scale, mood, what triggered eating. It's genuinely therapeutic.</div>
+        <div class="review-author">
+          <div class="review-avatar">👨</div>
+          <div>
+            <div class="review-name">Suresh Pillai</div>
+            <div class="review-city">Hyderabad · Food Journal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BLOG ══ -->
+<section class="blog-section">
+  <div class="inner">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">Guides & articles</div>
+        <div class="section-title">Wellness <em>knowledge hub</em></div>
+      </div>
+      <a href="blog.html" class="view-all">All guides →</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-thumb">💊</div>
+        <div class="blog-body">
+          <div class="blog-tag">GLP-1 Guide</div>
+          <div class="blog-title">What to eat on GLP-1 medications: a protein-first approach</div>
+          <div class="blog-excerpt">When appetite drops sharply on semaglutide or tirzepatide, hitting your protein target becomes critical for preserving muscle mass…</div>
+        </div>
+        <div class="blog-read"><a href="blog-post.html">Read more →</a></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">🍚</div>
+        <div class="blog-body">
+          <div class="blog-tag">Portion Control</div>
+          <div class="blog-title">Portion control for Indian meals: rice, dal, sabzi, and roti</div>
+          <div class="blog-excerpt">Traditional Indian thali portions are often generous by design. Here's how to rebalance them without sacrificing flavour or culture…</div>
+        </div>
+        <div class="blog-read"><a href="blog-post.html">Read more →</a></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">📊</div>
+        <div class="blog-body">
+          <div class="blog-tag">Monitoring</div>
+          <div class="blog-title">Beyond the number on the scale: what body composition tells you</div>
+          <div class="blog-excerpt">Weight alone is a poor marker of progress. Understanding fat mass versus muscle mass changes the picture entirely…</div>
+        </div>
+        <div class="blog-read"><a href="blog-post.html">Read more →</a></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-thumb">🧠</div>
+        <div class="blog-body">
+          <div class="blog-tag">Mindset</div>
+          <div class="blog-title">Understanding emotional eating: a CBT-based approach</div>
+          <div class="blog-excerpt">Cognitive behavioural strategies for identifying triggers, breaking patterns, and building a healthier relationship with food…</div>
+        </div>
+        <div class="blog-read"><a href="blog-post.html">Read more →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Obe<em style="font-style:italic;color:rgba(255,255,255,.5)">Well</em></div>
+        <p>India's first dedicated obesity wellness store. Every product science-backed, every listing clinician-reviewed. Your complete weight management companion.</p>
+        <div class="footer-badges" style="margin-top:16px">
+          <div class="footer-badge">🔬 Evidence-based</div>
+          <div class="footer-badge">🇮🇳 Made for India</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="category.html#nutrition">Protein & Nutrition</a></li>
+          <li><a href="category.html#fibre">Fibre & Satiety</a></li>
+          <li><a href="category.html#monitoring">Monitoring & Scales</a></li>
+          <li><a href="category.html#fitness">Fitness Equipment</a></li>
+          <li><a href="category.html#activity">Activity & Walking</a></li>
+          <li><a href="category.html#kitchen">Healthy Kitchen</a></li>
+          <li><a href="category.html#mindset">Mindset Tools</a></li>
+          <li><a href="category.html#digital">Digital Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About ObeWell</a></li>
+          <li><a href="about.html">Our Medical Board</a></li>
+          <li><a href="about.html">Evidence Standards</a></li>
+          <li><a href="blog.html">Blog & Guides</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="contact.html">Track Order</a></li>
+          <li><a href="contact.html">Returns & Refunds</a></li>
+          <li><a href="contact.html">Expert Helpline</a></li>
+          <li><a href="contact.html">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ObeWell. All rights reserved. Products on this site do not replace medical advice.</p>
+      <p style="font-size:12px;opacity:.6">Designed for India · Pan-India delivery</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/919999999999" class="wa-btn" title="Chat on WhatsApp" aria-label="WhatsApp support">💬</a>
+
+<!-- Mobile nav drawer -->
+<div class="mob-overlay" id="mobOverlay"></div>
+<div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-drawer-header">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <button class="mob-close" id="mobClose" aria-label="Close menu">✕</button>
+  </div>
+  <div class="mob-nav">
+    <div class="mob-nav-section">Shop by category</div>
+    <a href="category.html#nutrition"><span class="mn-icon">🥛</span>Nutrition &amp; Protein</a>
+    <a href="category.html#fibre"><span class="mn-icon">🌾</span>Fibre &amp; Satiety</a>
+    <a href="category.html#monitoring"><span class="mn-icon">⚖️</span>Monitoring</a>
+    <a href="category.html#fitness"><span class="mn-icon">💪</span>Fitness Equipment</a>
+    <a href="category.html#activity"><span class="mn-icon">🚶</span>Activity &amp; Walking</a>
+    <a href="category.html#kitchen"><span class="mn-icon">🍽️</span>Healthy Kitchen</a>
+    <a href="category.html#mindset"><span class="mn-icon">📔</span>Mindset &amp; Behaviour</a>
+    <a href="category.html#digital"><span class="mn-icon">📱</span>Digital Services</a>
+    <div class="mob-nav-section">More</div>
+    <a href="bundles.html"><span class="mn-icon">🎁</span>Bundles &amp; Kits</a>
+    <a href="about.html"><span class="mn-icon">🏥</span>About ObeWell</a>
+    <a href="blog.html"><span class="mn-icon">📖</span>Blog &amp; Knowledge</a>
+    <a href="cart.html"><span class="mn-icon">🛒</span>Your Cart</a>
+  </div>
+  <div class="mob-nav-footer">
+    <button class="mob-nav-cta" onclick="location.href='bundles.html'">🎁 Shop Bundles — Save up to 35%</button>
+    <button class="mob-nav-cta secondary" onclick="location.href='category.html'">🛒 Browse All Products</button>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<script src="site.js" defer></script>
+
+</body>
+</html>

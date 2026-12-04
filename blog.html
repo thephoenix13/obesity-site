@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ObeWell Blog — Obesity, Nutrition & Wellness">
+<meta property="og:description" content="Evidence-based articles on obesity management, GLP-1 medications, nutrition, fitness, and mindset. Written by our specialist panel.">
+<meta property="og:site_name" content="ObeWell">
+<meta name="twitter:card" content="summary_large_image">
+<title>ObeWell Blog — Obesity, Nutrition &amp; Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+:root {
+  --teal:#0A4A6B;--teal-mid:#1A6E96;--teal-lt:#E0EEF7;--teal-xlt:#F0F7FC;
+  --amber:#C96A08;--amber-lt:#FEF3E6;--amber-dark:#A35406;
+  --mint:#0D9488;--mint-lt:#E6F7F5;
+  --bg:#F5F7F9;--bg2:#FFFFFF;--bg3:#EEF3F7;
+  --fg:#111A22;--fg2:#3D5166;--fg3:#7A91A5;--border:#D5E2EC;
+  --star:#F59E0B;--sale:#DC2626;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit}
+
+.announce{background:var(--teal);color:#fff;text-align:center;font-size:13px;font-weight:500;padding:8px 16px}
+header{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:20px}
+.logo{font-family:'Instrument Serif',serif;font-size:26px;color:var(--teal);white-space:nowrap;flex-shrink:0}
+.logo em{color:var(--amber);font-style:normal}
+.search-wrap{flex:1;position:relative;max-width:520px}
+.search-wrap input{width:100%;padding:10px 44px 10px 16px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);font-size:14px;font-family:inherit;outline:none}
+.search-wrap input:focus{border-color:var(--teal-mid)}
+.search-wrap button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--fg3);font-size:18px}
+.header-actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+.h-btn{background:none;border:none;padding:8px 10px;border-radius:8px;color:var(--fg2);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+.h-btn .icon{font-size:20px;line-height:1}
+.h-btn.cart-btn{background:var(--teal);color:#fff;border-radius:10px;padding:8px 14px}
+nav.subnav{border-top:1px solid var(--border)}
+.subnav-inner{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;overflow-x:auto;scrollbar-width:none}
+.subnav-inner::-webkit-scrollbar{display:none}
+.subnav-inner a{white-space:nowrap;padding:10px 16px;font-size:13px;font-weight:600;color:var(--fg2);border-bottom:2px solid transparent;transition:color .2s}
+.subnav-inner a:hover,.subnav-inner a.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* BLOG HERO */
+.blog-hero{background:var(--teal-xlt);border-bottom:1px solid var(--border);padding:52px max(16px,env(safe-area-inset-left,0px))}
+.blog-hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:760px){.blog-hero-inner{grid-template-columns:1fr}}
+.blog-hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px}
+.blog-hero-title{font-family:'Instrument Serif',serif;font-size:clamp(30px,5vw,48px);color:var(--fg);margin-bottom:12px;text-wrap:balance}
+.blog-hero-title em{font-style:italic;color:var(--teal)}
+.blog-hero-sub{font-size:15px;color:var(--fg2);line-height:1.65;margin-bottom:24px}
+.blog-search{display:flex;gap:8px}
+.blog-search input{flex:1;padding:12px 16px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg2);color:var(--fg);font-size:14px;font-family:inherit;outline:none}
+.blog-search input:focus{border-color:var(--teal-mid)}
+.blog-search button{padding:12px 20px;background:var(--teal);color:#fff;border:none;border-radius:10px;font-weight:600;font-size:14px}
+.featured-article{background:var(--bg2);border:1px solid var(--border);border-radius:20px;overflow:hidden;text-decoration:none;transition:box-shadow .2s}
+.featured-article:hover{box-shadow:0 10px 36px rgba(10,74,107,.12)}
+.fa-img{background:linear-gradient(135deg,var(--teal),var(--teal-mid));aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:72px;position:relative;overflow:hidden}
+.fa-emoji-bg{position:absolute;font-size:160px;opacity:.1;bottom:-20px;right:-20px;line-height:1}
+.fa-body{padding:22px}
+.fa-tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-mid);background:var(--teal-lt);padding:3px 10px;border-radius:50px;margin-bottom:10px}
+.fa-title{font-family:'Instrument Serif',serif;font-size:22px;color:var(--fg);margin-bottom:8px;line-height:1.3;text-wrap:balance}
+.fa-excerpt{font-size:13px;color:var(--fg2);line-height:1.6;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fa-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--fg3)}
+.fa-avatar{width:28px;height:28px;border-radius:50%;background:var(--teal-lt);display:flex;align-items:center;justify-content:center;font-size:14px}
+
+/* CATEGORIES BAR */
+.categories-bar{background:var(--bg2);border-bottom:1px solid var(--border)}
+.cat-bar-inner{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.cat-bar-inner::-webkit-scrollbar{display:none}
+.cat-tab{white-space:nowrap;padding:13px 18px;font-size:13px;font-weight:600;color:var(--fg2);border:none;border-bottom:2px solid transparent;background:none;transition:color .2s;cursor:pointer}
+.cat-tab:hover,.cat-tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* BLOG LAYOUT */
+.blog-layout{max-width:1200px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left,0px)) 60px;display:grid;grid-template-columns:1fr 320px;gap:36px;align-items:start}
+@media(max-width:900px){.blog-layout{grid-template-columns:1fr}}
+
+/* ARTICLE GRID */
+.articles-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--fg3);margin-bottom:20px}
+.article-grid{display:flex;flex-direction:column;gap:20px}
+.article-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:180px 1fr;transition:box-shadow .2s;text-decoration:none}
+.article-card:hover{box-shadow:0 6px 24px rgba(10,74,107,.1)}
+@media(max-width:600px){.article-card{grid-template-columns:1fr}}
+.ac-img{background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:52px;min-height:140px}
+@media(max-width:600px){.ac-img{aspect-ratio:16/9;min-height:auto}}
+.ac-body{padding:18px}
+.ac-tag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:50px;margin-bottom:8px}
+.ac-tag.nutrition{background:var(--amber-lt);color:var(--amber)}
+.ac-tag.fitness{background:var(--mint-lt);color:var(--mint)}
+.ac-tag.mindset{background:#F3E8FF;color:#7C3AED}
+.ac-tag.monitoring{background:var(--teal-lt);color:var(--teal)}
+.ac-tag.glp1{background:#FEE2E2;color:#DC2626}
+.ac-tag.kitchen{background:#F0FDF4;color:#16A34A}
+.ac-title{font-family:'Instrument Serif',serif;font-size:19px;color:var(--fg);margin-bottom:6px;line-height:1.3;text-wrap:balance}
+.ac-excerpt{font-size:13px;color:var(--fg2);line-height:1.6;margin-bottom:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ac-meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--fg3);flex-wrap:wrap}
+.ac-author{display:flex;align-items:center;gap:5px}
+.ac-dot{width:3px;height:3px;border-radius:50%;background:var(--fg3)}
+.ac-read-time{display:flex;align-items:center;gap:4px}
+.ac-cta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--teal);margin-top:8px}
+.ac-cta:hover{text-decoration:underline}
+
+/* PAGINATION */
+.pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:32px}
+.page-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border);border-radius:9px;background:var(--bg2);font-size:14px;font-weight:600;color:var(--fg2);cursor:pointer;transition:all .2s}
+.page-btn:hover{border-color:var(--teal);color:var(--teal)}
+.page-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* SIDEBAR */
+.blog-sidebar{display:flex;flex-direction:column;gap:20px}
+.sidebar-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px}
+.sidebar-card h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--fg3);margin-bottom:14px}
+.topic-list{display:flex;flex-direction:column;gap:1px}
+.topic-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--fg2);cursor:pointer;transition:color .15s}
+.topic-item:last-child{border-bottom:none}
+.topic-item:hover{color:var(--teal)}
+.topic-count{font-size:12px;font-weight:600;background:var(--bg3);padding:2px 8px;border-radius:50px;color:var(--fg3)}
+.popular-posts{display:flex;flex-direction:column;gap:14px}
+.popular-post{display:flex;gap:12px;align-items:flex-start;text-decoration:none}
+.popular-post:hover .pp-title{color:var(--teal)}
+.pp-num{font-family:'Instrument Serif',serif;font-size:28px;color:var(--teal-lt);line-height:1;flex-shrink:0;width:30px}
+.pp-title{font-size:13px;font-weight:600;color:var(--fg);line-height:1.4;margin-bottom:3px}
+.pp-meta{font-size:11px;color:var(--fg3)}
+.newsletter-card{background:linear-gradient(135deg,var(--teal),var(--teal-mid));color:#fff;border-radius:16px;padding:22px}
+.newsletter-card h3{font-family:'Instrument Serif',serif;font-size:19px;margin-bottom:6px}
+.newsletter-card p{font-size:13px;opacity:.85;margin-bottom:16px;line-height:1.5}
+.newsletter-card input{width:100%;padding:10px 14px;border:none;border-radius:9px;font-size:14px;font-family:inherit;color:var(--fg);margin-bottom:10px;outline:none}
+.newsletter-card button{width:100%;padding:11px;background:var(--amber);color:#fff;border:none;border-radius:9px;font-weight:700;font-size:14px}
+.newsletter-card button:hover{background:var(--amber-dark)}
+.newsletter-card .nt-note{font-size:11px;opacity:.6;text-align:center;margin-top:8px}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:7px}
+.tag{display:inline-block;padding:5px 12px;border:1px solid var(--border);border-radius:50px;font-size:12px;font-weight:600;color:var(--fg2);cursor:pointer;transition:all .15s}
+.tag:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-lt)}
+
+footer{background:var(--teal);color:#fff;margin-top:0}
+.footer-top{max-width:1280px;margin:0 auto;padding:48px max(16px,env(safe-area-inset-left,0px)) 36px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+@media(max-width:860px){.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-top{grid-template-columns:1fr}}
+.footer-brand .logo{font-size:28px;margin-bottom:12px;color:#fff}
+.footer-brand p{font-size:13px;opacity:.75;line-height:1.7;max-width:280px}
+.footer-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;opacity:.8;margin-bottom:8px}
+.footer-col a:hover{opacity:1}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);max-width:1280px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;font-size:12px;opacity:.65;gap:12px;flex-wrap:wrap}
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.wa-float:hover{transform:scale(1.08)}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="announce">📖 Evidence-based articles by our specialist panel · No sponsored content, ever</div>
+
+<header>
+  <div class="header-top">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <div class="search-wrap">
+      <input type="search" placeholder="Search articles…">
+      <button>🔍</button>
+    </div>
+    <div class="header-actions">
+      <button class="h-btn"><span class="icon">👤</span><span>Account</span></button>
+      <button class="h-btn"><span class="icon">❤️</span><span>Wishlist</span></button>
+      <button class="h-btn cart-btn"><span class="icon">🛒</span><span>Cart</span></button>
+      <button id="mobMenuBtn" class="h-btn mob-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobDrawer"><span class="icon">☰</span><span>Menu</span></button>
+    </div>
+  </div>
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <a href="category.html#nutrition">Nutrition & Protein</a>
+      <a href="category.html#fibre">Fibre & Satiety</a>
+      <a href="category.html#monitoring">Monitoring</a>
+      <a href="category.html#fitness">Fitness</a>
+      <a href="category.html#activity">Activity</a>
+      <a href="category.html#kitchen">Healthy Kitchen</a>
+      <a href="category.html#mindset">Mindset</a>
+      <a href="bundles.html">Bundles & Kits</a>
+      <a href="category.html#digital">Digital Services</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+</header>
+
+<!-- BLOG HERO -->
+<section class="blog-hero">
+  <div class="blog-hero-inner">
+    <div>
+      <div class="blog-hero-eyebrow">ObeWell Knowledge Centre</div>
+      <h1 class="blog-hero-title">Science-backed <em>obesity insights</em> from our specialist panel</h1>
+      <p class="blog-hero-sub">No fads, no sponsored claims. Articles reviewed by obesity physicians, dietitians, and behavioural specialists.</p>
+      <div class="blog-search">
+        <input type="search" placeholder="Search articles, topics, conditions…">
+        <button>🔍 Search</button>
+      </div>
+    </div>
+    <a href="blog-post.html" class="featured-article">
+      <div class="fa-img">🥛<div class="fa-emoji-bg">🥛</div></div>
+      <div class="fa-body">
+        <span class="fa-tag">Nutrition</span>
+        <div class="fa-title">Which protein supplement is right for obesity management in 2025?</div>
+        <div class="fa-excerpt">With dozens of protein formats flooding the Indian market, our dietitian breaks down the evidence on whey, pea, soy, and plant blends — and what actually matters for fat loss with muscle preservation.</div>
+        <div class="fa-meta">
+          <div class="fa-avatar">👩‍⚕️</div>
+          <span>Dr. Meera Nair</span>
+          <span>·</span>
+          <span>8 min read</span>
+          <span>·</span>
+          <span>Nov 2025</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CATEGORIES BAR -->
+<div class="categories-bar">
+  <div class="cat-bar-inner">
+    <button class="cat-tab active" onclick="filterArticles('all',this)">All Articles</button>
+    <button class="cat-tab" onclick="filterArticles('nutrition',this)">Nutrition</button>
+    <button class="cat-tab" onclick="filterArticles('glp1',this)">GLP-1 & Medication</button>
+    <button class="cat-tab" onclick="filterArticles('fitness',this)">Fitness</button>
+    <button class="cat-tab" onclick="filterArticles('monitoring',this)">Monitoring</button>
+    <button class="cat-tab" onclick="filterArticles('mindset',this)">Mindset</button>
+    <button class="cat-tab" onclick="filterArticles('kitchen',this)">Healthy Kitchen</button>
+  </div>
+</div>
+
+<!-- BLOG LAYOUT -->
+<div class="blog-layout">
+  <!-- Articles -->
+  <div>
+    <div class="articles-label">Recent articles — 24 total</div>
+    <div class="article-grid">
+
+      <a href="blog-post.html" class="article-card" data-cat="glp1">
+        <div class="ac-img">💊</div>
+        <div class="ac-body">
+          <span class="ac-tag glp1">GLP-1 & Medication</span>
+          <div class="ac-title">What to eat on semaglutide: a practical guide for Indian patients</div>
+          <div class="ac-excerpt">GLP-1 agonists reduce appetite dramatically, but that creates a nutritional trap — eating too little means losing muscle, not just fat. Here's exactly what to prioritise.</div>
+          <div class="ac-meta">
+            <div class="ac-author"><span>👨‍⚕️</span><span>Dr. Suresh Pillai</span></div>
+            <div class="ac-dot"></div>
+            <span>12 min read</span>
+            <div class="ac-dot"></div>
+            <span>Nov 2025</span>
+          </div>
+          <span class="ac-cta">Read article →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="article-card" data-cat="monitoring">
+        <div class="ac-img">⚖️</div>
+        <div class="ac-body">
+          <span class="ac-tag monitoring">Monitoring</span>
+          <div class="ac-title">Beyond the scale: 7 numbers that matter more than your weight</div>
+          <div class="ac-excerpt">Waist circumference, body fat percentage, grip strength, resting heart rate — obesity physicians track these, but most patients never hear about them. Here's what to measure and why.</div>
+          <div class="ac-meta">
+            <div class="ac-author"><span>👩‍⚕️</span><span>Dr. Meera Nair</span></div>
+            <div class="ac-dot"></div>
+            <span>9 min read</span>
+            <div class="ac-dot"></div>
+            <span>Oct 2025</span>
+          </div>
+          <span class="ac-cta">Read article →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="article-card" data-cat="fitness">
+        <div class="ac-img">💪</div>
+        <div class="ac-body">
+          <span class="ac-tag fitness">Fitness</span>
+          <div class="ac-title">The beginner's resistance training guide for obesity management</div>
+          <div class="ac-excerpt">You don't need a gym membership or complex equipment. This evidence-based plan uses resistance bands and bodyweight to protect muscle during weight loss — starting from zero.</div>
+          <div class="ac-meta">
+            <div class="ac-author"><span>🏋️</span><span>Riya Desai</span></div>
+            <div class="ac-dot"></div>
+            <span>14 min read</span>
+            <div class="ac-dot"></div>
+            <span>Oct 2025</span>
+          </div>
+          <span class="ac-cta">Read article →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="article-card" data-cat="mindset">
+        <div class="ac-img">🧠</div>
+        <div class="ac-body">
+          <span class="ac-tag mindset">Mindset</span>
+          <div class="ac-title">Emotional eating in India: identifying triggers and breaking the cycle</div>
+          <div class="ac-excerpt">India's food culture is deeply emotional — festivals, family, celebration and stress are all woven through what and how much we eat. Understanding this is the first step to managing it.</div>
+          <div class="ac-meta">
+            <div class="ac-author"><span>🧠</span><span>Dr. Anjali Kapoor</span></div>
+            <div class="ac-dot"></div>
+            <span>10 min read</span>
+            <div class="ac-dot"></div>
+            <span>Sep 2025</span>
+          </div>
+          <span class="ac-cta">Read article →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="article-card" data-cat="kitchen">
+        <div class="ac-img">🥗</div>
+        <div class="ac-body">
+          <span class="ac-tag kitchen">Healthy Kitchen</span>
+          <div class="ac-title">How to cook Indian food for weight management without losing flavour</div>
+          <div class="ac-excerpt">Dal, roti, rice, sabzi — Indian home food can be a powerful tool for weight management when prepared with awareness of portion size, oil quantity, and cooking method. A dietitian's complete guide.</div>
+          <div class="ac-meta">
+            <div class="ac-author"><span>👨‍⚕️</span><span>Dr. Suresh Pillai</span></div>
+            <div class="ac-dot"></div>
+            <span>11 min read</span>
+            <div class="ac-dot"></div>
+            <span>Sep 2025</span>
+          </div>
+          <span class="ac-cta">Read article →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="article-card" data-cat="nutrition">
+        <div class="ac-img">🌾</div>
+        <div class="ac-body">
+          <span class="ac-tag nutrition">Nutrition</span>
+          <div class="ac-title">Psyllium husk: the most underrated tool in obesity management</div>
+          <div class="ac-excerpt">Isabgol has been in Indian households for generations. Modern obesity medicine has rediscovered it — here's the evidence on satiety, blood sugar, cholesterol, and constipation during GLP-1 therapy.</div>
+          <div class="ac-meta">
+            <div class="ac-author"><span>👩‍⚕️</span><span>Dr. Meera Nair</span></div>
+            <div class="ac-dot"></div>
+            <span>7 min read</span>
+            <div class="ac-dot"></div>
+            <span>Aug 2025</span>
+          </div>
+          <span class="ac-cta">Read article →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="article-card" data-cat="glp1">
+        <div class="ac-img">📉</div>
+        <div class="ac-body">
+          <span class="ac-tag glp1">GLP-1 & Medication</span>
+          <div class="ac-title">Managing constipation on GLP-1 agonists: what actually works</div>
+          <div class="ac-excerpt">Constipation is one of the most common — and underdiscussed — side effects of GLP-1 medications. Our gastro-focused dietitian explains the fibre-first approach and what supplements help.</div>
+          <div class="ac-meta">
+            <div class="ac-author"><span>👨‍⚕️</span><span>Dr. Suresh Pillai</span></div>
+            <div class="ac-dot"></div>
+            <span>8 min read</span>
+            <div class="ac-dot"></div>
+            <span>Aug 2025</span>
+          </div>
+          <span class="ac-cta">Read article →</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html" class="article-card" data-cat="fitness">
+        <div class="ac-img">🚶</div>
+        <div class="ac-body">
+          <span class="ac-tag fitness">Fitness</span>
+          <div class="ac-title">Why 10,000 steps a day is a good start — and what comes next</div>
+          <div class="ac-excerpt">Walking is the safest, most accessible form of exercise for people with obesity. But the evidence says it's just the foundation. Here's how to progress from daily steps to meaningful metabolic change.</div>
+          <div class="ac-meta">
+            <div class="ac-author"><span>🏋️</span><span>Riya Desai</span></div>
+            <div class="ac-dot"></div>
+            <span>9 min read</span>
+            <div class="ac-dot"></div>
+            <span>Jul 2025</span>
+          </div>
+          <span class="ac-cta">Read article →</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button class="page-btn arrow">‹</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn arrow">›</button>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="blog-sidebar">
+    <!-- Topics -->
+    <div class="sidebar-card">
+      <h3>Browse by topic</h3>
+      <div class="topic-list">
+        <div class="topic-item"><span>Nutrition & Protein</span><span class="topic-count">8</span></div>
+        <div class="topic-item"><span>GLP-1 & Medication</span><span class="topic-count">5</span></div>
+        <div class="topic-item"><span>Fitness & Exercise</span><span class="topic-count">4</span></div>
+        <div class="topic-item"><span>Mindset & Behaviour</span><span class="topic-count">3</span></div>
+        <div class="topic-item"><span>Monitoring & Tracking</span><span class="topic-count">2</span></div>
+        <div class="topic-item"><span>Healthy Kitchen</span><span class="topic-count">2</span></div>
+      </div>
+    </div>
+
+    <!-- Popular -->
+    <div class="sidebar-card">
+      <h3>Most-read articles</h3>
+      <div class="popular-posts">
+        <a href="blog-post.html" class="popular-post">
+          <div class="pp-num">01</div>
+          <div>
+            <div class="pp-title">Which protein supplement is right for obesity management?</div>
+            <div class="pp-meta">8 min read · 12,400 views</div>
+          </div>
+        </a>
+        <a href="blog-post.html" class="popular-post">
+          <div class="pp-num">02</div>
+          <div>
+            <div class="pp-title">What to eat on semaglutide: a practical guide</div>
+            <div class="pp-meta">12 min read · 9,800 views</div>
+          </div>
+        </a>
+        <a href="blog-post.html" class="popular-post">
+          <div class="pp-num">03</div>
+          <div>
+            <div class="pp-title">Psyllium husk: the most underrated tool in obesity management</div>
+            <div class="pp-meta">7 min read · 7,300 views</div>
+          </div>
+        </a>
+        <a href="blog-post.html" class="popular-post">
+          <div class="pp-num">04</div>
+          <div>
+            <div class="pp-title">Managing constipation on GLP-1 agonists</div>
+            <div class="pp-meta">8 min read · 6,100 views</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter-card">
+      <h3>Wellness Digest</h3>
+      <p>One evidence-based article every Tuesday. No spam, no ads — just clinical insight from our specialist panel.</p>
+      <input type="email" placeholder="Your email address">
+      <button>Subscribe →</button>
+      <div class="nt-note">📧 ~8,200 readers · Unsubscribe anytime</div>
+    </div>
+
+    <!-- Tags -->
+    <div class="sidebar-card">
+      <h3>Tags</h3>
+      <div class="tag-cloud">
+        <span class="tag">Protein</span>
+        <span class="tag">GLP-1</span>
+        <span class="tag">Semaglutide</span>
+        <span class="tag">Psyllium</span>
+        <span class="tag">Resistance training</span>
+        <span class="tag">Emotional eating</span>
+        <span class="tag">Portion control</span>
+        <span class="tag">Indian diet</span>
+        <span class="tag">Weight scale</span>
+        <span class="tag">Body fat</span>
+        <span class="tag">Constipation</span>
+        <span class="tag">Walking</span>
+        <span class="tag">CBT</span>
+        <span class="tag">Sleep</span>
+        <span class="tag">Bariatric</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Obe<em style="color:var(--amber)">Well</em></div>
+      <p>India's first science-backed obesity wellness store. Every product reviewed by obesity specialists.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="category.html#nutrition">Nutrition & Protein</a>
+      <a href="category.html#monitoring">Monitoring</a>
+      <a href="category.html#fitness">Fitness</a>
+      <a href="bundles.html">Bundles & Kits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About ObeWell</a>
+      <a href="blog.html">Blog</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Returns</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="contact.html">FAQs</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ObeWell. All rights reserved.</span>
+    <span>Privacy Policy · Terms · Refund Policy</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<!-- Mobile nav drawer -->
+<div class="mob-overlay" id="mobOverlay"></div>
+<div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-drawer-header">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <button class="mob-close" id="mobClose" aria-label="Close menu">✕</button>
+  </div>
+  <div class="mob-nav">
+    <div class="mob-nav-section">Shop by category</div>
+    <a href="category.html#nutrition"><span class="mn-icon">🥛</span>Nutrition &amp; Protein</a>
+    <a href="category.html#fibre"><span class="mn-icon">🌾</span>Fibre &amp; Satiety</a>
+    <a href="category.html#monitoring"><span class="mn-icon">⚖️</span>Monitoring</a>
+    <a href="category.html#fitness"><span class="mn-icon">💪</span>Fitness Equipment</a>
+    <a href="category.html#activity"><span class="mn-icon">🚶</span>Activity &amp; Walking</a>
+    <a href="category.html#kitchen"><span class="mn-icon">🍽️</span>Healthy Kitchen</a>
+    <a href="category.html#mindset"><span class="mn-icon">📔</span>Mindset</a>
+    <div class="mob-nav-section">More</div>
+    <a href="bundles.html"><span class="mn-icon">🎁</span>Bundles &amp; Kits</a>
+    <a href="about.html"><span class="mn-icon">🏥</span>About ObeWell</a>
+    <a href="blog.html" class="active"><span class="mn-icon">📖</span>Blog</a>
+    <a href="cart.html"><span class="mn-icon">🛒</span>Your Cart</a>
+  </div>
+  <div class="mob-nav-footer">
+    <button class="mob-nav-cta" onclick="location.href='category.html'">🛒 Shop Products</button>
+    <button class="mob-nav-cta secondary" onclick="location.href='bundles.html'">🎁 Explore Bundles</button>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<script src="site.js" defer></script>
+
+<script>
+function filterArticles(cat, btn) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.article-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Evidence-based guide to protein intake during weight loss. How much protein you really need, the best sources, and timing tips from obesity specialists.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Much Protein Do You Really Need During Weight Loss? — ObeWell Blog">
+<meta property="og:description" content="Evidence-based guide to protein intake during weight loss from ObeWell specialists.">
+<meta property="og:site_name" content="ObeWell">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://obewell.in/blog-post.html">
+<title>How Much Protein Do You Really Need During Weight Loss? — ObeWell Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--teal:#0A4A6B;--teal-mid:#1A6E96;--teal-lt:#E0EEF7;--teal-xlt:#F0F7FC;--amber:#C96A08;--amber-lt:#FEF3E6;--amber-dark:#A35406;--mint:#0D9488;--mint-lt:#E6F7F5;--bg:#F5F7F9;--bg2:#FFFFFF;--bg3:#EEF3F7;--fg:#111A22;--fg2:#3D5166;--fg3:#7A91A5;--border:#D5E2EC;--star:#F59E0B;--sale:#DC2626}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit}
+
+/* announce */
+.announce{background:var(--teal);color:#fff;text-align:center;font-size:13px;font-weight:500;padding:8px 16px}
+.announce span{display:none}.announce span.active{display:inline}
+
+/* header */
+header{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:20px}
+.logo{font-family:'Instrument Serif',serif;font-size:26px;color:var(--teal);white-space:nowrap;flex-shrink:0}
+.logo em{color:var(--amber);font-style:normal}
+.search-wrap{flex:1;position:relative;max-width:520px}
+.search-wrap input{width:100%;padding:10px 44px 10px 16px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s}
+.search-wrap input:focus{border-color:var(--teal-mid)}
+.search-wrap button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--fg3);font-size:18px}
+.header-actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+.h-btn{background:none;border:none;padding:8px 10px;border-radius:8px;color:var(--fg2);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;transition:color .2s;cursor:pointer}
+.h-btn:hover{color:var(--teal)}
+.h-btn .icon{font-size:20px;line-height:1}
+.h-btn.cart-btn{background:var(--teal);color:#fff;border-radius:10px;padding:8px 14px}
+.h-btn.cart-btn:hover{background:var(--teal-mid)}
+
+/* breadcrumb */
+.breadcrumb-bar{border-bottom:1px solid var(--border);background:var(--bg2)}
+.breadcrumb{max-width:860px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;align-items:center;font-size:13px;color:var(--fg3)}
+.breadcrumb a{color:var(--fg3)}
+.breadcrumb a:hover{color:var(--teal)}
+
+/* article layout */
+.article-wrap{max-width:860px;margin:40px auto 60px;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.article-header{margin-bottom:36px}
+.article-cat{display:inline-block;background:var(--teal-lt);color:var(--teal-mid);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:6px;margin-bottom:14px}
+.article-title{font-family:'Instrument Serif',serif;font-size:clamp(26px,4vw,40px);line-height:1.2;margin-bottom:16px;color:var(--fg);text-wrap:balance}
+.article-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--fg3);border-top:1px solid var(--border);padding-top:16px}
+.author-chip{display:flex;align-items:center;gap:8px}
+.author-avatar{width:36px;height:36px;border-radius:50%;background:var(--teal-lt);display:flex;align-items:center;justify-content:center;font-size:18px}
+.author-name{font-weight:600;color:var(--fg2)}
+.article-hero{width:100%;aspect-ratio:16/7;background:var(--teal-lt);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:80px;margin-bottom:36px;overflow:hidden;position:relative}
+.article-hero .hero-emoji-bg{position:absolute;font-size:200px;opacity:.08;user-select:none}
+
+/* article body */
+.article-body{font-size:16px;line-height:1.8;color:var(--fg2)}
+.article-body h2{font-family:'Instrument Serif',serif;font-size:24px;color:var(--fg);margin:36px 0 14px;text-wrap:balance}
+.article-body h3{font-size:17px;font-weight:700;color:var(--fg);margin:28px 0 10px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:0 0 18px 24px}
+.article-body li{margin-bottom:8px}
+.article-body .callout{background:var(--teal-lt);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:16px 20px;margin:28px 0;color:var(--fg)}
+.article-body .callout strong{color:var(--teal-mid)}
+.article-body .callout.amber{background:var(--amber-lt);border-color:var(--amber)}
+.article-body .callout.amber strong{color:var(--amber-dark)}
+.article-body .data-table{width:100%;border-collapse:collapse;margin:24px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.article-body .data-table th{background:var(--teal);color:#fff;padding:12px 16px;text-align:left;font-size:13px;font-weight:700}
+.article-body .data-table td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px}
+.article-body .data-table tr:last-child td{border:none}
+.article-body .data-table tr:nth-child(even) td{background:var(--bg3)}
+
+/* product recommendation strip */
+.reco-strip{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;margin:40px 0}
+.reco-strip h3{font-family:'Instrument Serif',serif;font-size:20px;margin-bottom:18px}
+.reco-strip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.reco-pill{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;transition:border-color .2s,box-shadow .2s;cursor:pointer}
+.reco-pill:hover{border-color:var(--teal);box-shadow:0 2px 12px rgba(10,74,107,.12)}
+.reco-pill .pill-emoji{font-size:36px;margin-bottom:8px}
+.reco-pill .pill-name{font-size:13px;font-weight:600;color:var(--fg);margin-bottom:4px}
+.reco-pill .pill-price{font-size:12px;color:var(--teal-mid);font-weight:700}
+
+/* tags */
+.article-tags{margin:40px 0;display:flex;flex-wrap:wrap;gap:8px}
+.article-tag{background:var(--bg3);color:var(--fg2);font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid var(--border)}
+
+/* author box */
+.author-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;gap:20px;align-items:flex-start;margin:48px 0 0}
+.author-box .avatar{width:60px;height:60px;border-radius:50%;background:var(--teal-lt);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
+.author-box .ab-name{font-weight:700;font-size:16px;margin-bottom:4px}
+.author-box .ab-role{font-size:13px;color:var(--teal-mid);margin-bottom:8px;font-weight:600}
+.author-box .ab-bio{font-size:14px;color:var(--fg2);line-height:1.6}
+
+/* related posts */
+.related-section{margin:60px 0 0}
+.related-section h2{font-family:'Instrument Serif',serif;font-size:24px;margin-bottom:20px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.related-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:box-shadow .2s}
+.related-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.related-card-img{aspect-ratio:16/9;background:var(--teal-lt);display:flex;align-items:center;justify-content:center;font-size:48px}
+.related-card-body{padding:16px}
+.related-card-cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-mid);margin-bottom:6px}
+.related-card-title{font-size:14px;font-weight:700;line-height:1.4;color:var(--fg);margin-bottom:8px}
+.related-card-meta{font-size:12px;color:var(--fg3)}
+
+/* footer */
+footer{background:var(--teal);color:#fff;padding:40px max(16px,env(safe-area-inset-left,0px))}
+.footer-top{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.15)}
+.footer-brand .logo{font-family:'Instrument Serif',serif;font-size:28px;color:#fff;margin-bottom:10px}
+.footer-brand .logo em{color:var(--amber);font-style:normal}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;max-width:280px}
+.footer-col h4{font-size:14px;font-weight:700;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6)}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.8);margin-bottom:8px;transition:color .2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{max-width:1280px;margin:0 auto;padding-top:24px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.5);flex-wrap:wrap;gap:8px}
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+
+@media(max-width:860px){
+  .footer-top{grid-template-columns:1fr 1fr;gap:24px}
+  .article-hero{aspect-ratio:16/9}
+  .reco-strip-grid{grid-template-columns:repeat(2,1fr)}
+  .related-grid{grid-template-columns:1fr}
+  .author-box{flex-direction:column}
+}
+@media(max-width:600px){
+  .footer-top{grid-template-columns:1fr}
+  .header-actions .h-btn span:last-child{display:none}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Announce bar -->
+<div class="announce">
+  <span id="a0" class="active">🚚 Free delivery on orders above ₹499</span>
+  <span id="a1">👨‍⚕️ Doctor-recommended products only</span>
+  <span id="a2">💊 COD available across India</span>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-top">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <div class="search-wrap">
+      <input type="search" placeholder="Search products, brands, categories…">
+      <button>🔍</button>
+    </div>
+    <div class="header-actions">
+      <button class="h-btn"><span class="icon">👤</span><span>Account</span></button>
+      <a href="cart.html" class="h-btn cart-btn"><span class="icon">🛒</span><span>Cart (0)</span></a>
+      <button id="mobMenuBtn" class="h-btn mob-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobDrawer"><span class="icon">☰</span><span>Menu</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb-bar" id="main-content">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>›</span>
+    <a href="blog.html">Blog</a>
+    <span>›</span>
+    <span>Protein During Weight Loss</span>
+  </div>
+</div>
+
+<!-- Article -->
+<div class="article-wrap">
+  <div class="article-header">
+    <span class="article-cat">Nutrition Science</span>
+    <h1 class="article-title">How Much Protein Do You Really Need During Weight Loss?</h1>
+    <div class="article-meta">
+      <div class="author-chip">
+        <div class="author-avatar">👩‍⚕️</div>
+        <div>
+          <div class="author-name">Dr. Meera Nair</div>
+          <div style="font-size:12px">Obesity &amp; Metabolic Medicine Specialist</div>
+        </div>
+      </div>
+      <span>📅 November 20, 2025</span>
+      <span>⏱ 7 min read</span>
+      <span>👁 4,312 views</span>
+    </div>
+  </div>
+
+  <!-- Hero image -->
+  <div class="article-hero">
+    <span class="hero-emoji-bg">🥛</span>
+    <span style="font-size:80px;position:relative;z-index:1">🥛</span>
+  </div>
+
+  <!-- Article body -->
+  <div class="article-body">
+    <p>When it comes to weight loss, most people obsess over calories — but protein may actually be the most important nutrient in your diet. And almost every person with obesity I see in my clinic is not eating enough of it.</p>
+
+    <div class="callout">
+      <strong>Key takeaway:</strong> Most adults trying to lose weight need between 1.2–1.6 grams of protein per kilogram of body weight per day — roughly double the standard RDA.
+    </div>
+
+    <h2>Why Protein Matters More When You're Losing Weight</h2>
+    <p>During caloric restriction, your body doesn't just burn fat — it also breaks down muscle. This is called <strong>lean mass loss</strong>, and it's particularly problematic for people with obesity because muscle is metabolically expensive tissue: it burns calories even at rest.</p>
+    <p>Eating adequate protein helps your body preserve muscle while losing fat — a state researchers call <em>body recomposition</em>. The result? You lose the same number of kilograms but end up stronger, with a higher resting metabolism, and far less likely to regain the weight.</p>
+
+    <h2>What Does the Evidence Say?</h2>
+    <p>Multiple randomised controlled trials have compared high-protein diets to standard-protein diets during weight loss. The consistent findings:</p>
+    <ul>
+      <li>High-protein groups lose <strong>more fat</strong> and preserve more muscle mass</li>
+      <li>Protein increases satiety hormones (GLP-1, PYY) and reduces the hunger hormone ghrelin</li>
+      <li>The thermic effect of protein is 20–30% — meaning you burn more calories just digesting it</li>
+      <li>Higher protein intake reduces late-night cravings by up to 60% in some studies</li>
+    </ul>
+
+    <h2>How Much Protein Do You Actually Need?</h2>
+    <p>The official RDA for protein is 0.8 g/kg/day — set to prevent deficiency in sedentary adults. For weight loss, this is far too low. Here's what the obesity medicine literature actually recommends:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>Goal</th><th>Protein Target</th><th>Example (80 kg person)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Weight maintenance</td><td>0.8–1.0 g/kg/day</td><td>64–80 g/day</td></tr>
+        <tr><td>Active weight loss</td><td>1.2–1.6 g/kg/day</td><td>96–128 g/day</td></tr>
+        <tr><td>Post-bariatric surgery</td><td>1.5–2.1 g/kg/day</td><td>120–168 g/day</td></tr>
+        <tr><td>High-intensity training</td><td>1.6–2.2 g/kg/day</td><td>128–176 g/day</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout amber">
+      <strong>Important:</strong> These targets are based on <em>ideal body weight</em>, not actual body weight. For someone with significant obesity, using actual weight can lead to unrealistically high — and potentially unsafe — protein targets. Talk to your dietitian or doctor to find your personal target.
+    </div>
+
+    <h2>The Best Protein Sources for Weight Loss</h2>
+    <p>Not all proteins are equal. What matters is the <strong>amino acid profile</strong> (specifically leucine content, which triggers muscle synthesis) and the protein-to-calorie ratio.</p>
+    <ul>
+      <li><strong>Whey protein concentrate/isolate:</strong> Highest biological value, fastest absorption, highest leucine. Ideal post-workout.</li>
+      <li><strong>Pea protein:</strong> Excellent plant-based option, nearly as effective as whey in studies. Good for vegetarians.</li>
+      <li><strong>Cottage cheese (paneer/chenna):</strong> Slow-digesting casein — ideal before bed to prevent overnight muscle breakdown.</li>
+      <li><strong>Chicken breast, fish, egg whites:</strong> High protein-to-calorie ratio, low saturated fat.</li>
+      <li><strong>Greek yoghurt, curd:</strong> Practical, inexpensive, available everywhere in India.</li>
+    </ul>
+
+    <h2>Timing: Does It Matter?</h2>
+    <p>Distributing protein evenly across meals appears to be more effective than front-loading or back-loading. Each meal should ideally contain 25–40 g of protein to maximally stimulate muscle protein synthesis — a process called <em>muscle protein synthetic threshold</em>.</p>
+    <p>Practical split for someone targeting 120 g/day:</p>
+    <ul>
+      <li>Breakfast: 30 g (e.g., 2 eggs + Greek yoghurt + protein shake)</li>
+      <li>Lunch: 35 g (e.g., 150 g grilled chicken breast)</li>
+      <li>Snack: 20 g (e.g., 1 scoop whey + milk)</li>
+      <li>Dinner: 35 g (e.g., 200 g fish or paneer)</li>
+    </ul>
+
+    <h3>What About Kidney Health?</h3>
+    <p>The concern that high protein damages healthy kidneys is largely a myth. Multiple systematic reviews have found <strong>no adverse effect on kidney function in people without pre-existing kidney disease</strong>. If you have CKD, diabetes-related nephropathy, or reduced GFR, speak to your nephrologist before increasing protein.</p>
+
+    <div class="callout">
+      <strong>Bottom line:</strong> If you have healthy kidneys, eating 1.2–1.6 g protein/kg/day is safe, evidence-based, and very likely to improve your weight loss outcomes significantly.
+    </div>
+
+    <h2>Practical Tips to Hit Your Protein Goal</h2>
+    <ol>
+      <li>Start your day with a protein-forward breakfast — it sets your appetite for the day</li>
+      <li>Keep a high-quality protein powder as a "top-up" tool, not a meal replacement</li>
+      <li>Prioritise protein before other macros when building your plate</li>
+      <li>Track your intake for 2 weeks — most people are shocked how far short they fall</li>
+      <li>Spread across 3–4 meals; don't try to get it all in one sitting</li>
+    </ol>
+  </div>
+
+  <!-- Product recommendations -->
+  <div class="reco-strip">
+    <h3>🛒 Recommended by Dr. Nair for this goal</h3>
+    <div class="reco-strip-grid">
+      <a href="product.html#10" class="reco-pill">
+        <div class="pill-emoji">🥛</div>
+        <div class="pill-name">Whey Protein Concentrate</div>
+        <div class="pill-price">From ₹999</div>
+      </a>
+      <a href="product.html#11" class="reco-pill">
+        <div class="pill-emoji">💪</div>
+        <div class="pill-name">Whey Protein Isolate</div>
+        <div class="pill-price">From ₹1,499</div>
+      </a>
+      <a href="product.html#15" class="reco-pill">
+        <div class="pill-emoji">🌱</div>
+        <div class="pill-name">Pea Protein</div>
+        <div class="pill-price">From ₹999</div>
+      </a>
+      <a href="category.html#nutrition" class="reco-pill">
+        <div class="pill-emoji">📦</div>
+        <div class="pill-name">View All Protein Products</div>
+        <div class="pill-price">26 products →</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Tags -->
+  <div class="article-tags">
+    <span class="article-tag">Protein</span>
+    <span class="article-tag">Nutrition</span>
+    <span class="article-tag">Weight Loss</span>
+    <span class="article-tag">Muscle Preservation</span>
+    <span class="article-tag">Evidence-Based</span>
+    <span class="article-tag">Obesity Medicine</span>
+  </div>
+
+  <!-- Author box -->
+  <div class="author-box">
+    <div class="avatar">👩‍⚕️</div>
+    <div>
+      <div class="ab-name">Dr. Meera Nair</div>
+      <div class="ab-role">MBBS, MD (Internal Medicine), Fellowship in Obesity Medicine</div>
+      <div class="ab-bio">Dr. Nair is the founder of ObeWell and an obesity physician with 14 years of clinical experience. She trained at the All India Institute of Medical Sciences and completed her fellowship in metabolic medicine in London. Her practice focuses on non-surgical obesity management using evidence-based nutrition, behavioural science, and pharmacotherapy where appropriate.</div>
+    </div>
+  </div>
+
+  <!-- Related posts -->
+  <div class="related-section">
+    <h2>Related Articles</h2>
+    <div class="related-grid">
+      <a href="blog-post.html" class="related-card">
+        <div class="related-card-img">🌾</div>
+        <div class="related-card-body">
+          <div class="related-card-cat">Nutrition Science</div>
+          <div class="related-card-title">The Underrated Role of Fibre in Obesity Management</div>
+          <div class="related-card-meta">Dr. Priya Sharma · 5 min read</div>
+        </div>
+      </a>
+      <a href="blog-post.html" class="related-card">
+        <div class="related-card-img">⚖️</div>
+        <div class="related-card-body">
+          <div class="related-card-cat">Monitoring</div>
+          <div class="related-card-title">Why Your Weighing Scale Is Lying To You (and what to track instead)</div>
+          <div class="related-card-meta">Dr. Meera Nair · 6 min read</div>
+        </div>
+      </a>
+      <a href="blog-post.html" class="related-card">
+        <div class="related-card-img">😴</div>
+        <div class="related-card-body">
+          <div class="related-card-cat">Sleep & Recovery</div>
+          <div class="related-card-title">The Sleep-Weight Connection: How 7 Hours Changes Everything</div>
+          <div class="related-card-meta">Dr. Rahul Verma · 4 min read</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Obe<em>Well</em></div>
+      <p>India's first clinician-curated marketplace for obesity and metabolic wellness products.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="category.html#nutrition">Nutrition &amp; Protein</a>
+      <a href="category.html#fibre">Fibre &amp; Satiety</a>
+      <a href="category.html#monitoring">Monitoring</a>
+      <a href="bundles.html">Bundles &amp; Kits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About ObeWell</a>
+      <a href="blog.html">Blog</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Contact Us</a>
+      <a href="#">Track Order</a>
+      <a href="#">Returns</a>
+      <a href="#">FAQs</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ObeWell Health Pvt. Ltd. All rights reserved.</span>
+    <span>Privacy · Terms · Sitemap</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<!-- Mobile nav drawer -->
+<div class="mob-overlay" id="mobOverlay"></div>
+<div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-drawer-header">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <button class="mob-close" id="mobClose" aria-label="Close menu">✕</button>
+  </div>
+  <div class="mob-nav">
+    <div class="mob-nav-section">Shop by category</div>
+    <a href="category.html#nutrition"><span class="mn-icon">🥛</span>Nutrition &amp; Protein</a>
+    <a href="category.html#fibre"><span class="mn-icon">🌾</span>Fibre &amp; Satiety</a>
+    <a href="category.html#monitoring"><span class="mn-icon">⚖️</span>Monitoring</a>
+    <a href="category.html#fitness"><span class="mn-icon">💪</span>Fitness Equipment</a>
+    <a href="category.html#activity"><span class="mn-icon">🚶</span>Activity &amp; Walking</a>
+    <a href="category.html#kitchen"><span class="mn-icon">🍽️</span>Healthy Kitchen</a>
+    <a href="category.html#mindset"><span class="mn-icon">📔</span>Mindset</a>
+    <div class="mob-nav-section">More</div>
+    <a href="bundles.html"><span class="mn-icon">🎁</span>Bundles &amp; Kits</a>
+    <a href="about.html"><span class="mn-icon">🏥</span>About ObeWell</a>
+    <a href="blog.html" class="active"><span class="mn-icon">📖</span>Blog</a>
+    <a href="cart.html"><span class="mn-icon">🛒</span>Your Cart</a>
+  </div>
+  <div class="mob-nav-footer">
+    <button class="mob-nav-cta" onclick="location.href='category.html'">🛒 Shop Products</button>
+    <button class="mob-nav-cta secondary" onclick="location.href='bundles.html'">🎁 Explore Bundles</button>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<script src="site.js" defer></script>
+</body>
+</html>

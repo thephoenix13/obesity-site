@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About ObeWell — India's Obesity Wellness Store">
+<meta property="og:description" content="ObeWell was founded by an obesity physician to give patients honest, clinician-reviewed products. Learn our story, mission, and specialist panel.">
+<meta property="og:site_name" content="ObeWell">
+<meta name="twitter:card" content="summary_large_image">
+<title>About ObeWell — India's Obesity Wellness Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+:root {
+  --teal:#0A4A6B;--teal-mid:#1A6E96;--teal-lt:#E0EEF7;--teal-xlt:#F0F7FC;
+  --amber:#C96A08;--amber-lt:#FEF3E6;--amber-dark:#A35406;
+  --mint:#0D9488;--mint-lt:#E6F7F5;
+  --bg:#F5F7F9;--bg2:#FFFFFF;--bg3:#EEF3F7;
+  --fg:#111A22;--fg2:#3D5166;--fg3:#7A91A5;--border:#D5E2EC;
+  --star:#F59E0B;--sale:#DC2626;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit}
+
+.announce{background:var(--teal);color:#fff;text-align:center;font-size:13px;font-weight:500;padding:8px 16px}
+header{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:20px}
+.logo{font-family:'Instrument Serif',serif;font-size:26px;color:var(--teal);white-space:nowrap;flex-shrink:0}
+.logo em{color:var(--amber);font-style:normal}
+.search-wrap{flex:1;position:relative;max-width:520px}
+.search-wrap input{width:100%;padding:10px 44px 10px 16px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);font-size:14px;font-family:inherit;outline:none}
+.search-wrap input:focus{border-color:var(--teal-mid)}
+.search-wrap button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--fg3);font-size:18px}
+.header-actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+.h-btn{background:none;border:none;padding:8px 10px;border-radius:8px;color:var(--fg2);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+.h-btn .icon{font-size:20px;line-height:1}
+.h-btn.cart-btn{background:var(--teal);color:#fff;border-radius:10px;padding:8px 14px}
+nav.subnav{border-top:1px solid var(--border)}
+.subnav-inner{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;overflow-x:auto;scrollbar-width:none}
+.subnav-inner::-webkit-scrollbar{display:none}
+.subnav-inner a{white-space:nowrap;padding:10px 16px;font-size:13px;font-weight:600;color:var(--fg2);border-bottom:2px solid transparent;transition:color .2s}
+.subnav-inner a:hover,.subnav-inner a.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* HERO */
+.about-hero{background:linear-gradient(160deg,var(--teal) 0%,var(--teal-mid) 60%,#0D7A8A 100%);color:#fff;padding:72px max(16px,env(safe-area-inset-left,0px))}
+.hero-inner{max-width:960px;margin:0 auto;text-align:center}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:16px}
+.hero-title{font-family:'Instrument Serif',serif;font-size:clamp(36px,6vw,60px);line-height:1.1;text-wrap:balance;margin-bottom:20px}
+.hero-title em{font-style:italic}
+.hero-sub{font-size:17px;opacity:.88;line-height:1.65;max-width:640px;margin:0 auto 36px}
+.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Instrument Serif',serif;font-size:40px;line-height:1}
+.hero-stat-label{font-size:12px;opacity:.7;margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+
+/* STORY */
+.story-section{max-width:900px;margin:0 auto;padding:72px max(16px,env(safe-area-inset-left,0px))}
+.story-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:10px}
+.story-title{font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,40px);color:var(--fg);margin-bottom:28px;text-wrap:balance}
+.story-title em{font-style:italic;color:var(--teal)}
+.story-body{font-size:16px;color:var(--fg2);line-height:1.75}
+.story-body p{margin-bottom:20px}
+.story-body p:last-child{margin-bottom:0}
+.story-pullquote{background:var(--teal-lt);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;padding:20px 24px;margin:32px 0;font-family:'Instrument Serif',serif;font-size:20px;color:var(--teal);font-style:italic;line-height:1.5}
+
+/* PROBLEM SECTION */
+.problem-section{background:var(--amber-lt);border-top:1px solid #FDDBB8;border-bottom:1px solid #FDDBB8;padding:60px max(16px,env(safe-area-inset-left,0px))}
+.problem-inner{max-width:1100px;margin:0 auto}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fg3);margin-bottom:6px}
+.section-title{font-family:'Instrument Serif',serif;font-size:clamp(24px,3.5vw,36px);color:var(--fg);margin-bottom:8px;text-wrap:balance}
+.section-title em{font-style:italic;color:var(--amber)}
+.section-sub{color:var(--fg2);font-size:15px;max-width:580px;line-height:1.6;margin-bottom:36px}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:760px){.problem-grid{grid-template-columns:1fr}}
+.problem-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:22px}
+.problem-icon{font-size:36px;margin-bottom:14px}
+.problem-card h3{font-size:15px;font-weight:700;color:var(--fg);margin-bottom:8px}
+.problem-card p{font-size:13px;color:var(--fg2);line-height:1.6}
+
+/* MISSION */
+.mission-section{max-width:1100px;margin:0 auto;padding:72px max(16px,env(safe-area-inset-left,0px))}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:760px){.mission-grid{grid-template-columns:1fr}}
+.mission-pillars{display:flex;flex-direction:column;gap:16px;margin-top:32px}
+.pillar{display:flex;gap:16px;align-items:flex-start;padding:18px;background:var(--bg2);border:1px solid var(--border);border-radius:14px}
+.pillar-icon{font-size:28px;flex-shrink:0;line-height:1;margin-top:2px}
+.pillar h4{font-size:14px;font-weight:700;color:var(--fg);margin-bottom:4px}
+.pillar p{font-size:13px;color:var(--fg2);line-height:1.5}
+.mission-visual{background:linear-gradient(135deg,var(--teal-xlt),var(--teal-lt));border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:20px}
+.mv-stat{display:flex;gap:16px;align-items:center;background:var(--bg2);border-radius:14px;padding:16px 20px}
+.mv-emoji{font-size:32px}
+.mv-label{font-size:12px;color:var(--fg3);margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em}
+.mv-val{font-family:'Instrument Serif',serif;font-size:24px;color:var(--teal);line-height:1}
+
+/* TEAM */
+.team-section{background:var(--teal-xlt);padding:72px max(16px,env(safe-area-inset-left,0px))}
+.team-inner{max-width:1100px;margin:0 auto}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
+@media(max-width:900px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.team-grid{grid-template-columns:1fr}}
+.team-card{background:var(--bg2);border:1px solid var(--border);border-radius:18px;overflow:hidden;text-align:center}
+.team-avatar{width:100%;aspect-ratio:1;background:linear-gradient(135deg,var(--teal-lt),var(--teal-xlt));display:flex;align-items:center;justify-content:center;font-size:72px}
+.team-body{padding:18px 14px}
+.team-name{font-size:15px;font-weight:700;color:var(--fg);margin-bottom:3px}
+.team-role{font-size:12px;color:var(--teal-mid);font-weight:600;margin-bottom:6px}
+.team-desc{font-size:12px;color:var(--fg2);line-height:1.5}
+.team-quals{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;justify-content:center}
+.qual-tag{font-size:10px;padding:3px 8px;background:var(--teal-lt);color:var(--teal);border-radius:50px;font-weight:600}
+
+/* VALUES */
+.values-section{max-width:1100px;margin:0 auto;padding:72px max(16px,env(safe-area-inset-left,0px))}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+@media(max-width:760px){.values-grid{grid-template-columns:1fr}}
+.value-card{padding:28px;border-radius:18px;background:var(--bg2);border:1px solid var(--border)}
+.value-num{font-family:'Instrument Serif',serif;font-size:48px;color:var(--teal-lt);line-height:1;margin-bottom:12px}
+.value-title{font-size:16px;font-weight:700;color:var(--fg);margin-bottom:8px}
+.value-text{font-size:13px;color:var(--fg2);line-height:1.6}
+
+/* PRESS */
+.press-section{background:var(--bg2);padding:48px max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.press-inner{max-width:1100px;margin:0 auto;text-align:center}
+.press-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--fg3);margin-bottom:24px}
+.press-logos{display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap}
+.press-logo{font-size:14px;font-weight:700;color:var(--fg3);opacity:.5;letter-spacing:.05em;text-transform:uppercase}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--teal),var(--teal-mid));color:#fff;padding:72px max(16px,env(safe-area-inset-left,0px));text-align:center}
+.cta-inner{max-width:700px;margin:0 auto}
+.cta-title{font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,44px);margin-bottom:14px;text-wrap:balance}
+.cta-title em{font-style:italic}
+.cta-sub{font-size:16px;opacity:.85;margin-bottom:32px;line-height:1.6}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:14px 32px;background:#fff;color:var(--teal);border:none;border-radius:50px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--teal-lt)}
+.btn-secondary{padding:13px 28px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:50px;font-weight:600;font-size:15px}
+.btn-secondary:hover{border-color:#fff}
+
+footer{background:var(--teal);color:#fff}
+.footer-top{max-width:1280px;margin:0 auto;padding:48px max(16px,env(safe-area-inset-left,0px)) 36px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+@media(max-width:860px){.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-top{grid-template-columns:1fr}}
+.footer-brand .logo{font-size:28px;margin-bottom:12px;color:#fff}
+.footer-brand p{font-size:13px;opacity:.75;line-height:1.7;max-width:280px}
+.footer-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;opacity:.8;margin-bottom:8px}
+.footer-col a:hover{opacity:1}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);max-width:1280px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;font-size:12px;opacity:.65;gap:12px;flex-wrap:wrap}
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.wa-float:hover{transform:scale(1.08)}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+<div class="announce">👨‍⚕️ Every product reviewed by our obesity specialist panel · 🌱 Science, not fads</div>
+
+<header>
+  <div class="header-top">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <div class="search-wrap">
+      <input type="search" placeholder="Search products…">
+      <button>🔍</button>
+    </div>
+    <div class="header-actions">
+      <button class="h-btn"><span class="icon">👤</span><span>Account</span></button>
+      <button class="h-btn"><span class="icon">❤️</span><span>Wishlist</span></button>
+      <button class="h-btn cart-btn"><span class="icon">🛒</span><span>Cart</span></button>
+      <button id="mobMenuBtn" class="h-btn mob-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobDrawer"><span class="icon">☰</span><span>Menu</span></button>
+    </div>
+  </div>
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <a href="category.html#nutrition">Nutrition & Protein</a>
+      <a href="category.html#fibre">Fibre & Satiety</a>
+      <a href="category.html#monitoring">Monitoring</a>
+      <a href="category.html#fitness">Fitness</a>
+      <a href="category.html#activity">Activity</a>
+      <a href="category.html#kitchen">Healthy Kitchen</a>
+      <a href="category.html#mindset">Mindset</a>
+      <a href="bundles.html">Bundles & Kits</a>
+      <a href="category.html#digital">Digital Services</a>
+      <a href="about.html" class="active">About</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Our story</div>
+    <h1 class="hero-title">Built from the clinic, <em>for the patient</em></h1>
+    <p class="hero-sub">ObeWell was founded because India's obesity epidemic deserved better than generic diet pills and unreviewed supplements. We built the store we wished existed.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">122+</div>
+        <div class="hero-stat-label">Curated Products</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">12</div>
+        <div class="hero-stat-label">Specialist Reviewers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">28</div>
+        <div class="hero-stat-label">Cities Served</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4.8★</div>
+        <div class="hero-stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="story-eyebrow">How we started</div>
+  <h2 class="story-title">From clinic frustration <em>to India's first</em> obesity wellness store</h2>
+  <div class="story-body">
+    <p>In 2023, Dr. Meera Nair — an obesity medicine specialist at a Mumbai hospital — noticed something troubling. Her patients were motivated, following their treatment plans, and eager to invest in tools that would support their journey. But every time they searched online for a protein powder, a weighing scale, or a food journal, they were met with a confusing maze of misleading claims, unverified supplements, and products designed for bodybuilders, not patients managing obesity.</p>
+    <p>She began curating a personal list — products she could actually recommend. The list grew. Fellow clinicians started sharing it. It became a trusted resource among obesity specialists, bariatric dietitians, and exercise physiologists across the country.</p>
+    <div class="story-pullquote">"My patients didn't need magic. They needed the right tools, clearly explained, with honest prices and doctors behind every recommendation."<br><span style="font-size:14px;font-style:normal;opacity:.7">— Dr. Meera Nair, Founder</span></div>
+    <p>ObeWell launched in 2024 as the world's first e-commerce store dedicated entirely to obesity management tools. Not supplements with exaggerated promises. Not diet plans. Tools — the protein powders, monitoring devices, fitness equipment, kitchen aids, and mindset journals that evidence-based obesity medicine actually prescribes.</p>
+    <p>Today, we serve patients, caregivers, and clinicians across 28 Indian cities. Every product on our platform is reviewed by our specialist panel. Every description is written to inform, not to sell.</p>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section class="problem-section">
+  <div class="problem-inner">
+    <div class="section-eyebrow">Why ObeWell exists</div>
+    <h2 class="section-title">The problem with <em>obesity shopping</em> in India</h2>
+    <p class="section-sub">People managing obesity face unique, frustrating barriers when trying to buy the right products.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">🧪</div>
+        <h3>Unverified supplements flood the market</h3>
+        <p>80% of weight-loss supplements in India have no clinical evidence. Many contain unlisted stimulants or dangerously high doses of active compounds. Patients can't tell the difference.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🛒</div>
+        <h3>No specialised store for obesity tools</h3>
+        <p>Generic e-commerce platforms don't distinguish between a casual gym-goer's protein and a GLP-1 patient's nutritional needs. Clinicians had nowhere to send patients.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🏷️</div>
+        <h3>Misleading labels and marketing claims</h3>
+        <p>Terms like "fat-burning," "metabolism-boosting," and "detox" are legally unregulated in India. Products exploiting these terms outnumber honest ones 10 to 1.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission-section">
+  <div class="mission-grid">
+    <div>
+      <div class="section-eyebrow">Our mission</div>
+      <h2 class="section-title">Honest tools, <em>real outcomes</em></h2>
+      <p style="font-size:15px;color:var(--fg2);line-height:1.7;margin-bottom:24px">We exist to close the gap between what obesity medicine prescribes and what patients can actually find and trust to buy. Every decision we make — which products to carry, how to describe them, what price to set — is filtered through one question: does this genuinely help someone managing their weight?</p>
+      <div class="mission-pillars">
+        <div class="pillar">
+          <span class="pillar-icon">🏥</span>
+          <div>
+            <h4>Clinician-led curation</h4>
+            <p>Our product panel includes obesity physicians, bariatric dietitians, exercise physiologists, and behavioural counsellors. Products that don't pass their review don't reach our shelves.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">📋</span>
+          <div>
+            <h4>Radical label transparency</h4>
+            <p>Every product page includes a clear cautions section. We tell you what to watch for, who should avoid it, and what the evidence actually says — not what the manufacturer claims.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">💰</span>
+          <div>
+            <h4>Fair pricing, always</h4>
+            <p>We don't mark up products because patients are desperate. Our margins are fixed and published. Bundles are priced to pass genuine savings to the buyer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mission-visual">
+      <div class="mv-stat">
+        <span class="mv-emoji">🏥</span>
+        <div>
+          <div class="mv-label">Products reviewed</div>
+          <div class="mv-val">122+ items</div>
+        </div>
+      </div>
+      <div class="mv-stat">
+        <span class="mv-emoji">👨‍⚕️</span>
+        <div>
+          <div class="mv-label">Specialist reviewers</div>
+          <div class="mv-val">12 doctors</div>
+        </div>
+      </div>
+      <div class="mv-stat">
+        <span class="mv-emoji">❌</span>
+        <div>
+          <div class="mv-label">Products rejected</div>
+          <div class="mv-val">340+ items</div>
+        </div>
+      </div>
+      <div class="mv-stat">
+        <span class="mv-emoji">⭐</span>
+        <div>
+          <div class="mv-label">Customer satisfaction</div>
+          <div class="mv-val">4.8 / 5.0</div>
+        </div>
+      </div>
+      <div class="mv-stat">
+        <span class="mv-emoji">🌍</span>
+        <div>
+          <div class="mv-label">Cities delivered</div>
+          <div class="mv-val">28 cities</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="team-inner">
+    <div class="section-eyebrow">The expert panel</div>
+    <h2 class="section-title">The specialists <em>behind every product</em></h2>
+    <p class="section-sub" style="margin-bottom:0">Our advisory panel reviews, approves, and re-audits every product on the platform annually.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👩‍⚕️</div>
+        <div class="team-body">
+          <div class="team-name">Dr. Meera Nair</div>
+          <div class="team-role">Founder & Obesity Physician</div>
+          <div class="team-desc">12 years in clinical obesity medicine. Trained at AIIMS Delhi and Johns Hopkins.</div>
+          <div class="team-quals"><span class="qual-tag">MD Medicine</span><span class="qual-tag">Obesity Medicine</span></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍⚕️</div>
+        <div class="team-body">
+          <div class="team-name">Dr. Suresh Pillai</div>
+          <div class="team-role">Bariatric Dietitian</div>
+          <div class="team-desc">Specialises in GLP-1 patient nutrition and post-bariatric dietary rehabilitation.</div>
+          <div class="team-quals"><span class="qual-tag">MSc Nutrition</span><span class="qual-tag">RD, India</span></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🏋️</div>
+        <div class="team-body">
+          <div class="team-name">Riya Desai</div>
+          <div class="team-role">Exercise Physiologist</div>
+          <div class="team-desc">Designs resistance training protocols for obesity and metabolic disease.</div>
+          <div class="team-quals"><span class="qual-tag">MSc Ex. Physiology</span><span class="qual-tag">CSCS</span></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🧠</div>
+        <div class="team-body">
+          <div class="team-name">Dr. Anjali Kapoor</div>
+          <div class="team-role">Behavioural Psychologist</div>
+          <div class="team-desc">CBT specialist for emotional eating, body image, and sustainable habit formation.</div>
+          <div class="team-quals"><span class="qual-tag">PhD Psychology</span><span class="qual-tag">CBT Certified</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="section-eyebrow">What we stand for</div>
+  <h2 class="section-title">Our <em>core values</em></h2>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-num">01</div>
+      <div class="value-title">Evidence over marketing</div>
+      <div class="value-text">We carry nothing that hasn't been reviewed against published clinical evidence. If a product's marketing claim isn't backed by a credible study, it doesn't appear on our platform — regardless of how popular it is.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-num">02</div>
+      <div class="value-title">Dignity in every interaction</div>
+      <div class="value-text">People managing obesity face stigma daily. Our product descriptions, our customer service, and our brand voice are written to empower — never to shame, never to exploit vulnerability, never to promise the impossible.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-num">03</div>
+      <div class="value-title">Transparency as a default</div>
+      <div class="value-text">We publish our curation criteria. We disclose our margins. We tell you what a product can't do as clearly as what it can. Our "What to watch for" section exists on every product page — this is rare in e-commerce, and we're proud of it.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-num">04</div>
+      <div class="value-title">The whole person</div>
+      <div class="value-text">Weight management is not just about food. Sleep, stress, movement, monitoring, mindset, and social support all matter. Our product range reflects this — we're the only obesity store that covers all eight dimensions of treatment.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-num">05</div>
+      <div class="value-title">Clinician partnership</div>
+      <div class="value-text">We exist to support the treating team, not replace it. Our products are described in a way that respects and amplifies clinical guidance. Doctors can send patients to ObeWell knowing they'll find exactly what was prescribed.</div>
+    </div>
+    <div class="value-card">
+      <div class="value-num">06</div>
+      <div class="value-title">Long-term thinking</div>
+      <div class="value-text">We don't carry products that deliver quick wins at the cost of long-term health. We refuse categories like unregulated meal-replacement shakes, laxative teas, and appetite suppressants with unproven safety profiles.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press-section">
+  <div class="press-inner">
+    <div class="press-label">As featured in</div>
+    <div class="press-logos">
+      <span class="press-logo">The Hindu</span>
+      <span class="press-logo">Mint</span>
+      <span class="press-logo">India Today</span>
+      <span class="press-logo">NDTV Health</span>
+      <span class="press-logo">Economic Times</span>
+      <span class="press-logo">Femina</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-title">Ready to build your <em>wellness toolkit</em>?</h2>
+    <p class="cta-sub">Browse 122+ doctor-reviewed products or start with one of our expert-designed bundles. Every purchase comes with our promise: honest products, honest prices.</p>
+    <div class="cta-btns">
+      <a href="index.html" class="btn-primary">🛒 Shop Products</a>
+      <a href="bundles.html" class="btn-secondary">🎁 Explore Bundles</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Obe<em style="color:var(--amber)">Well</em></div>
+      <p>India's first science-backed obesity wellness store. Every product reviewed by obesity specialists.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="category.html#nutrition">Nutrition & Protein</a>
+      <a href="category.html#monitoring">Monitoring</a>
+      <a href="category.html#fitness">Fitness</a>
+      <a href="bundles.html">Bundles & Kits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About ObeWell</a>
+      <a href="blog.html">Blog</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact Us</a>
+      <a href="#">FAQs</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ObeWell. All rights reserved.</span>
+    <span>Privacy Policy · Terms · Refund Policy</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/919999999999" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<!-- Mobile nav drawer -->
+<div class="mob-overlay" id="mobOverlay"></div>
+<div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-drawer-header">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <button class="mob-close" id="mobClose" aria-label="Close menu">✕</button>
+  </div>
+  <div class="mob-nav">
+    <div class="mob-nav-section">Shop by category</div>
+    <a href="category.html#nutrition"><span class="mn-icon">🥛</span>Nutrition &amp; Protein</a>
+    <a href="category.html#fibre"><span class="mn-icon">🌾</span>Fibre &amp; Satiety</a>
+    <a href="category.html#monitoring"><span class="mn-icon">⚖️</span>Monitoring</a>
+    <a href="category.html#fitness"><span class="mn-icon">💪</span>Fitness Equipment</a>
+    <a href="category.html#activity"><span class="mn-icon">🚶</span>Activity &amp; Walking</a>
+    <a href="category.html#kitchen"><span class="mn-icon">🍽️</span>Healthy Kitchen</a>
+    <a href="category.html#mindset"><span class="mn-icon">📔</span>Mindset</a>
+    <div class="mob-nav-section">More</div>
+    <a href="bundles.html"><span class="mn-icon">🎁</span>Bundles &amp; Kits</a>
+    <a href="about.html" class="active"><span class="mn-icon">🏥</span>About ObeWell</a>
+    <a href="blog.html"><span class="mn-icon">📖</span>Blog</a>
+    <a href="cart.html"><span class="mn-icon">🛒</span>Your Cart</a>
+  </div>
+  <div class="mob-nav-footer">
+    <button class="mob-nav-cta" onclick="location.href='category.html'">🛒 Shop Products</button>
+    <button class="mob-nav-cta secondary" onclick="location.href='bundles.html'">🎁 Explore Bundles</button>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<script src="site.js" defer></script>
+</body>
+</html>

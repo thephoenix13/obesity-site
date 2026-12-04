@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whey Protein Concentrate — ObeWell</title>
+<meta name="description" content="High-quality Whey Protein Concentrate to support your weight management and fitness goals. Clinically recommended by ObeWell specialists.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Whey Protein Concentrate — ObeWell">
+<meta property="og:description" content="High-quality Whey Protein Concentrate to support your weight management and fitness goals.">
+<meta property="og:image" content="https://obewell.in/images/og-product.jpg">
+<meta property="og:url" content="https://obewell.in/product.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Whey Protein Concentrate — ObeWell">
+<meta name="twitter:description" content="High-quality Whey Protein Concentrate for weight management.">
+<link rel="canonical" href="https://obewell.in/product.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:       #0A4A6B;
+  --teal-mid:   #1A6E96;
+  --teal-lt:    #E0EEF7;
+  --teal-xlt:   #F0F7FC;
+  --amber:      #C96A08;
+  --amber-lt:   #FEF3E6;
+  --amber-dark: #A35406;
+  --mint:       #0D9488;
+  --mint-lt:    #E6F7F5;
+  --bg:         #F5F7F9;
+  --bg2:        #FFFFFF;
+  --bg3:        #EEF3F7;
+  --fg:         #111A22;
+  --fg2:        #3D5166;
+  --fg3:        #7A91A5;
+  --border:     #D5E2EC;
+  --star:       #F59E0B;
+  --sale:       #DC2626;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit}
+
+/* ── ANNOUNCE BAR ── */
+.announce{background:var(--teal);color:#fff;text-align:center;font-size:13px;font-weight:500;padding:8px 16px}
+.announce span{display:none}.announce span.active{display:inline}
+
+/* ── HEADER ── */
+header{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:20px}
+.logo{font-family:'Instrument Serif',serif;font-size:26px;color:var(--teal);white-space:nowrap;flex-shrink:0}
+.logo em{color:var(--amber);font-style:normal}
+.search-wrap{flex:1;position:relative;max-width:520px}
+.search-wrap input{width:100%;padding:10px 44px 10px 16px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s}
+.search-wrap input:focus{border-color:var(--teal-mid)}
+.search-wrap button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--fg3);font-size:18px}
+.header-actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+.h-btn{background:none;border:none;padding:8px 10px;border-radius:8px;color:var(--fg2);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;transition:color .2s}
+.h-btn:hover{color:var(--teal)}
+.h-btn .icon{font-size:20px;line-height:1}
+.h-btn.cart-btn{background:var(--teal);color:#fff;border-radius:10px;padding:8px 14px}
+.h-btn.cart-btn:hover{background:var(--teal-mid)}
+nav.subnav{border-top:1px solid var(--border)}
+.subnav-inner{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;overflow-x:auto;scrollbar-width:none}
+.subnav-inner::-webkit-scrollbar{display:none}
+.subnav-inner a{white-space:nowrap;padding:10px 16px;font-size:13px;font-weight:600;color:var(--fg2);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.subnav-inner a:hover,.subnav-inner a.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* ── BREADCRUMB ── */
+.breadcrumb-bar{border-bottom:1px solid var(--border);background:var(--bg2)}
+.breadcrumb{max-width:1280px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;align-items:center;font-size:13px;color:var(--fg3);flex-wrap:wrap}
+.breadcrumb a{color:var(--teal-mid)}.breadcrumb a:hover{text-decoration:underline}
+
+/* ── PRODUCT MAIN ── */
+.product-main{max-width:1280px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.product-main{grid-template-columns:1fr;gap:24px}}
+
+/* Gallery */
+.gallery{position:sticky;top:90px}
+.gallery-main{background:var(--bg3);border-radius:20px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:120px;position:relative;overflow:hidden;border:1px solid var(--border)}
+.gallery-main .bg-emoji{position:absolute;font-size:220px;opacity:.08;bottom:-30px;right:-30px;line-height:1}
+.gallery-thumbs{display:flex;gap:10px;margin-top:12px}
+.thumb{width:72px;height:72px;background:var(--bg3);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid var(--border);cursor:pointer;transition:border-color .2s;flex-shrink:0}
+.thumb.active,.thumb:hover{border-color:var(--teal)}
+.gallery-badges{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.g-badge{font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px;display:flex;align-items:center;gap:5px}
+.g-badge.verified{background:var(--mint-lt);color:var(--mint)}
+.g-badge.safe{background:var(--teal-lt);color:var(--teal)}
+
+/* Product info */
+.product-info{}
+.pi-category{font-size:12px;font-weight:600;color:var(--teal-mid);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.pi-name{font-family:'Instrument Serif',serif;font-size:clamp(24px,3.5vw,34px);line-height:1.2;margin-bottom:10px;text-wrap:balance}
+.pi-rating{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.stars-lg{color:var(--star);font-size:18px;letter-spacing:1px}
+.rating-num{font-size:14px;color:var(--fg2)}
+.rating-num a{color:var(--teal-mid);text-decoration:underline}
+.pi-price-block{background:var(--amber-lt);border-radius:14px;padding:16px 20px;margin-bottom:20px}
+.pi-price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price-big{font-size:30px;font-weight:700;color:var(--fg)}
+.price-orig{font-size:16px;color:var(--fg3);text-decoration:line-through}
+.price-save{font-size:14px;font-weight:700;color:var(--sale);background:#FEF2F2;padding:3px 8px;border-radius:5px}
+.price-note{font-size:12px;color:var(--fg3);margin-top:4px}
+.pi-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.pi-tag{font-size:12px;padding:4px 10px;border-radius:6px;border:1.5px solid var(--border);color:var(--fg2);font-weight:500}
+
+/* Variant selector */
+.pi-section-label{font-size:13px;font-weight:700;color:var(--fg);margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+.variants{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.variant-btn{padding:8px 16px;border:2px solid var(--border);border-radius:9px;font-size:13px;font-weight:600;background:var(--bg2);color:var(--fg2);transition:all .2s}
+.variant-btn:hover{border-color:var(--teal-mid);color:var(--teal)}
+.variant-btn.active{border-color:var(--teal);color:var(--teal);background:var(--teal-lt)}
+
+/* Quantity + CTA */
+.qty-row{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.qty-ctrl{display:flex;align-items:center;border:2px solid var(--border);border-radius:10px;overflow:hidden}
+.qty-ctrl button{width:38px;height:42px;background:none;border:none;font-size:20px;color:var(--fg2);transition:background .2s}
+.qty-ctrl button:hover{background:var(--bg3)}
+.qty-ctrl span{padding:0 16px;font-size:16px;font-weight:600;min-width:50px;text-align:center}
+.cta-row{display:flex;gap:12px;margin-bottom:16px}
+.btn-primary{flex:1;padding:14px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary:hover{background:var(--teal-mid)}
+.btn-secondary{flex:1;padding:14px;background:none;color:var(--teal);border:2px solid var(--teal);border-radius:12px;font-size:15px;font-weight:700;transition:all .2s}
+.btn-secondary:hover{background:var(--teal-lt)}
+.btn-wish{padding:14px 16px;background:none;border:2px solid var(--border);border-radius:12px;font-size:20px}
+.btn-wish:hover,.btn-wish.active{border-color:var(--amber);background:var(--amber-lt)}
+.delivery-info{background:var(--teal-xlt);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.di-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--fg2)}
+.di-row span:first-child{font-size:18px;flex-shrink:0}
+
+/* Tabs */
+.pi-tabs{margin-top:12px;border-top:1px solid var(--border)}
+.tab-nav{display:flex;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{padding:12px 20px;font-size:14px;font-weight:600;color:var(--fg3);border:none;border-bottom:2px solid transparent;background:none;white-space:nowrap;cursor:pointer;transition:all .2s;margin-bottom:-1px}
+.tab-btn.active{color:var(--teal);border-bottom-color:var(--teal)}
+.tab-panel{padding:24px 0;display:none}
+.tab-panel.active{display:block}
+
+/* Description tab */
+.desc-lead{font-size:16px;color:var(--fg2);line-height:1.75;margin-bottom:20px}
+.desc-section{margin-bottom:24px}
+.desc-section h4{font-size:15px;font-weight:700;color:var(--fg);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.desc-section p,.desc-section li{font-size:14px;color:var(--fg2);line-height:1.75}
+.desc-section ul{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.desc-section li::before{content:"✓ ";color:var(--mint);font-weight:700}
+.highlight-box{background:var(--amber-lt);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:16px;font-size:14px;color:var(--fg2);line-height:1.6}
+.caution-box{background:#FEF2F2;border-left:4px solid var(--sale);border-radius:0 10px 10px 0;padding:12px 16px;font-size:13px;color:#7F1D1D;line-height:1.5;margin-top:16px}
+
+/* How to use tab */
+.steps{display:flex;flex-direction:column;gap:16px;counter-reset:step}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step-num{width:36px;height:36px;background:var(--teal);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;counter-increment:step}
+.step-body h5{font-size:14px;font-weight:700;color:var(--fg);margin-bottom:4px}
+.step-body p{font-size:14px;color:var(--fg2);line-height:1.6}
+
+/* Nutrition table */
+.nutrition-table{width:100%;border-collapse:collapse;font-size:14px}
+.nutrition-table th{background:var(--teal);color:#fff;padding:10px 14px;text-align:left;font-weight:600;font-size:13px}
+.nutrition-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--fg2)}
+.nutrition-table tr:nth-child(even) td{background:var(--bg3)}
+.nutrition-table td:last-child{font-weight:600;color:var(--fg)}
+.nt-note{font-size:12px;color:var(--fg3);margin-top:8px}
+
+/* Reviews tab */
+.review-summary{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:20px;background:var(--bg3);border-radius:14px;margin-bottom:24px}
+.review-big-num{font-size:56px;font-weight:700;color:var(--fg);line-height:1}
+.review-stars-lg{color:var(--star);font-size:22px;margin:4px 0}
+.review-total{font-size:13px;color:var(--fg3)}
+.rating-bars{display:flex;flex-direction:column;gap:6px}
+.rbar-row{display:flex;align-items:center;gap:10px;font-size:13px}
+.rbar-label{width:40px;color:var(--fg2);text-align:right;flex-shrink:0}
+.rbar-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.rbar-fill{height:100%;background:var(--star);border-radius:4px;transition:width .6s}
+.rbar-pct{width:36px;color:var(--fg3);font-size:12px;flex-shrink:0}
+.review-list{display:flex;flex-direction:column;gap:16px}
+.review-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px}
+.rc-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rc-avatar{width:40px;height:40px;background:var(--teal-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.rc-name{font-weight:600;font-size:14px}
+.rc-meta{font-size:12px;color:var(--fg3)}
+.rc-stars{color:var(--star);font-size:14px}
+.rc-text{font-size:14px;color:var(--fg2);line-height:1.6}
+.rc-helpful{font-size:12px;color:var(--fg3);margin-top:10px}
+.rc-helpful button{background:none;border:1px solid var(--border);border-radius:5px;padding:3px 10px;font-size:12px;color:var(--fg3);cursor:pointer;margin-left:4px}
+.rc-helpful button:hover{border-color:var(--teal);color:var(--teal)}
+
+/* Related products */
+.related-section{max-width:1280px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left,0px))}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px}
+.section-head h2{font-family:'Instrument Serif',serif;font-size:28px}
+.section-head a{font-size:14px;color:var(--teal-mid);font-weight:600}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:box-shadow .2s,transform .2s;position:relative}
+.product-card:hover{box-shadow:0 8px 28px rgba(10,74,107,.12);transform:translateY(-2px)}
+.card-badge{position:absolute;top:10px;left:10px;z-index:2}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;text-transform:uppercase}
+.badge.sale{background:var(--sale);color:#fff}
+.badge.new{background:var(--mint);color:#fff}
+.badge.bestseller{background:var(--amber);color:#fff}
+.card-wishlist{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;background:var(--bg2);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.card-img{background:var(--bg3);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;overflow:hidden}
+.card-img .emoji-bg{opacity:.1;font-size:120px;position:absolute;bottom:-16px;right:-16px;line-height:1}
+.card-body{padding:12px}
+.card-category{font-size:11px;font-weight:600;color:var(--teal-mid);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.card-name{font-size:14px;font-weight:600;color:var(--fg);margin-bottom:5px;line-height:1.3}
+.card-rating{display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.stars{color:var(--star);font-size:12px}
+.rating-num{font-size:11px;color:var(--fg3)}
+.card-price{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.price-current{font-size:15px;font-weight:700}
+.price-original{font-size:12px;color:var(--fg3);text-decoration:line-through}
+.price-off{font-size:11px;font-weight:600;color:var(--sale)}
+.card-actions{display:flex;gap:7px}
+.btn-cart{flex:1;padding:8px;background:var(--teal);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600}
+.btn-cart:hover{background:var(--teal-mid)}
+
+/* Footer */
+footer{background:var(--teal);color:#fff;margin-top:60px}
+.footer-top{max-width:1280px;margin:0 auto;padding:48px max(16px,env(safe-area-inset-left,0px)) 36px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+@media(max-width:860px){.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-top{grid-template-columns:1fr}}
+.footer-brand .logo{font-size:28px;margin-bottom:12px;color:#fff}
+.footer-brand p{font-size:13px;opacity:.75;line-height:1.7;max-width:280px}
+.footer-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;opacity:.8;margin-bottom:8px;transition:opacity .2s}
+.footer-col a:hover{opacity:1}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);max-width:1280px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;font-size:12px;opacity:.65;gap:12px;flex-wrap:wrap}
+
+/* WhatsApp float */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+
+@media(max-width:600px){
+  .header-top{gap:12px}
+  .h-btn span{display:none}
+  .cta-row{flex-wrap:wrap}
+  .btn-primary,.btn-secondary{flex:1 1 auto}
+  .review-summary{grid-template-columns:1fr}
+  .review-big-num{font-size:40px}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Announce bar -->
+<div class="announce">
+  <span id="a0" class="active">🚚 Free delivery on orders above ₹499</span>
+  <span id="a1">👨‍⚕️ Doctor-recommended products only</span>
+  <span id="a2">💊 COD available across India</span>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-top">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <div class="search-wrap">
+      <input type="search" placeholder="Search products, brands, categories…">
+      <button>🔍</button>
+    </div>
+    <div class="header-actions">
+      <button class="h-btn"><span class="icon">👤</span><span>Account</span></button>
+      <button class="h-btn"><span class="icon">❤️</span><span>Wishlist</span></button>
+      <button class="h-btn cart-btn" id="cart-btn"><span class="icon">🛒</span><span>Cart (0)</span></button>
+      <button class="h-btn mob-menu-btn" id="mobMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobDrawer">
+        <span class="icon">☰</span><span>Menu</span>
+      </button>
+    </div>
+  </div>
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <a href="category.html#nutrition" class="active">Nutrition</a>
+      <a href="category.html#fibre">Fibre & Satiety</a>
+      <a href="category.html#monitoring">Monitoring</a>
+      <a href="category.html#fitness">Fitness</a>
+      <a href="category.html#activity">Activity</a>
+      <a href="category.html#kitchen">Healthy Kitchen</a>
+      <a href="category.html#mindset">Mindset</a>
+      <a href="category.html#digital">Digital Services</a>
+      <a href="bundles.html">Bundles & Kits</a>
+      <a href="bundles.html">Sale 🔥</a>
+    </div>
+  </nav>
+</header>
+
+<!-- Breadcrumb -->
+<div id="main-content" class="breadcrumb-bar">
+  <div class="breadcrumb">
+    <a href="index.html">Home</a>
+    <span>›</span>
+    <a href="category.html#nutrition">Nutrition &amp; Protein</a>
+    <span>›</span>
+    <span class="bc-name">Whey Protein Concentrate</span>
+  </div>
+</div>
+
+<!-- Product Main -->
+<div class="product-main">
+
+  <!-- Gallery column -->
+  <div class="gallery">
+    <div class="gallery-main" id="main-img">
+      <span style="font-size:110px;position:relative;z-index:1">🥛</span>
+      <span class="bg-emoji">🥛</span>
+    </div>
+    <div class="gallery-thumbs">
+      <div class="thumb active" onclick="switchThumb(this,'🥛')">🥛</div>
+      <div class="thumb" onclick="switchThumb(this,'💪')">💪</div>
+      <div class="thumb" onclick="switchThumb(this,'⚖️')">⚖️</div>
+      <div class="thumb" onclick="switchThumb(this,'📊')">📊</div>
+    </div>
+    <div class="gallery-badges">
+      <span class="g-badge verified">✅ Quality Verified</span>
+      <span class="g-badge safe">🩺 Doctor Recommended</span>
+    </div>
+  </div>
+
+  <!-- Info column -->
+  <div class="product-info">
+    <div class="pi-category">Nutrition &amp; Protein › Protein Powders</div>
+    <h1 class="pi-name">Whey Protein Concentrate</h1>
+
+    <div class="pi-rating">
+      <span class="stars-lg">★★★★★</span>
+      <span class="rating-num">4.6 &nbsp;·&nbsp; <a href="#reviews">312 reviews</a></span>
+      <span style="font-size:13px;color:var(--mint);font-weight:600">✓ 2,400+ sold</span>
+    </div>
+
+    <div class="pi-price-block">
+      <div class="pi-price-row">
+        <span class="price-big">₹1,799</span>
+        <span class="price-orig">₹2,199</span>
+        <span class="price-save">Save ₹400 (18%)</span>
+      </div>
+      <div class="price-note">Inclusive of all taxes · Free delivery above ₹499</div>
+    </div>
+
+    <div class="pi-tags">
+      <span class="pi-tag">🌾 Vegetarian</span>
+      <span class="pi-tag">🚫 Gluten Friendly</span>
+      <span class="pi-tag">💊 25g Protein/serving</span>
+      <span class="pi-tag">🧪 Third-party tested</span>
+    </div>
+
+    <!-- Flavour variants -->
+    <div>
+      <div class="pi-section-label">Flavour</div>
+      <div class="variants">
+        <button class="variant-btn active">Chocolate</button>
+        <button class="variant-btn" onclick="selectVariant(this)">Vanilla</button>
+        <button class="variant-btn" onclick="selectVariant(this)">Unflavoured</button>
+        <button class="variant-btn" onclick="selectVariant(this)">Strawberry</button>
+      </div>
+    </div>
+
+    <!-- Size variants -->
+    <div style="margin-bottom:20px">
+      <div class="pi-section-label">Size</div>
+      <div class="variants">
+        <button class="variant-btn" onclick="selectVariant(this)">500 g · ₹999</button>
+        <button class="variant-btn active" onclick="selectVariant(this)">1 kg · ₹1,799</button>
+        <button class="variant-btn" onclick="selectVariant(this)">2 kg · ₹3,299</button>
+      </div>
+    </div>
+
+    <!-- Quantity + CTA -->
+    <div class="qty-row">
+      <div class="pi-section-label" style="margin:0">Qty</div>
+      <div class="qty-ctrl">
+        <button onclick="changeQty(-1)">−</button>
+        <span id="qty">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+    <div class="cta-row">
+      <button class="btn-primary" id="add-cart-btn" onclick="addCart()">🛒 Add to Cart</button>
+      <button class="btn-secondary" onclick="buyNow()">Buy Now</button>
+      <button class="btn-wish" id="wish-btn" onclick="toggleWish()" title="Add to wishlist">🤍</button>
+    </div>
+
+    <!-- Delivery info -->
+    <div class="delivery-info">
+      <div class="di-row"><span>🚚</span><span><strong>Free delivery</strong> on this order · Estimated 3–5 business days</span></div>
+      <div class="di-row"><span>🔄</span><span>7-day easy returns for sealed, unopened products</span></div>
+      <div class="di-row"><span>💊</span><span>Cash on delivery available</span></div>
+      <div class="di-row"><span>🩺</span><span>Clinically vetted by ObeWell's obesity specialist panel</span></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="pi-tabs">
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab(this,'desc')">Description</button>
+        <button class="tab-btn" onclick="switchTab(this,'how')">How to Use</button>
+        <button class="tab-btn" onclick="switchTab(this,'nutrition')">Nutrition</button>
+        <button class="tab-btn" onclick="switchTab(this,'reviews')" id="reviews-tab">Reviews (312)</button>
+      </div>
+
+      <!-- Description tab -->
+      <div class="tab-panel active" id="tab-desc">
+        <p class="desc-lead">Whey protein concentrate is derived from milk during the cheese-making process and contains 70–80% protein by weight, with naturally occurring growth factors, immunoglobulins, and a complete set of essential amino acids.</p>
+
+        <div class="highlight-box">
+          💡 <strong>Why it matters for obesity:</strong> Adequate protein intake during a calorie deficit is the single most evidence-backed strategy to prevent muscle loss. Preserving muscle keeps your resting metabolic rate high — so you burn more calories even at rest.
+        </div>
+
+        <div class="desc-section">
+          <h4>🎯 Who is this for?</h4>
+          <ul>
+            <li>Adults on a structured calorie-deficit diet who struggle to meet 1.2–1.6 g/kg protein from food</li>
+            <li>Post-bariatric surgery patients needing a convenient protein supplement</li>
+            <li>Older adults (40+) managing weight who need extra protein to prevent sarcopenic obesity</li>
+            <li>Vegetarians who eat dairy but want a complete amino acid source</li>
+          </ul>
+        </div>
+
+        <div class="desc-section">
+          <h4>✅ Key benefits</h4>
+          <ul>
+            <li>25 g high-quality protein per serving at around 130 kcal — high satiety, low calorie load</li>
+            <li>High leucine content triggers muscle protein synthesis even during weight loss</li>
+            <li>Mixes easily in water or milk — ready in 30 seconds</li>
+            <li>Significantly more affordable than isolate while delivering comparable real-world results</li>
+            <li>Unflavoured variant blends invisibly into dal, oats, or curd</li>
+          </ul>
+        </div>
+
+        <div class="desc-section">
+          <h4>💰 Price context</h4>
+          <p>Whey concentrate is the most cost-effective whey option (₹800–₹2,500 per kg from quality brands). Our listed range (₹999–₹3,299) reflects 500 g to 2 kg sizes from brands that publish third-party lab certificates. Avoid unlabelled "blends" priced below ₹700/kg — protein spiking (adding cheap amino acids to inflate % readings) is common in that segment.</p>
+        </div>
+
+        <div class="caution-box">
+          ⚠️ <strong>Watch for:</strong> Contains lactose — if you are lactose intolerant, choose an isolate or plant-based option instead. Check the allergen label (milk, soy lecithin is common). Do not exceed your personalised protein target set by your dietitian — excess protein does not convert to extra muscle and adds unnecessary calories.
+        </div>
+      </div>
+
+      <!-- How to use tab -->
+      <div class="tab-panel" id="tab-how">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h5>Calculate your target</h5>
+              <p>Aim for 1.2–1.6 g of protein per kg of your target body weight per day (e.g., 85 g/day for a 70 kg target). Subtract protein from your meals to find how much to supplement.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h5>Measure one scoop (30 g)</h5>
+              <p>Use the included scoop or a kitchen scale. One level 30 g scoop gives ~25 g protein and ~130 kcal.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h5>Mix with 200–250 ml liquid</h5>
+              <p>Shake 30 seconds with water in a shaker bottle (clear, lighter texture), or blend with 200 ml low-fat milk (+8 g more protein). Add ice for a thicker, cooler shake.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <h5>Best timing</h5>
+              <p>Within 60 minutes post-workout is ideal for muscle recovery. As a mid-morning or mid-afternoon snack, it curbs hunger between meals. Avoid as a full meal replacement unless combined with fibre and fats.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <h5>Storage</h5>
+              <p>Keep the lid tightly closed in a cool, dry place away from sunlight. Do not refrigerate (humidity causes clumping). Use within 60 days of opening for best flavour.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nutrition tab -->
+      <div class="tab-panel" id="tab-nutrition">
+        <p style="font-size:14px;color:var(--fg2);margin-bottom:16px">Per 30 g serving (1 scoop) · Representative values — refer to your product pack for exact figures.</p>
+        <div style="overflow-x:auto">
+          <table class="nutrition-table">
+            <thead><tr><th>Nutrient</th><th>Per Serving (30 g)</th><th>% Daily Value*</th></tr></thead>
+            <tbody>
+              <tr><td>Energy</td><td>130 kcal</td><td>6.5%</td></tr>
+              <tr><td>Protein</td><td>25 g</td><td>50%</td></tr>
+              <tr><td>Carbohydrates</td><td>3 g</td><td>1%</td></tr>
+              <tr><td>&nbsp;&nbsp;of which sugars</td><td>1.5 g</td><td>—</td></tr>
+              <tr><td>Fat</td><td>2 g</td><td>3%</td></tr>
+              <tr><td>&nbsp;&nbsp;of which saturated</td><td>0.8 g</td><td>4%</td></tr>
+              <tr><td>Sodium</td><td>120 mg</td><td>5%</td></tr>
+              <tr><td>Calcium</td><td>110 mg</td><td>11%</td></tr>
+              <tr><td>Leucine (BCAA)</td><td>~2.4 g</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="nt-note">* % Daily Values based on a 2,000 kcal diet. Your target may differ based on your physician/dietitian's guidance. BCAA values are approximate and vary by brand and batch.</p>
+
+        <div style="margin-top:20px;padding:14px;background:var(--mint-lt);border-radius:12px;font-size:13px;color:var(--fg2);line-height:1.6">
+          🧪 <strong>Third-party testing:</strong> ObeWell lists only brands that share current Informed Sport, NSF, or accredited Indian lab certificates. Scan the QR code on your pack to verify the batch certificate.
+        </div>
+      </div>
+
+      <!-- Reviews tab -->
+      <div class="tab-panel" id="tab-reviews">
+        <div class="review-summary">
+          <div>
+            <div class="review-big-num">4.6</div>
+            <div class="review-stars-lg">★★★★★</div>
+            <div class="review-total">312 verified reviews</div>
+          </div>
+          <div class="rating-bars">
+            <div class="rbar-row"><span class="rbar-label">5 ★</span><div class="rbar-track"><div class="rbar-fill" style="width:68%"></div></div><span class="rbar-pct">68%</span></div>
+            <div class="rbar-row"><span class="rbar-label">4 ★</span><div class="rbar-track"><div class="rbar-fill" style="width:22%"></div></div><span class="rbar-pct">22%</span></div>
+            <div class="rbar-row"><span class="rbar-label">3 ★</span><div class="rbar-track"><div class="rbar-fill" style="width:7%"></div></div><span class="rbar-pct">7%</span></div>
+            <div class="rbar-row"><span class="rbar-label">2 ★</span><div class="rbar-track"><div class="rbar-fill" style="width:2%"></div></div><span class="rbar-pct">2%</span></div>
+            <div class="rbar-row"><span class="rbar-label">1 ★</span><div class="rbar-track"><div class="rbar-fill" style="width:1%"></div></div><span class="rbar-pct">1%</span></div>
+          </div>
+        </div>
+
+        <div class="review-list">
+          <div class="review-card">
+            <div class="rc-top">
+              <div class="rc-avatar">👩</div>
+              <div>
+                <div class="rc-name">Priya S.</div>
+                <div class="rc-meta">Mumbai · Verified Purchase · Nov 2025</div>
+              </div>
+              <div class="rc-stars" style="margin-left:auto">★★★★★</div>
+            </div>
+            <p class="rc-text">Been using this for 3 months alongside my dietitian's plan. Lost 7 kg and have actually maintained muscle — my strength hasn't dropped at all. The chocolate flavour with water tastes decent, and the unflavoured variant in my morning oats is a game changer. Mixes well, no major clumping.</p>
+            <div class="rc-helpful">Helpful? <button>👍 42</button> <button>👎 2</button></div>
+          </div>
+
+          <div class="review-card">
+            <div class="rc-top">
+              <div class="rc-avatar">👨</div>
+              <div>
+                <div class="rc-name">Rajan M.</div>
+                <div class="rc-meta">Bengaluru · Verified Purchase · Oct 2025</div>
+              </div>
+              <div class="rc-stars" style="margin-left:auto">★★★★☆</div>
+            </div>
+            <p class="rc-text">Post my sleeve gastrectomy, I was struggling to get enough protein from meals. My bariatric dietitian recommended protein supplements and I found ObeWell. Quality is good, digestion is fine, no bloating. Gave 4 stars only because the vanilla flavour could be a bit less sweet.</p>
+            <div class="rc-helpful">Helpful? <button>👍 31</button> <button>👎 1</button></div>
+          </div>
+
+          <div class="review-card">
+            <div class="rc-top">
+              <div class="rc-avatar">👩</div>
+              <div>
+                <div class="rc-name">Deepa K.</div>
+                <div class="rc-meta">Hyderabad · Verified Purchase · Sep 2025</div>
+              </div>
+              <div class="rc-stars" style="margin-left:auto">★★★★★</div>
+            </div>
+            <p class="rc-text">I was sceptical about protein powder as a vegetarian but my obesity specialist suggested it. This product is great — I mix one scoop in my evening buttermilk and it disappears completely with the unflavoured version. No weird smell. Genuinely seeing results after 6 weeks.</p>
+            <div class="rc-helpful">Helpful? <button>👍 27</button> <button>👎 0</button></div>
+          </div>
+        </div>
+
+        <button style="margin-top:20px;width:100%;padding:12px;background:none;border:2px solid var(--border);border-radius:10px;font-weight:600;color:var(--fg2);font-size:14px;cursor:pointer" onclick="this.textContent='Loading…'">Load More Reviews</button>
+      </div>
+
+    </div><!-- /pi-tabs -->
+  </div><!-- /product-info -->
+</div><!-- /product-main -->
+
+<!-- Related products -->
+<div class="related-section">
+  <div class="section-head">
+    <h2>You might also like</h2>
+    <a href="category.html">View all →</a>
+  </div>
+  <div class="related-grid">
+    <div class="product-card">
+      <div class="card-badge"><span class="badge new">New</span></div>
+      <button class="card-wishlist">🤍</button>
+      <div class="card-img"><span>💪</span><span class="emoji-bg">💪</span></div>
+      <div class="card-body">
+        <div class="card-category">Protein Powders</div>
+        <div class="card-name">Whey Protein Isolate</div>
+        <div class="card-rating"><span class="stars">★★★★★</span><span class="rating-num">4.7 (189)</span></div>
+        <div class="card-price"><span class="price-current">₹2,399</span><span class="price-original">₹2,799</span><span class="price-off">14% off</span></div>
+        <div class="card-actions"><button class="btn-cart">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="card-badge"><span class="badge bestseller">Bestseller</span></div>
+      <button class="card-wishlist">🤍</button>
+      <div class="card-img"><span>🌿</span><span class="emoji-bg">🌿</span></div>
+      <div class="card-body">
+        <div class="card-category">Protein Powders</div>
+        <div class="card-name">Plant-Protein Blend</div>
+        <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.5 (201)</span></div>
+        <div class="card-price"><span class="price-current">₹1,599</span><span class="price-original">₹1,899</span><span class="price-off">16% off</span></div>
+        <div class="card-actions"><button class="btn-cart">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="card-badge"><span class="badge bestseller">Bestseller</span></div>
+      <button class="card-wishlist">🤍</button>
+      <div class="card-img"><span>📦</span><span class="emoji-bg">📦</span></div>
+      <div class="card-body">
+        <div class="card-category">Convenience Protein</div>
+        <div class="card-name">Single-Serve Protein Sachets</div>
+        <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.5 (207)</span></div>
+        <div class="card-price"><span class="price-current">₹599</span><span class="price-original">₹749</span><span class="price-off">20% off</span></div>
+        <div class="card-actions"><button class="btn-cart">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <button class="card-wishlist">🤍</button>
+      <div class="card-img"><span>🍶</span><span class="emoji-bg">🍶</span></div>
+      <div class="card-body">
+        <div class="card-category">Accessories</div>
+        <div class="card-name">Protein Shaker Bottle</div>
+        <div class="card-rating"><span class="stars">★★★★☆</span><span class="rating-num">4.4 (443)</span></div>
+        <div class="card-price"><span class="price-current">₹649</span><span class="price-original">₹799</span><span class="price-off">19% off</span></div>
+        <div class="card-actions"><button class="btn-cart">Add to Cart</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Obe<em style="color:var(--amber)">Well</em></div>
+      <p>India's first clinician-curated marketplace for obesity and metabolic wellness products.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="category.html#nutrition">Nutrition & Protein</a>
+      <a href="category.html#fibre">Fibre & Satiety</a>
+      <a href="category.html#monitoring">Monitoring Tools</a>
+      <a href="category.html#fitness">Fitness Equipment</a>
+      <a href="bundles.html">Bundles & Kits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About ObeWell</a>
+      <a href="about.html#doctors">Our Doctors</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Help Centre</a>
+      <a href="contact.html?subject=order">Track Order</a>
+      <a href="contact.html?subject=return">Returns</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ObeWell Health Pvt. Ltd. All rights reserved.</span>
+    <span>Privacy · Terms · Sitemap</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919999999999" title="Chat on WhatsApp" target="_blank" rel="noopener">💬</a>
+
+<!-- Mobile nav drawer -->
+<div class="mob-overlay" id="mobOverlay"></div>
+<div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-drawer-header">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <button class="mob-close" id="mobClose" aria-label="Close menu">✕</button>
+  </div>
+  <div class="mob-nav">
+    <div class="mob-nav-section">Shop by category</div>
+    <a href="category.html#nutrition"><span class="mn-icon">🥛</span>Nutrition &amp; Protein</a>
+    <a href="category.html#fibre"><span class="mn-icon">🌾</span>Fibre &amp; Satiety</a>
+    <a href="category.html#monitoring"><span class="mn-icon">⚖️</span>Monitoring</a>
+    <a href="category.html#fitness"><span class="mn-icon">💪</span>Fitness Equipment</a>
+    <a href="category.html#activity"><span class="mn-icon">🚶</span>Activity &amp; Walking</a>
+    <a href="category.html#kitchen"><span class="mn-icon">🍽️</span>Healthy Kitchen</a>
+    <a href="category.html#mindset"><span class="mn-icon">📔</span>Mindset</a>
+    <div class="mob-nav-section">More</div>
+    <a href="bundles.html"><span class="mn-icon">🎁</span>Bundles &amp; Kits</a>
+    <a href="about.html"><span class="mn-icon">🏥</span>About ObeWell</a>
+    <a href="blog.html"><span class="mn-icon">📖</span>Blog</a>
+    <a href="cart.html"><span class="mn-icon">🛒</span>Your Cart</a>
+  </div>
+  <div class="mob-nav-footer">
+    <button class="mob-nav-cta" onclick="location.href='cart.html'">🛒 View Cart</button>
+    <button class="mob-nav-cta secondary" onclick="location.href='bundles.html'">🎁 Shop Bundles</button>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<script src="site.js" defer></script>
+
+<script>
+var qty = 1;
+var currentProduct = null;
+
+function changeQty(d){ qty=Math.max(1,Math.min(10,qty+d)); document.getElementById('qty').textContent=qty; }
+
+function selectVariant(btn){
+  btn.closest('.variants').querySelectorAll('.variant-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+
+function switchThumb(thumb,emoji){
+  document.querySelectorAll('.thumb').forEach(function(t){t.classList.remove('active');});
+  thumb.classList.add('active');
+  var main=document.getElementById('main-img');
+  main.querySelector('span:first-child').textContent=emoji;
+  main.querySelector('.bg-emoji').textContent=emoji;
+}
+
+function addCart(){
+  var btn=document.getElementById('add-cart-btn');
+  btn.textContent='✓ Added to Cart!';
+  btn.style.background='var(--mint)';
+  setTimeout(function(){btn.innerHTML='🛒 Add to Cart';btn.style.background='';},2000);
+  if (window.ObeCart && currentProduct) {
+    window.ObeCart.add({id:currentProduct.id,name:currentProduct.name,price:currentProduct.price,emoji:currentProduct.categoryEmoji}, qty);
+  }
+}
+
+function buyNow(){ window.location.href='cart.html'; }
+
+function toggleWish(){
+  var btn=document.getElementById('wish-btn');
+  btn.classList.toggle('active');
+  btn.textContent=btn.classList.contains('active')?'❤️':'🤍';
+}
+
+function switchTab(btn,panel){
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  btn.classList.add('active');
+  document.getElementById('tab-'+panel).classList.add('active');
+}
+
+// Load product from JSON
+(function(){
+  var id = parseInt(location.hash.slice(1)) || 1;
+  fetch('products.json')
+    .then(function(r){return r.json();})
+    .then(function(data){
+      var p = data.find(function(x){return x.id===id;}) || data[0];
+      currentProduct = p;
+      // Update title/name
+      document.title = p.name + ' — ObeWell';
+      document.querySelector('.pi-name').textContent = p.name;
+      document.querySelector('.pi-category').textContent = p.categoryLabel + ' › ' + p.subcategory;
+      // Rating
+      var full=Math.floor(p.rating), stars='★'.repeat(full)+(p.rating-full>=0.5?'½':'')+'☆'.repeat(5-full-(p.rating-full>=0.5?1:0));
+      document.querySelector('.stars-lg').textContent = stars;
+      document.querySelector('.rating-num').innerHTML = p.rating + ' &nbsp;·&nbsp; <a href="#reviews">' + p.reviews + ' reviews</a>';
+      // Price
+      var priceEl = document.querySelector('.price-big');
+      if (p.price) {
+        priceEl.textContent = '₹' + p.price.toLocaleString('en-IN');
+        if (p.mrp && p.mrp > p.price) {
+          document.querySelector('.price-orig').textContent = '₹' + p.mrp.toLocaleString('en-IN');
+          var pct = Math.round((1-p.price/p.mrp)*100);
+          document.querySelector('.price-save').textContent = 'Save ₹' + (p.mrp-p.price).toLocaleString('en-IN') + ' (' + pct + '%)';
+        }
+      } else {
+        priceEl.textContent = 'Price on request';
+      }
+      // Emoji gallery
+      var e = p.categoryEmoji;
+      document.getElementById('main-img').querySelector('span:first-child').textContent = e;
+      document.getElementById('main-img').querySelector('.bg-emoji').textContent = e;
+      document.querySelectorAll('.thumb').forEach(function(t){t.textContent=e;});
+      // Breadcrumb
+      var bc = document.querySelector('.breadcrumb-bar .bc-name');
+      if (bc) bc.textContent = p.name;
+      var bcCatLink = document.querySelector('.breadcrumb a[href^="category.html#"]');
+      if (bcCatLink) { bcCatLink.href = 'category.html#' + p.categorySlug; bcCatLink.textContent = p.categoryLabel; }
+      // Structured description tab
+      if (p.description) {
+        var d = p.description;
+        var dHtml = '';
+        if (d.lead) dHtml += '<p class="desc-lead">' + d.lead + '</p>';
+        if (d.why) dHtml += '<div class="highlight-box">💡 <strong>Why it matters for obesity:</strong> ' + d.why + '</div>';
+        if (d.who && d.who.length) dHtml += '<div class="desc-section"><h4>🎯 Who is this for?</h4><ul>' + d.who.map(function(x){return '<li>'+x+'</li>';}).join('') + '</ul></div>';
+        if (d.benefits && d.benefits.length) dHtml += '<div class="desc-section"><h4>✅ Key benefits</h4><ul>' + d.benefits.map(function(x){return '<li>'+x+'</li>';}).join('') + '</ul></div>';
+        if (d.price) dHtml += '<div class="desc-section"><h4>💰 Price context</h4><p>' + d.price + '</p></div>';
+        if (d.caution) dHtml += '<div class="caution-box">⚠️ <strong>Important:</strong> ' + d.caution + '</div>';
+        var descTab = document.getElementById('tab-desc');
+        if (descTab) descTab.innerHTML = dHtml;
+      }
+      // Target user tag
+      var targetTag = document.querySelector('.pi-tags');
+      if (targetTag && p.targetUser) {
+        targetTag.insertAdjacentHTML('beforeend','<span class="pi-tag">👤 '+p.targetUser+'</span>');
+      }
+    })
+    .catch(function(){});
+
+  if(location.hash==='#reviews'){
+    document.addEventListener('DOMContentLoaded',function(){
+      var rt=document.getElementById('reviews-tab');
+      if(rt) switchTab(rt,'reviews');
+    });
+  }
+})();
+</script>
+</body>
+</html>

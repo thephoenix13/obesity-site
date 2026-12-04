@@ -1,0 +1,633 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nutrition & Protein — ObeWell">
+<meta property="og:description" content="Doctor-reviewed protein powders, shakes, and accessories for obesity management. Shop Whey, Pea, Plant protein and more.">
+<meta property="og:site_name" content="ObeWell">
+<meta name="twitter:card" content="summary_large_image">
+<title>Nutrition &amp; Protein — ObeWell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+:root {
+  --teal:       #0A4A6B;
+  --teal-mid:   #1A6E96;
+  --teal-lt:    #E0EEF7;
+  --teal-xlt:   #F0F7FC;
+  --amber:      #C96A08;
+  --amber-lt:   #FEF3E6;
+  --amber-dark: #A35406;
+  --mint:       #0D9488;
+  --mint-lt:    #E6F7F5;
+  --bg:         #F5F7F9;
+  --bg2:        #FFFFFF;
+  --bg3:        #EEF3F7;
+  --fg:         #111A22;
+  --fg2:        #3D5166;
+  --fg3:        #7A91A5;
+  --border:     #D5E2EC;
+  --star:       #F59E0B;
+  --sale:       #DC2626;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit}
+
+/* ── ANNOUNCE BAR ── */
+.announce{background:var(--teal);color:#fff;text-align:center;font-size:13px;font-weight:500;padding:8px 16px}
+.announce span{display:none}.announce span.active{display:inline}
+
+/* ── HEADER ── */
+header{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.header-top{max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:20px}
+.logo{font-family:'Instrument Serif',serif;font-size:26px;color:var(--teal);white-space:nowrap;flex-shrink:0}
+.logo em{color:var(--amber);font-style:normal}
+.search-wrap{flex:1;position:relative;max-width:520px}
+.search-wrap input{width:100%;padding:10px 44px 10px 16px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s}
+.search-wrap input:focus{border-color:var(--teal-mid)}
+.search-wrap button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--fg3);font-size:18px}
+.header-actions{display:flex;align-items:center;gap:4px;margin-left:auto}
+.h-btn{background:none;border:none;padding:8px 10px;border-radius:8px;color:var(--fg2);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;transition:color .2s}
+.h-btn:hover{color:var(--teal)}
+.h-btn .icon{font-size:20px;line-height:1}
+.h-btn.cart-btn{background:var(--teal);color:#fff;border-radius:10px;padding:8px 14px}
+.h-btn.cart-btn:hover{background:var(--teal-mid)}
+nav.subnav{border-top:1px solid var(--border)}
+.subnav-inner{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.subnav-inner::-webkit-scrollbar{display:none}
+.subnav-inner a{white-space:nowrap;padding:10px 16px;font-size:13px;font-weight:600;color:var(--fg2);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.subnav-inner a:hover,.subnav-inner a.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* ── BREADCRUMB ── */
+.breadcrumb{max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;align-items:center;font-size:13px;color:var(--fg3)}
+.breadcrumb a{color:var(--teal-mid)}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb span{color:var(--fg3)}
+
+/* ── CATEGORY HERO ── */
+.cat-hero{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-mid) 100%);color:#fff;padding:36px max(16px,env(safe-area-inset-left,0px))}
+.cat-hero-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:24px}
+.cat-hero-emoji{font-size:64px;line-height:1;flex-shrink:0}
+.cat-hero h1{font-family:'Instrument Serif',serif;font-size:clamp(28px,4vw,40px);margin-bottom:8px;text-wrap:balance}
+.cat-hero p{opacity:.88;font-size:15px;max-width:560px;line-height:1.6}
+.cat-hero-stats{display:flex;gap:24px;margin-top:16px}
+.cat-hero-stats span{font-size:13px;opacity:.85;display:flex;align-items:center;gap:5px}
+
+/* ── SUBCATEGORY TABS ── */
+.subcat-tabs{background:var(--bg2);border-bottom:1px solid var(--border)}
+.subcat-tabs-inner{max-width:1280px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px));display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.subcat-tabs-inner::-webkit-scrollbar{display:none}
+.subcat-tabs-inner button{white-space:nowrap;padding:12px 20px;font-size:13px;font-weight:600;color:var(--fg2);border:none;border-bottom:2px solid transparent;background:none;transition:color .2s,border-color .2s}
+.subcat-tabs-inner button:hover,.subcat-tabs-inner button.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* ── MAIN LAYOUT ── */
+.cat-layout{max-width:1280px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:240px 1fr;gap:28px}
+@media(max-width:860px){.cat-layout{grid-template-columns:1fr}.sidebar{display:none}.sidebar.open{display:block}}
+
+/* ── SIDEBAR ── */
+.sidebar{display:flex;flex-direction:column;gap:20px}
+.filter-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px}
+.filter-card h3{font-size:14px;font-weight:700;color:var(--fg);margin-bottom:14px;text-transform:uppercase;letter-spacing:.04em}
+.filter-group{display:flex;flex-direction:column;gap:9px}
+.filter-option{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--fg2);cursor:pointer}
+.filter-option input[type=checkbox]{accent-color:var(--teal);width:16px;height:16px;cursor:pointer}
+.filter-option:hover{color:var(--teal)}
+.price-range{display:flex;flex-direction:column;gap:10px}
+.price-inputs{display:flex;gap:8px;align-items:center}
+.price-inputs input{width:100%;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);font-size:13px;font-family:inherit;outline:none}
+.price-inputs input:focus{border-color:var(--teal-mid)}
+.price-sep{color:var(--fg3);font-size:13px;flex-shrink:0}
+.range-slider{width:100%;accent-color:var(--teal)}
+.rating-filter{display:flex;flex-direction:column;gap:8px}
+.rating-opt{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--fg2)}
+.rating-opt:hover{color:var(--teal)}
+.stars-sm{color:var(--star);font-size:13px}
+.apply-filter{width:100%;padding:10px;background:var(--teal);color:#fff;border:none;border-radius:9px;font-weight:600;font-size:14px;margin-top:6px}
+.apply-filter:hover{background:var(--teal-mid)}
+.clear-filter{width:100%;padding:8px;background:none;color:var(--fg3);border:1.5px solid var(--border);border-radius:9px;font-size:13px;font-weight:500;margin-top:4px}
+.clear-filter:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ── PRODUCTS AREA ── */
+.products-area{min-width:0}
+.products-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.results-count{font-size:14px;color:var(--fg2);flex:1}
+.results-count strong{color:var(--fg)}
+.mobile-filter-btn{display:none;align-items:center;gap:6px;padding:8px 14px;background:var(--bg2);border:1.5px solid var(--border);border-radius:9px;font-size:13px;font-weight:600;color:var(--fg2)}
+@media(max-width:860px){.mobile-filter-btn{display:flex}}
+.sort-select{padding:8px 32px 8px 12px;border:1.5px solid var(--border);border-radius:9px;background:var(--bg2);color:var(--fg);font-size:13px;font-family:inherit;outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A91A5' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;cursor:pointer}
+.view-toggle{display:flex;gap:4px}
+.view-btn{padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;background:none;color:var(--fg3);font-size:16px}
+.view-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ── PRODUCT GRID ── */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.product-grid.list-view{grid-template-columns:1fr}
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:box-shadow .2s,transform .2s;position:relative}
+.product-card:hover{box-shadow:0 8px 28px rgba(10,74,107,.12);transform:translateY(-2px)}
+.card-badge{position:absolute;top:10px;left:10px;z-index:2;display:flex;flex-direction:column;gap:4px}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:.03em}
+.badge.sale{background:var(--sale);color:#fff}
+.badge.new{background:var(--mint);color:#fff}
+.badge.bestseller{background:var(--amber);color:#fff}
+.card-wishlist{position:absolute;top:10px;right:10px;z-index:2;width:32px;height:32px;background:var(--bg2);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:background .2s}
+.card-wishlist:hover,.card-wishlist.active{background:var(--amber-lt);border-color:var(--amber)}
+.card-img{background:var(--bg3);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:72px;position:relative;overflow:hidden}
+.card-img .emoji-bg{opacity:.12;font-size:140px;position:absolute;bottom:-20px;right:-20px;line-height:1}
+.card-body{padding:14px}
+.card-category{font-size:11px;font-weight:600;color:var(--teal-mid);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.card-name{font-size:15px;font-weight:600;color:var(--fg);margin-bottom:6px;line-height:1.3}
+.card-rating{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.stars{color:var(--star);font-size:13px}
+.rating-num{font-size:12px;color:var(--fg3)}
+.card-price{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.price-current{font-size:17px;font-weight:700;color:var(--fg)}
+.price-original{font-size:13px;color:var(--fg3);text-decoration:line-through}
+.price-off{font-size:12px;font-weight:600;color:var(--sale)}
+.card-actions{display:flex;gap:8px}
+.btn-cart{flex:1;padding:9px;background:var(--teal);color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;transition:background .2s}
+.btn-cart:hover{background:var(--teal-mid)}
+.btn-quick{padding:9px 11px;background:var(--bg3);border:none;border-radius:9px;font-size:14px;color:var(--fg2);transition:background .2s}
+.btn-quick:hover{background:var(--teal-lt);color:var(--teal)}
+
+/* List view card */
+.product-grid.list-view .product-card{display:grid;grid-template-columns:140px 1fr;border-radius:14px}
+.product-grid.list-view .card-img{aspect-ratio:auto;height:100%;min-height:140px;border-radius:0}
+.product-grid.list-view .card-body{display:flex;flex-direction:column}
+.product-grid.list-view .card-desc{font-size:13px;color:var(--fg2);line-height:1.5;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.product-grid.list-view .card-actions{margin-top:auto}
+
+/* ── PAGINATION ── */
+.pagination{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:36px}
+.page-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border);border-radius:9px;background:var(--bg2);font-size:14px;font-weight:600;color:var(--fg2);cursor:pointer;transition:all .2s}
+.page-btn:hover{border-color:var(--teal);color:var(--teal)}
+.page-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.page-btn.arrow{font-size:16px}
+
+/* ── FOOTER ── */
+footer{background:var(--teal);color:#fff;margin-top:60px}
+.footer-top{max-width:1280px;margin:0 auto;padding:48px max(16px,env(safe-area-inset-left,0px)) 36px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+@media(max-width:860px){.footer-top{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-top{grid-template-columns:1fr}}
+.footer-brand .logo{font-size:28px;margin-bottom:12px;color:#fff}
+.footer-brand p{font-size:13px;opacity:.75;line-height:1.7;max-width:280px}
+.footer-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;opacity:.8;margin-bottom:8px;transition:opacity .2s}
+.footer-col a:hover{opacity:1}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);max-width:1280px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;font-size:12px;opacity:.65;gap:12px;flex-wrap:wrap}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .2s}
+.wa-float:hover{transform:scale(1.08)}
+
+/* ── MOBILE ── */
+@media(max-width:600px){
+  .header-top{gap:12px}
+  .h-btn span{display:none}
+  .cat-hero-inner{flex-direction:column;text-align:center}
+  .cat-hero-emoji{font-size:48px}
+  .cat-hero-stats{justify-content:center}
+  .products-toolbar{gap:8px}
+  .view-toggle{display:none}
+  .product-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .product-grid.list-view{grid-template-columns:1fr}
+  .product-grid.list-view .product-card{grid-template-columns:110px 1fr}
+}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- Announce bar -->
+<div class="announce">
+  <span id="a0" class="active">🚚 Free delivery on orders above ₹499</span>
+  <span id="a1">👨‍⚕️ Doctor-recommended products only</span>
+  <span id="a2">💊 COD available across India</span>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-top">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <div class="search-wrap">
+      <input type="search" placeholder="Search products, brands, categories…">
+      <button>🔍</button>
+    </div>
+    <div class="header-actions">
+      <button class="h-btn"><span class="icon">👤</span><span>Account</span></button>
+      <button class="h-btn"><span class="icon">❤️</span><span>Wishlist</span></button>
+      <button class="h-btn cart-btn"><span class="icon">🛒</span><span>Cart (0)</span></button>
+      <button id="mobMenuBtn" class="h-btn mob-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobDrawer"><span class="icon">☰</span><span>Menu</span></button>
+    </div>
+  </div>
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <a href="category.html#nutrition">Nutrition</a>
+      <a href="category.html#fibre">Fibre &amp; Satiety</a>
+      <a href="category.html#monitoring">Monitoring</a>
+      <a href="category.html#fitness">Fitness</a>
+      <a href="category.html#activity">Activity</a>
+      <a href="category.html#kitchen">Healthy Kitchen</a>
+      <a href="category.html#foods">Foods &amp; Snacks</a>
+      <a href="category.html#mindset">Mindset</a>
+      <a href="category.html#sleep">Sleep</a>
+      <a href="category.html#digital">Digital</a>
+      <a href="bundles.html">Bundles 🎁</a>
+    </div>
+  </nav>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <div style="max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;align-items:center;font-size:13px;width:100%">
+    <a href="index.html">Home</a>
+    <span>›</span>
+    <span>All Products</span>
+    <span>›</span>
+    <span id="breadcrumb-cat">Loading…</span>
+  </div>
+</div>
+
+<!-- Category Hero -->
+<div class="cat-hero">
+  <div class="cat-hero-inner">
+    <div class="cat-hero-emoji" id="cat-hero-emoji">📦</div>
+    <div>
+      <h1 id="cat-hero-title">Loading…</h1>
+      <p id="cat-hero-desc"></p>
+      <div class="cat-hero-stats">
+        <span id="cat-hero-count">📦 — products</span>
+        <span>⭐ 4.5+ avg. rating</span>
+        <span>✅ Quality verified</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALL CATEGORIES view — shown when no ?cat= param -->
+<div id="all-cats-view" style="display:none">
+  <div style="max-width:1180px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left,0px)) 60px">
+    <div style="text-align:center;margin-bottom:36px">
+      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal-mid);margin-bottom:8px">Browse by category</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:clamp(24px,3vw,36px);color:var(--fg)">Everything for your <em>wellness journey</em></div>
+      <p style="font-size:15px;color:var(--fg3);margin-top:10px">218 clinician-curated products across 15 categories</p>
+    </div>
+    <div id="all-cats-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px"></div>
+  </div>
+</div>
+
+<!-- Subcategory tabs -->
+<div class="subcat-tabs" id="subcat-tabs-bar">
+  <div class="subcat-tabs-inner" id="subcat-tabs">
+    <button class="active" data-subcat="all">All</button>
+  </div>
+</div>
+
+<!-- Main layout -->
+<div class="cat-layout" id="cat-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="filter-card">
+      <h3>Price Range</h3>
+      <div class="price-range">
+        <div class="price-inputs">
+          <input type="number" id="pmin" placeholder="₹0" min="0">
+          <span class="price-sep">–</span>
+          <input type="number" id="pmax" placeholder="₹5000" min="0">
+        </div>
+        <input type="range" class="range-slider" min="0" max="5000" value="5000" oninput="document.getElementById('pmax').value=this.value">
+      </div>
+    </div>
+
+    <div class="filter-card">
+      <h3>Rating</h3>
+      <div class="rating-filter">
+        <label class="rating-opt"><input type="radio" name="rating" value="4"> <span class="stars-sm">★★★★☆</span> 4+ stars</label>
+        <label class="rating-opt"><input type="radio" name="rating" value="3"> <span class="stars-sm">★★★☆☆</span> 3+ stars</label>
+        <label class="rating-opt"><input type="radio" name="rating" value="0" checked> <span>All ratings</span></label>
+      </div>
+    </div>
+
+<button class="apply-filter">Apply Filters</button>
+    <button class="clear-filter">Clear All</button>
+  </aside>
+
+  <!-- Products area -->
+  <div class="products-area">
+    <div class="products-toolbar">
+      <span class="results-count"><strong id="count">26</strong> products found</span>
+      <button class="mobile-filter-btn" onclick="toggleSidebar()">⚙️ Filters</button>
+      <select class="sort-select" onchange="sortProducts(this.value)">
+        <option value="popular">Sort: Most Popular</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Highest Rated</option>
+        <option value="newest">Newest First</option>
+      </select>
+      <div class="view-toggle">
+        <button class="view-btn active" id="grid-btn" onclick="setView('grid')" title="Grid view">▦</button>
+        <button class="view-btn" id="list-btn" onclick="setView('list')" title="List view">☰</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+      <!-- dynamically populated -->
+    </div><!-- /product-grid (cards injected by JS) -->
+    <div id="no-results" style="display:none;padding:60px 0;text-align:center;color:var(--fg3)">
+      <div style="font-size:48px;margin-bottom:12px">🔍</div>
+      <p style="font-size:16px;font-weight:600">No products found</p>
+      <p style="margin-top:6px">Try adjusting your filters or browse all categories.</p>
+    </div>
+  </div><!-- /products-area -->
+</div><!-- /cat-layout -->
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Obe<em style="color:var(--amber)">Well</em></div>
+      <p>India's first clinician-curated marketplace for obesity and metabolic wellness products.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <a href="category.html#nutrition">Nutrition & Protein</a>
+      <a href="category.html#fibre">Fibre & Satiety</a>
+      <a href="category.html#monitoring">Monitoring Tools</a>
+      <a href="category.html#fitness">Fitness Equipment</a>
+      <a href="bundles.html">Bundles & Kits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="about.html">About ObeWell</a>
+      <a href="about.html#doctors">Our Doctors</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="contact.html">Help Centre</a>
+      <a href="contact.html?subject=order">Track Order</a>
+      <a href="contact.html?subject=return">Returns</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ObeWell Health Pvt. Ltd. All rights reserved.</span>
+    <span>Privacy · Terms · Sitemap</span>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a class="wa-float" href="https://wa.me/919999999999" title="Chat on WhatsApp" target="_blank" rel="noopener">💬</a>
+
+<!-- Mobile nav drawer -->
+<div class="mob-overlay" id="mobOverlay"></div>
+<div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-drawer-header">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <button class="mob-close" id="mobClose" aria-label="Close menu">✕</button>
+  </div>
+  <div class="mob-nav">
+    <div class="mob-nav-section">Shop by category</div>
+    <a href="category.html#nutrition"><span class="mn-icon">🥛</span>Nutrition &amp; Protein</a>
+    <a href="category.html#fibre"><span class="mn-icon">🌾</span>Fibre &amp; Satiety</a>
+    <a href="category.html#monitoring"><span class="mn-icon">⚖️</span>Monitoring</a>
+    <a href="category.html#fitness"><span class="mn-icon">💪</span>Fitness Equipment</a>
+    <a href="category.html#activity"><span class="mn-icon">🚶</span>Activity &amp; Walking</a>
+    <a href="category.html#kitchen"><span class="mn-icon">🍽️</span>Healthy Kitchen</a>
+    <a href="category.html#mindset"><span class="mn-icon">📔</span>Mindset &amp; Behaviour</a>
+    <a href="category.html#digital"><span class="mn-icon">📱</span>Digital Services</a>
+    <div class="mob-nav-section">More</div>
+    <a href="bundles.html"><span class="mn-icon">🎁</span>Bundles &amp; Kits</a>
+    <a href="about.html"><span class="mn-icon">🏥</span>About ObeWell</a>
+    <a href="blog.html"><span class="mn-icon">📖</span>Blog</a>
+    <a href="cart.html"><span class="mn-icon">🛒</span>Your Cart</a>
+  </div>
+  <div class="mob-nav-footer">
+    <button class="mob-nav-cta" onclick="location.href='cart.html'">🛒 View Cart</button>
+    <button class="mob-nav-cta secondary" onclick="location.href='bundles.html'">🎁 Shop Bundles</button>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<script src="site.js" defer></script>
+
+<script>
+// ── DYNAMIC CATEGORY PAGE ──
+var allProducts = [];
+var activeSubcat = 'all';
+var activeSort = 'popular';
+
+// Parse category from hash (e.g. category.html#nutrition)
+function getCatFromHash() { return location.hash.slice(1) || null; }
+var currentCat = getCatFromHash();
+
+var CAT_META = {
+  nutrition:  { label: 'Nutrition & Protein',      emoji: '🥛', desc: 'Clinician-curated protein powders and nutrition products for weight management.' },
+  fibre:      { label: 'Fibre & Satiety',           emoji: '🌾', desc: 'High-fibre foods and supplements to help you feel full and reduce calorie intake.' },
+  vitamins:   { label: 'Vitamins & Minerals',       emoji: '💊', desc: 'Essential micronutrients to support your metabolism and overall wellness.' },
+  monitoring: { label: 'Monitoring & Measurement',  emoji: '⚖️', desc: 'Smart devices to track your weight, body composition, blood sugar and more.' },
+  fitness:    { label: 'Fitness & Exercise',         emoji: '💪', desc: 'Equipment and tools to build muscle and burn fat at home or on the go.' },
+  activity:   { label: 'Activity & Walking',         emoji: '🚶', desc: 'Gear and gadgets to keep you active throughout the day.' },
+  kitchen:    { label: 'Healthy Kitchen',            emoji: '🍽️', desc: 'Portion-control tools, meal-prep equipment and healthy cooking essentials.' },
+  foods:      { label: 'Healthy Foods & Snacks',    emoji: '🥗',  desc: 'Nutritious snacks and functional foods that satisfy without the extra calories.' },
+  sleep:      { label: 'Sleep & Recovery',           emoji: '😴', desc: 'Better sleep, better weight loss — tools and supplements for quality rest.' },
+  comfort:    { label: 'Comfort Support',            emoji: '🩹', desc: 'Products to manage aches, fatigue and other symptoms of obesity.' },
+  mindset:    { label: 'Mindset & Behaviour',       emoji: '📔', desc: 'Books, journals and tools to build lasting healthy habits.' },
+  lifestyle:  { label: 'Clothing & Lifestyle',      emoji: '👕', desc: 'Comfortable, supportive clothing designed for active living.' },
+  digital:    { label: 'Digital & Services',        emoji: '📱', desc: 'Apps, coaching subscriptions and digital tools for your wellness journey.' },
+  medical:    { label: 'Medical Support',           emoji: '🏥', desc: 'Accessories and support products for medically-managed obesity treatment.' },
+  bundles:    { label: 'Bundles & Kits',            emoji: '🎁', desc: 'Curated product kits for a head-start on your wellness goals.' },
+};
+
+function starsHtml(r) {
+  var full = Math.floor(r), half = r - full >= 0.5 ? 1 : 0, empty = 5 - full - half;
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+}
+
+function fmt(n) { return '₹' + n.toLocaleString('en-IN'); }
+
+function cardHtml(p) {
+  var discountHtml = p.mrp && p.mrp > p.price
+    ? '<span class="price-original">' + fmt(p.mrp) + '</span><span class="price-off">' + Math.round((1 - p.price/p.mrp)*100) + '% off</span>'
+    : '';
+  var badgeHtml = p.badge ? '<div class="card-badge"><span class="badge ' + p.badge.toLowerCase() + '">' + p.badge + '</span></div>' : '';
+  var priceHtml = p.price ? '<span class="price-current">' + fmt(p.price) + '</span>' + discountHtml : '<span class="price-current">Price on request</span>';
+  return '<div class="product-card" data-id="' + p.id + '" data-price="' + (p.price||0) + '" data-rating="' + p.rating + '" data-subcat="' + p.subcategory + '">' +
+    badgeHtml +
+    '<button class="card-wishlist" aria-label="Wishlist">🤍</button>' +
+    '<a href="product.html#' + p.id + '" class="card-img"><span>' + p.categoryEmoji + '</span><span class="emoji-bg">' + p.categoryEmoji + '</span></a>' +
+    '<div class="card-body">' +
+      '<div class="card-category">' + p.subcategory + '</div>' +
+      '<a href="product.html#' + p.id + '" class="card-name">' + p.name + '</a>' +
+      '<div class="card-rating"><span class="stars">' + starsHtml(p.rating) + '</span><span class="rating-num">' + p.rating + ' (' + p.reviews + ' reviews)</span></div>' +
+      '<div class="card-price">' + priceHtml + '</div>' +
+      '<div class="card-actions">' +
+        '<button class="btn-cart" onclick="addToCartById(' + p.id + ',this)">Add to Cart</button>' +
+        '<a href="product.html#' + p.id + '" class="btn-quick" title="View product">👁</a>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderGrid(products) {
+  var grid = document.getElementById('product-grid');
+  var noRes = document.getElementById('no-results');
+  document.getElementById('count').textContent = products.length;
+  if (!products.length) { grid.innerHTML = ''; noRes.style.display = ''; return; }
+  noRes.style.display = 'none';
+  grid.innerHTML = products.map(cardHtml).join('');
+  // wishlist toggle
+  grid.querySelectorAll('.card-wishlist').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      this.classList.toggle('active');
+      this.textContent = this.classList.contains('active') ? '❤️' : '🤍';
+    });
+  });
+}
+
+function applyFilters() {
+  var pmin = parseInt(document.getElementById('pmin').value) || 0;
+  var pmax = parseInt(document.getElementById('pmax').value) || 99999;
+  var minRating = parseFloat(document.querySelector('input[name="rating"]:checked').value) || 0;
+  var list = allProducts.filter(function(p) {
+    var price = p.price || 0;
+    if (price && (price < pmin || price > pmax)) return false;
+    if (p.rating < minRating) return false;
+    if (activeSubcat !== 'all' && p.subcategory !== activeSubcat) return false;
+    return true;
+  });
+  sortList(list);
+  renderGrid(list);
+}
+
+function sortList(list) {
+  list.sort(function(a,b) {
+    if (activeSort === 'price-asc') return (a.price||0) - (b.price||0);
+    if (activeSort === 'price-desc') return (b.price||0) - (a.price||0);
+    if (activeSort === 'rating') return b.rating - a.rating;
+    return 0;
+  });
+}
+
+function addToCartById(id, btn) {
+  var p = allProducts.find(function(x){return x.id===id;});
+  if (!p) return;
+  if (window.ObeCart) window.ObeCart.add({id:p.id,name:p.name,price:p.price,emoji:p.categoryEmoji}, 1);
+  var orig = btn.textContent;
+  btn.textContent = '✓ Added!';
+  btn.style.background = 'var(--mint)';
+  setTimeout(function(){btn.textContent=orig;btn.style.background='';}, 1800);
+}
+
+function setView(v) {
+  var grid = document.getElementById('product-grid');
+  if (v === 'list') { grid.classList.add('list-view'); document.getElementById('list-btn').classList.add('active'); document.getElementById('grid-btn').classList.remove('active'); }
+  else { grid.classList.remove('list-view'); document.getElementById('grid-btn').classList.add('active'); document.getElementById('list-btn').classList.remove('active'); }
+}
+
+function sortProducts(val) { activeSort = val; applyFilters(); }
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+
+// Load products
+fetch('products.json')
+  .then(function(r){ return r.json(); })
+  .then(function(data) {
+    if (!currentCat) {
+      // ── ALL-CATEGORIES LANDING VIEW ──
+      document.getElementById('all-cats-view').style.display = '';
+      document.getElementById('cat-layout').style.display = 'none';
+      document.getElementById('subcat-tabs-bar').style.display = 'none';
+      document.title = 'All Categories — ObeWell';
+      document.getElementById('cat-hero-emoji').textContent = '🛒';
+      document.getElementById('cat-hero-title').textContent = 'All Categories';
+      document.getElementById('cat-hero-desc').textContent = 'Browse 218 clinician-curated products across 15 categories.';
+      document.getElementById('cat-hero-count').textContent = '📦 218 products · 15 categories';
+      var bc = document.getElementById('breadcrumb-cat');
+      if (bc) bc.textContent = 'All Categories';
+
+      var catOrder = ['nutrition','fibre','vitamins','monitoring','fitness','activity','kitchen','foods','sleep','comfort','mindset','lifestyle','digital','medical','bundles'];
+      var grid = document.getElementById('all-cats-grid');
+      grid.innerHTML = catOrder.map(function(slug) {
+        var m = CAT_META[slug];
+        if (!m) return '';
+        var count = data.filter(function(p){ return p.categorySlug === slug; }).length;
+        return '<a href="category.html#' + slug + '" style="display:block;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px 16px;text-align:center;text-decoration:none;transition:box-shadow .2s,border-color .2s" onmouseover="this.style.borderColor=\'var(--teal)\';this.style.boxShadow=\'0 4px 20px rgba(10,74,107,.12)\'" onmouseout="this.style.borderColor=\'var(--border)\';this.style.boxShadow=\'\'">'
+          + '<div style="font-size:40px;margin-bottom:10px">' + m.emoji + '</div>'
+          + '<div style="font-size:14px;font-weight:700;color:var(--fg);margin-bottom:4px">' + m.label + '</div>'
+          + '<div style="font-size:12px;color:var(--teal-mid);font-weight:600">' + count + ' products</div>'
+          + '</a>';
+      }).join('');
+      return;
+    }
+
+    // ── SINGLE CATEGORY VIEW ──
+    allProducts = data.filter(function(p){ return p.categorySlug === currentCat; });
+
+    // Update hero
+    var meta = CAT_META[currentCat] || {label: currentCat, emoji: '📦', desc: ''};
+    document.getElementById('cat-hero-emoji').textContent = meta.emoji;
+    document.getElementById('cat-hero-title').textContent = meta.label;
+    document.getElementById('cat-hero-desc').textContent = meta.desc;
+    document.getElementById('cat-hero-count').textContent = '📦 ' + allProducts.length + ' products';
+    document.title = meta.label + ' — ObeWell';
+    var bc = document.getElementById('breadcrumb-cat');
+    if (bc) bc.textContent = meta.label;
+
+    // Subcategory tabs
+    var seenSub = {}, subcatList = [];
+    allProducts.forEach(function(p){ if (!seenSub[p.subcategory]){ seenSub[p.subcategory]=1; subcatList.push(p.subcategory); } });
+    var subcats = ['all'].concat(subcatList);
+    var tabsEl = document.getElementById('subcat-tabs');
+    tabsEl.innerHTML = subcats.map(function(sc) {
+      var count = sc === 'all' ? allProducts.length : allProducts.filter(function(p){return p.subcategory===sc;}).length;
+      return '<button data-subcat="' + sc + '"' + (sc==='all'?' class="active"':'') + '>' + (sc==='all'?'All':sc) + ' (' + count + ')</button>';
+    }).join('');
+    tabsEl.querySelectorAll('button').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        tabsEl.querySelectorAll('button').forEach(function(b){b.classList.remove('active');});
+        this.classList.add('active');
+        activeSubcat = this.dataset.subcat;
+        applyFilters();
+      });
+    });
+
+    // Subnav active
+    document.querySelectorAll('.subnav-inner a').forEach(function(a){
+      var href = a.getAttribute('href') || '';
+      if (href.includes('cat=' + currentCat)) a.classList.add('active');
+      else a.classList.remove('active');
+    });
+
+    applyFilters();
+
+    // Price filter apply btn
+    document.querySelector('.apply-filter').addEventListener('click', applyFilters);
+    document.querySelector('.clear-filter').addEventListener('click', function(){
+      document.getElementById('pmin').value='';
+      document.getElementById('pmax').value='';
+      document.querySelector('input[name="rating"][value="0"]').checked=true;
+      activeSubcat='all';
+      tabsEl.querySelectorAll('button').forEach(function(b){b.classList.remove('active');});
+      tabsEl.querySelector('[data-subcat="all"]').classList.add('active');
+      applyFilters();
+    });
+    document.getElementById('pmax').addEventListener('input', function(){
+      document.querySelector('.range-slider').value=this.value||5000;
+    });
+  })
+  .catch(function(err){ console.error('products.json failed', err); });
+
+// Re-init when user clicks a category link (hash changes without page reload)
+window.addEventListener('hashchange', function() { location.reload(); });
+</script>
+</body>
+</html>
