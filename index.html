@@ -555,14 +555,186 @@ button { cursor: pointer; font-family: inherit; }
 .wa-btn:hover { transform: scale(1.1); }
 
 /* ══════════════════════════════════════════
+   WARM COLOR ADDITIONS
+══════════════════════════════════════════ */
+:root {
+  --rose: #D64D6A;
+  --rose-lt: #FDEAEF;
+  --rose-mid: #E06078;
+  --warm-bg: #FFF8F5;
+}
+
+/* ══════════════════════════════════════════
+   HERO PHOTO VISUAL
+══════════════════════════════════════════ */
+.hero-visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+}
+.hero-visual-img {
+  width: 100%; height: 100%;
+  object-fit: cover; position: absolute; inset: 0;
+  display: block;
+}
+.hero-visual-overlay {
+  position: relative; z-index: 2;
+  background: linear-gradient(160deg, rgba(10,50,80,.55) 0%, rgba(10,30,55,.75) 100%);
+  min-height: 400px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end;
+  padding: 32px 24px;
+  gap: 16px;
+}
+.hero-offer-pill {
+  background: var(--amber); color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; padding: 5px 14px; border-radius: 20px;
+  display: inline-block; margin-bottom: 8px;
+}
+.hero-visual-heading {
+  font-family: 'Instrument Serif', serif;
+  font-size: 32px; color: #fff; text-align: center;
+  line-height: 1.1; letter-spacing: -.02em;
+}
+.hero-visual-heading em { color: #76D7F0; font-style: italic; }
+.hero-stat-cards {
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+  width: 100%;
+}
+.hero-stat-card {
+  flex: 1; min-width: 90px;
+  background: rgba(255,255,255,.15); backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 14px; padding: 12px 10px; text-align: center; color: #fff;
+}
+.hero-stat-num { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+.hero-stat-label { font-size: 10.5px; opacity: .82; display: block; margin-top: 2px; }
+.hero-kit-btn { margin-top: 6px; }
+
+/* ══════════════════════════════════════════
+   CATEGORY PHOTO CARDS
+══════════════════════════════════════════ */
+.cat-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px; margin-top: 32px;
+}
+.cat-card {
+  position: relative; border-radius: 18px; overflow: hidden;
+  aspect-ratio: 4/3; display: block;
+  box-shadow: 0 4px 18px rgba(0,0,0,.1);
+  transition: transform .3s cubic-bezier(.25,.46,.45,.94), box-shadow .3s;
+  text-decoration: none;
+}
+.cat-card:hover { transform: translateY(-5px); box-shadow: 0 16px 44px rgba(0,0,0,.18); }
+.cat-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  position: absolute; inset: 0;
+  transition: transform .45s cubic-bezier(.25,.46,.45,.94);
+}
+.cat-card:hover img { transform: scale(1.07); }
+.cat-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,22,40,.78) 0%, rgba(8,22,40,.12) 55%, transparent 100%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 14px 16px;
+}
+.cat-card-emoji { font-size: 20px; margin-bottom: 5px; display: block; }
+.cat-card-name { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.3; display: block; }
+.cat-card-arrow {
+  position: absolute; top: 12px; right: 12px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(255,255,255,.18); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 13px;
+  opacity: 0; transition: opacity .25s;
+}
+.cat-card:hover .cat-card-arrow { opacity: 1; }
+
+/* ══════════════════════════════════════════
+   STORY PHOTO
+══════════════════════════════════════════ */
+.story-visual-photo {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4/3;
+  box-shadow: 0 12px 48px rgba(10,74,107,.2);
+}
+.story-visual-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+}
+.story-visual-badge {
+  position: absolute; bottom: 20px; left: 20px; right: 20px;
+  background: rgba(10,74,107,.88); backdrop-filter: blur(12px);
+  border-radius: 12px; padding: 14px 16px;
+  color: #fff;
+}
+.story-badge-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 16px; font-style: italic;
+  margin-bottom: 4px;
+}
+.story-badge-sub { font-size: 11.5px; opacity: .78; }
+
+/* ══════════════════════════════════════════
+   BLOG PHOTO THUMBS
+══════════════════════════════════════════ */
+.blog-thumb-photo {
+  aspect-ratio: 16/9; overflow: hidden; position: relative;
+}
+.blog-thumb-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block;
+  transition: transform .4s cubic-bezier(.25,.46,.45,.94);
+}
+.blog-card:hover .blog-thumb-photo img { transform: scale(1.05); }
+.blog-thumb-photo .blog-thumb-tag {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(10,74,107,.85); backdrop-filter: blur(8px);
+  color: #fff; font-size: 10px; font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 20px;
+}
+
+/* ══════════════════════════════════════════
+   MOTIVATIONAL STRIP
+══════════════════════════════════════════ */
+.motive-strip {
+  background: var(--warm-bg);
+  border-top: 1px solid #F0E0E5;
+  border-bottom: 1px solid #F0E0E5;
+  padding: 20px 0;
+}
+.motive-items {
+  display: flex; justify-content: center; gap: 10px 44px;
+  flex-wrap: wrap; align-items: center;
+}
+.motive-item {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--fg2);
+}
+.motive-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--rose-lt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.motive-text strong { display: block; font-size: 14px; font-weight: 700; color: var(--fg); }
+.motive-text span { font-size: 12px; color: var(--fg3); }
+
+/* ══════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════ */
 @media (max-width: 860px) {
   .hero-inner { grid-template-columns: 1fr; }
-  .hero-visual { min-height: 220px; }
-  .hero-offer-num { font-size: 60px; }
+  .hero-visual { min-height: 320px; }
+  .hero-visual-overlay { min-height: 320px; }
   .story-inner { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
+  .cat-photo-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 600px) {
   .header-inner { flex-wrap: wrap; }
@@ -572,11 +744,17 @@ button { cursor: pointer; font-family: inherit; }
   .hero-content { padding-top: 36px; padding-bottom: 36px; }
   .trust-items { gap: 10px 20px; }
   .products-scroll { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cat-photo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .hero-visual-heading { font-size: 24px; }
+  .hero-stat-card { padding: 10px 8px; }
+  .hero-stat-num { font-size: 18px; }
+  .motive-items { gap: 10px 20px; }
+  .blog-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 400px) {
   .products-scroll { grid-template-columns: 1fr; }
-  .cat-item { width: 80px; }
-  .cat-circle { width: 60px; height: 60px; font-size: 26px; }
+  .cat-photo-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .blog-grid { grid-template-columns: 1fr; }
 }
 </style>
 <script type="application/ld+json">
@@ -680,18 +858,25 @@ button { cursor: pointer; font-family: inherit; }
       <p class="hero-note">✓ Clinician-curated  ✓ Evidence-based  ✓ 30-day returns</p>
     </div>
     <div class="hero-visual">
-      <div class="hero-visual-inner">
-        <div class="hero-offer-badge">Wellness Sale</div>
-        <div class="hero-offer-num"><span class="hero-offer-pct">Up to</span><br>30<span class="hero-offer-pct">%</span></div>
-        <div class="hero-offer-label">OFF on starter kits</div>
-        <div class="hero-icons">
-          <div class="hero-icon-item" title="Protein">🥛</div>
-          <div class="hero-icon-item" title="Scales">⚖️</div>
-          <div class="hero-icon-item" title="Fitness">💪</div>
-          <div class="hero-icon-item" title="Kitchen">🍽️</div>
-          <div class="hero-icon-item" title="Mindset">📔</div>
+      <img class="hero-visual-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=840&h=600&q=80" alt="Wellness journey">
+      <div class="hero-visual-overlay">
+        <div class="hero-offer-pill">Wellness Sale — Up to 30% off</div>
+        <div class="hero-visual-heading">Small steps today,<br><em>big changes</em> tomorrow</div>
+        <div class="hero-stat-cards">
+          <div class="hero-stat-card">
+            <span class="hero-stat-num">218+</span>
+            <span class="hero-stat-label">Curated Products</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-num">12K+</span>
+            <span class="hero-stat-label">Happy Customers</span>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-num">30%</span>
+            <span class="hero-stat-label">Off Kits Now</span>
+          </div>
         </div>
-        <a href="bundles.html" class="btn btn-amber" style="margin-top:20px;font-size:14px">Shop Kits →</a>
+        <a href="bundles.html" class="btn btn-amber hero-kit-btn" style="font-size:14px;width:100%;text-align:center;max-width:260px">Shop Wellness Kits →</a>
       </div>
     </div>
   </div>
@@ -719,47 +904,105 @@ button { cursor: pointer; font-family: inherit; }
   </div>
 </div>
 
+<!-- ══ MOTIVATIONAL STRIP ══ -->
+<div class="motive-strip">
+  <div class="inner motive-items">
+    <div class="motive-item">
+      <div class="motive-icon">🎯</div>
+      <div class="motive-text"><strong>Goal-Aligned Products</strong><span>Matched to your treatment plan</span></div>
+    </div>
+    <div class="motive-item">
+      <div class="motive-icon">💊</div>
+      <div class="motive-text"><strong>GLP-1 Friendly</strong><span>Protein-first for medication users</span></div>
+    </div>
+    <div class="motive-item">
+      <div class="motive-icon">📊</div>
+      <div class="motive-text"><strong>Track Every Metric</strong><span>Weight, body fat, steps & more</span></div>
+    </div>
+    <div class="motive-item">
+      <div class="motive-icon">🇮🇳</div>
+      <div class="motive-text"><strong>Built for India</strong><span>Indian meals, Indian budgets</span></div>
+    </div>
+  </div>
+</div>
+
 <!-- ══ CATEGORIES ══ -->
 <section class="categories-section" id="categories">
   <div class="inner" style="text-align:center">
     <div class="section-eyebrow">Browse by category</div>
     <div class="section-title">Everything for your <em>wellness journey</em></div>
-    <div class="cat-grid">
-      <a href="category.html#nutrition" class="cat-item">
-        <div class="cat-circle" style="background:#E0EEF7">🥛</div>
-        <div class="cat-label">Protein & Nutrition</div>
+    <div class="cat-photo-grid">
+      <a href="category.html#nutrition" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=400&h=300&q=80" alt="Protein & Nutrition" loading="lazy">
+        <div class="cat-card-overlay">
+          <span class="cat-card-emoji">🥛</span>
+          <span class="cat-card-name">Protein & Nutrition</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
       </a>
-      <a href="category.html#fibre" class="cat-item">
-        <div class="cat-circle" style="background:#E6F7F5">🌾</div>
-        <div class="cat-label">Fibre & Satiety</div>
+      <a href="category.html#fibre" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=400&h=300&q=80" alt="Fibre & Satiety" loading="lazy">
+        <div class="cat-card-overlay">
+          <span class="cat-card-emoji">🌾</span>
+          <span class="cat-card-name">Fibre & Satiety</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
       </a>
-      <a href="category.html#monitoring" class="cat-item">
-        <div class="cat-circle" style="background:#FEF3E6">⚖️</div>
-        <div class="cat-label">Monitoring & Scales</div>
+      <a href="category.html#monitoring" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1518611507536-73b17e1cf1c3?auto=format&fit=crop&w=400&h=300&q=80" alt="Monitoring & Scales" loading="lazy">
+        <div class="cat-card-overlay">
+          <span class="cat-card-emoji">⚖️</span>
+          <span class="cat-card-name">Monitoring & Scales</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
       </a>
-      <a href="category.html#fitness" class="cat-item">
-        <div class="cat-circle" style="background:#EDE9FE">💪</div>
-        <div class="cat-label">Fitness & Muscle</div>
+      <a href="category.html#fitness" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=400&h=300&q=80" alt="Fitness & Muscle" loading="lazy">
+        <div class="cat-card-overlay">
+          <span class="cat-card-emoji">💪</span>
+          <span class="cat-card-name">Fitness & Muscle</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
       </a>
-      <a href="category.html#activity" class="cat-item">
-        <div class="cat-circle" style="background:#FEF9C3">🚶</div>
-        <div class="cat-label">Activity & Walking</div>
+      <a href="category.html#activity" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=400&h=300&q=80" alt="Activity & Walking" loading="lazy">
+        <div class="cat-card-overlay">
+          <span class="cat-card-emoji">🚶</span>
+          <span class="cat-card-name">Activity & Walking</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
       </a>
-      <a href="category.html#kitchen" class="cat-item">
-        <div class="cat-circle" style="background:#FFE4E6">🍽️</div>
-        <div class="cat-label">Healthy Kitchen</div>
+      <a href="category.html#kitchen" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=400&h=300&q=80" alt="Healthy Kitchen" loading="lazy">
+        <div class="cat-card-overlay">
+          <span class="cat-card-emoji">🍽️</span>
+          <span class="cat-card-name">Healthy Kitchen</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
       </a>
-      <a href="category.html#mindset" class="cat-item">
-        <div class="cat-circle" style="background:#ECFDF5">📔</div>
-        <div class="cat-label">Mindset & Behaviour</div>
+      <a href="category.html#mindset" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=400&h=300&q=80" alt="Mindset & Behaviour" loading="lazy">
+        <div class="cat-card-overlay">
+          <span class="cat-card-emoji">📔</span>
+          <span class="cat-card-name">Mindset & Behaviour</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
       </a>
-      <a href="category.html#digital" class="cat-item">
-        <div class="cat-circle" style="background:#EFF6FF">💻</div>
-        <div class="cat-label">Digital & Services</div>
+      <a href="category.html#digital" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&h=300&q=80" alt="Digital & Services" loading="lazy">
+        <div class="cat-card-overlay">
+          <span class="cat-card-emoji">💻</span>
+          <span class="cat-card-name">Digital & Services</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
       </a>
-      <a href="bundles.html" class="cat-item">
-        <div class="cat-circle" style="background:#FDF4FF">🎁</div>
-        <div class="cat-label">Bundles & Kits</div>
+      <a href="bundles.html" class="cat-card">
+        <img src="https://images.unsplash.com/photo-1540553016-d3caf3cf7e0c?auto=format&fit=crop&w=400&h=300&q=80" alt="Bundles & Kits" loading="lazy">
+        <div class="cat-card-overlay">
+          <span class="cat-card-emoji">🎁</span>
+          <span class="cat-card-name">Bundles & Kits</span>
+        </div>
+        <span class="cat-card-arrow">→</span>
       </a>
     </div>
   </div>
@@ -1020,10 +1263,12 @@ button { cursor: pointer; font-family: inherit; }
 <!-- ══ STORY ══ -->
 <section class="story-section">
   <div class="inner story-inner">
-    <div class="story-visual">
-      <div class="story-visual-emoji">🏥</div>
-      <div class="story-visual-title">From clinic to your doorstep</div>
-      <p style="font-size:13px;color:var(--teal);margin-top:8px;opacity:.8">Every product reviewed by our medical advisory board</p>
+    <div class="story-visual-photo">
+      <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=680&h=510&q=80" alt="Medical advisory board reviewing products">
+      <div class="story-visual-badge">
+        <div class="story-badge-title">From clinic to your doorstep</div>
+        <div class="story-badge-sub">Every product reviewed by our medical advisory board</div>
+      </div>
     </div>
     <div>
       <div class="section-eyebrow">Our commitment</div>
@@ -1209,36 +1454,44 @@ button { cursor: pointer; font-family: inherit; }
     </div>
     <div class="blog-grid">
       <div class="blog-card">
-        <div class="blog-thumb">💊</div>
+        <div class="blog-thumb-photo">
+          <img src="https://images.unsplash.com/photo-1505751172474-8f75f1a4c2a8?auto=format&fit=crop&w=480&h=270&q=80" alt="GLP-1 medications" loading="lazy">
+          <span class="blog-thumb-tag">GLP-1 Guide</span>
+        </div>
         <div class="blog-body">
-          <div class="blog-tag">GLP-1 Guide</div>
           <div class="blog-title">What to eat on GLP-1 medications: a protein-first approach</div>
           <div class="blog-excerpt">When appetite drops sharply on semaglutide or tirzepatide, hitting your protein target becomes critical for preserving muscle mass…</div>
         </div>
         <div class="blog-read"><a href="blog-post.html">Read more →</a></div>
       </div>
       <div class="blog-card">
-        <div class="blog-thumb">🍚</div>
+        <div class="blog-thumb-photo">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=480&h=270&q=80" alt="Portion control Indian meals" loading="lazy">
+          <span class="blog-thumb-tag">Portion Control</span>
+        </div>
         <div class="blog-body">
-          <div class="blog-tag">Portion Control</div>
           <div class="blog-title">Portion control for Indian meals: rice, dal, sabzi, and roti</div>
           <div class="blog-excerpt">Traditional Indian thali portions are often generous by design. Here's how to rebalance them without sacrificing flavour or culture…</div>
         </div>
         <div class="blog-read"><a href="blog-post.html">Read more →</a></div>
       </div>
       <div class="blog-card">
-        <div class="blog-thumb">📊</div>
+        <div class="blog-thumb-photo">
+          <img src="https://images.unsplash.com/photo-1543721065-f80f9e36498e?auto=format&fit=crop&w=480&h=270&q=80" alt="Body composition monitoring" loading="lazy">
+          <span class="blog-thumb-tag">Monitoring</span>
+        </div>
         <div class="blog-body">
-          <div class="blog-tag">Monitoring</div>
           <div class="blog-title">Beyond the number on the scale: what body composition tells you</div>
           <div class="blog-excerpt">Weight alone is a poor marker of progress. Understanding fat mass versus muscle mass changes the picture entirely…</div>
         </div>
         <div class="blog-read"><a href="blog-post.html">Read more →</a></div>
       </div>
       <div class="blog-card">
-        <div class="blog-thumb">🧠</div>
+        <div class="blog-thumb-photo">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=480&h=270&q=80" alt="Mindset and emotional eating" loading="lazy">
+          <span class="blog-thumb-tag">Mindset</span>
+        </div>
         <div class="blog-body">
-          <div class="blog-tag">Mindset</div>
           <div class="blog-title">Understanding emotional eating: a CBT-based approach</div>
           <div class="blog-excerpt">Cognitive behavioural strategies for identifying triggers, breaking patterns, and building a healthier relationship with food…</div>
         </div>
