@@ -181,7 +181,7 @@ nav.subnav{border-top:1px solid var(--border)}
 .review-list{display:flex;flex-direction:column;gap:16px}
 .review-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px}
 .rc-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.rc-avatar{width:40px;height:40px;background:var(--teal-lt);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.rc-avatar{width:40px;height:40px;background:var(--teal-lt);border-radius:50%;overflow:hidden;flex-shrink:0}
 .rc-name{font-weight:600;font-size:14px}
 .rc-meta{font-size:12px;color:var(--fg3)}
 .rc-stars{color:var(--star);font-size:14px}
@@ -204,8 +204,9 @@ nav.subnav{border-top:1px solid var(--border)}
 .badge.new{background:var(--mint);color:#fff}
 .badge.bestseller{background:var(--amber);color:#fff}
 .card-wishlist{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;background:var(--bg2);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
-.card-img{background:var(--bg3);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;overflow:hidden}
-.card-img .emoji-bg{opacity:.1;font-size:120px;position:absolute;bottom:-16px;right:-16px;line-height:1}
+.card-img{background:var(--bg3);aspect-ratio:1;display:block;position:relative;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;transition:transform .4s cubic-bezier(.25,.46,.45,.94)}
+.product-card:hover .card-img img{transform:scale(1.06)}
 .card-body{padding:12px}
 .card-category{font-size:11px;font-weight:600;color:var(--teal-mid);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
 .card-name{font-size:14px;font-weight:600;color:var(--fg);margin-bottom:5px;line-height:1.3}
@@ -251,9 +252,9 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
 
 <!-- Announce bar -->
 <div class="announce">
-  <span id="a0" class="active">🚚 Free delivery on orders above ₹499</span>
-  <span id="a1">👨‍⚕️ Doctor-recommended products only</span>
-  <span id="a2">💊 COD available across India</span>
+  <span id="a0" class="active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:5px"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Free delivery on orders above ₹499</span>
+  <span id="a1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:5px"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="12.01"/></svg>Doctor-recommended products only</span>
+  <span id="a2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:5px"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>COD available across India</span>
 </div>
 
 <!-- Header -->
@@ -262,14 +263,14 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
     <a href="index.html" class="logo">Obe<em>Well</em></a>
     <div class="search-wrap">
       <input type="search" placeholder="Search products, brands, categories…">
-      <button>🔍</button>
+      <button><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
     </div>
     <div class="header-actions">
-      <button class="h-btn"><span class="icon">👤</span><span>Account</span></button>
-      <button class="h-btn"><span class="icon">❤️</span><span>Wishlist</span></button>
-      <button class="h-btn cart-btn" id="cart-btn"><span class="icon">🛒</span><span>Cart (0)</span></button>
+      <button class="h-btn"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Account</span></button>
+      <button class="h-btn"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span>Wishlist</span></button>
+      <button class="h-btn cart-btn" id="cart-btn"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><span>Cart (0)</span></button>
       <button class="h-btn mob-menu-btn" id="mobMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobDrawer">
-        <span class="icon">☰</span><span>Menu</span>
+        <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span><span>Menu</span>
       </button>
     </div>
   </div>
@@ -284,7 +285,7 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
       <a href="category.html#mindset">Mindset</a>
       <a href="category.html#digital">Digital Services</a>
       <a href="bundles.html">Bundles & Kits</a>
-      <a href="bundles.html">Sale 🔥</a>
+      <a href="bundles.html">Sale</a>
     </div>
   </nav>
 </header>
@@ -306,19 +307,17 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
   <!-- Gallery column -->
   <div class="gallery">
     <div class="gallery-main" id="main-img">
-      <img id="main-product-img" src="" alt="">
-      <span id="main-product-emoji" style="font-size:110px;position:relative;z-index:1">🥛</span>
-      <span class="bg-emoji">🥛</span>
+      <img id="main-product-img" src="" alt="" style="display:block">
     </div>
-    <div class="gallery-thumbs">
-      <div class="thumb active" onclick="switchThumb(this,'🥛')">🥛</div>
-      <div class="thumb" onclick="switchThumb(this,'💪')">💪</div>
-      <div class="thumb" onclick="switchThumb(this,'⚖️')">⚖️</div>
-      <div class="thumb" onclick="switchThumb(this,'📊')">📊</div>
+    <div class="gallery-thumbs" id="gallery-thumbs">
+      <div class="thumb active" data-crop="" onclick="switchThumb(this)"><img id="thumb-0" src="" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px"></div>
+      <div class="thumb" data-crop="&crop=top" onclick="switchThumb(this)"><img id="thumb-1" src="" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px"></div>
+      <div class="thumb" data-crop="&crop=entropy" onclick="switchThumb(this)"><img id="thumb-2" src="" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px"></div>
+      <div class="thumb" data-crop="&crop=bottom" onclick="switchThumb(this)"><img id="thumb-3" src="" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px"></div>
     </div>
     <div class="gallery-badges">
-      <span class="g-badge verified">✅ Quality Verified</span>
-      <span class="g-badge safe">🩺 Doctor Recommended</span>
+      <span class="g-badge verified"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Quality Verified</span>
+      <span class="g-badge safe"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Doctor Recommended</span>
     </div>
   </div>
 
@@ -343,10 +342,10 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
     </div>
 
     <div class="pi-tags">
-      <span class="pi-tag">🌾 Vegetarian</span>
-      <span class="pi-tag">🚫 Gluten Friendly</span>
-      <span class="pi-tag">💊 25g Protein/serving</span>
-      <span class="pi-tag">🧪 Third-party tested</span>
+      <span class="pi-tag">Vegetarian</span>
+      <span class="pi-tag">Gluten Friendly</span>
+      <span class="pi-tag">25g Protein/serving</span>
+      <span class="pi-tag">Third-party tested</span>
     </div>
 
     <!-- Flavour variants -->
@@ -380,17 +379,17 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
       </div>
     </div>
     <div class="cta-row">
-      <button class="btn-primary" id="add-cart-btn" onclick="addCart()">🛒 Add to Cart</button>
+      <button class="btn-primary" id="add-cart-btn" onclick="addCart()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Add to Cart</button>
       <button class="btn-secondary" onclick="buyNow()">Buy Now</button>
-      <button class="btn-wish" id="wish-btn" onclick="toggleWish()" title="Add to wishlist">🤍</button>
+      <button class="btn-wish" id="wish-btn" onclick="toggleWish()" title="Add to wishlist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
     </div>
 
     <!-- Delivery info -->
     <div class="delivery-info">
-      <div class="di-row"><span>🚚</span><span><strong>Free delivery</strong> on this order · Estimated 3–5 business days</span></div>
-      <div class="di-row"><span>🔄</span><span>7-day easy returns for sealed, unopened products</span></div>
-      <div class="di-row"><span>💊</span><span>Cash on delivery available</span></div>
-      <div class="di-row"><span>🩺</span><span>Clinically vetted by ObeWell's obesity specialist panel</span></div>
+      <div class="di-row"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span><strong>Free delivery</strong> on this order · Estimated 3–5 business days</span></div>
+      <div class="di-row"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-5.02"/></svg></span><span>7-day easy returns for sealed, unopened products</span></div>
+      <div class="di-row"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span><span>Cash on delivery available</span></div>
+      <div class="di-row"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><span>Clinically vetted by ObeWell's obesity specialist panel</span></div>
     </div>
 
     <!-- Tabs -->
@@ -407,11 +406,11 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
         <p class="desc-lead">Whey protein concentrate is derived from milk during the cheese-making process and contains 70–80% protein by weight, with naturally occurring growth factors, immunoglobulins, and a complete set of essential amino acids.</p>
 
         <div class="highlight-box">
-          💡 <strong>Why it matters for obesity:</strong> Adequate protein intake during a calorie deficit is the single most evidence-backed strategy to prevent muscle loss. Preserving muscle keeps your resting metabolic rate high — so you burn more calories even at rest.
+          <strong>Why it matters for obesity:</strong> Adequate protein intake during a calorie deficit is the single most evidence-backed strategy to prevent muscle loss. Preserving muscle keeps your resting metabolic rate high — so you burn more calories even at rest.
         </div>
 
         <div class="desc-section">
-          <h4>🎯 Who is this for?</h4>
+          <h4>Who is this for?</h4>
           <ul>
             <li>Adults on a structured calorie-deficit diet who struggle to meet 1.2–1.6 g/kg protein from food</li>
             <li>Post-bariatric surgery patients needing a convenient protein supplement</li>
@@ -421,7 +420,7 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
         </div>
 
         <div class="desc-section">
-          <h4>✅ Key benefits</h4>
+          <h4>Key benefits</h4>
           <ul>
             <li>25 g high-quality protein per serving at around 130 kcal — high satiety, low calorie load</li>
             <li>High leucine content triggers muscle protein synthesis even during weight loss</li>
@@ -432,12 +431,12 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
         </div>
 
         <div class="desc-section">
-          <h4>💰 Price context</h4>
+          <h4>Price context</h4>
           <p>Whey concentrate is the most cost-effective whey option (₹800–₹2,500 per kg from quality brands). Our listed range (₹999–₹3,299) reflects 500 g to 2 kg sizes from brands that publish third-party lab certificates. Avoid unlabelled "blends" priced below ₹700/kg — protein spiking (adding cheap amino acids to inflate % readings) is common in that segment.</p>
         </div>
 
         <div class="caution-box">
-          ⚠️ <strong>Watch for:</strong> Contains lactose — if you are lactose intolerant, choose an isolate or plant-based option instead. Check the allergen label (milk, soy lecithin is common). Do not exceed your personalised protein target set by your dietitian — excess protein does not convert to extra muscle and adds unnecessary calories.
+          <strong>Watch for:</strong> Contains lactose — if you are lactose intolerant, choose an isolate or plant-based option instead. Check the allergen label (milk, soy lecithin is common). Do not exceed your personalised protein target set by your dietitian — excess protein does not convert to extra muscle and adds unnecessary calories.
         </div>
       </div>
 
@@ -504,7 +503,7 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
         <p class="nt-note">* % Daily Values based on a 2,000 kcal diet. Your target may differ based on your physician/dietitian's guidance. BCAA values are approximate and vary by brand and batch.</p>
 
         <div style="margin-top:20px;padding:14px;background:var(--mint-lt);border-radius:12px;font-size:13px;color:var(--fg2);line-height:1.6">
-          🧪 <strong>Third-party testing:</strong> ObeWell lists only brands that share current Informed Sport, NSF, or accredited Indian lab certificates. Scan the QR code on your pack to verify the batch certificate.
+          <strong>Third-party testing:</strong> ObeWell lists only brands that share current Informed Sport, NSF, or accredited Indian lab certificates. Scan the QR code on your pack to verify the batch certificate.
         </div>
       </div>
 
@@ -528,7 +527,7 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
         <div class="review-list">
           <div class="review-card">
             <div class="rc-top">
-              <div class="rc-avatar">👩</div>
+              <div class="rc-avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=88&h=88&q=80" alt="Priya S." style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
               <div>
                 <div class="rc-name">Priya S.</div>
                 <div class="rc-meta">Mumbai · Verified Purchase · Nov 2025</div>
@@ -536,12 +535,12 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
               <div class="rc-stars" style="margin-left:auto">★★★★★</div>
             </div>
             <p class="rc-text">Been using this for 3 months alongside my dietitian's plan. Lost 7 kg and have actually maintained muscle — my strength hasn't dropped at all. The chocolate flavour with water tastes decent, and the unflavoured variant in my morning oats is a game changer. Mixes well, no major clumping.</p>
-            <div class="rc-helpful">Helpful? <button>👍 42</button> <button>👎 2</button></div>
+            <div class="rc-helpful">Helpful? <button><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:3px"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>42</button> <button><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:3px"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>2</button></div>
           </div>
 
           <div class="review-card">
             <div class="rc-top">
-              <div class="rc-avatar">👨</div>
+              <div class="rc-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=88&h=88&q=80" alt="Rajan M." style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
               <div>
                 <div class="rc-name">Rajan M.</div>
                 <div class="rc-meta">Bengaluru · Verified Purchase · Oct 2025</div>
@@ -549,12 +548,12 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
               <div class="rc-stars" style="margin-left:auto">★★★★☆</div>
             </div>
             <p class="rc-text">Post my sleeve gastrectomy, I was struggling to get enough protein from meals. My bariatric dietitian recommended protein supplements and I found ObeWell. Quality is good, digestion is fine, no bloating. Gave 4 stars only because the vanilla flavour could be a bit less sweet.</p>
-            <div class="rc-helpful">Helpful? <button>👍 31</button> <button>👎 1</button></div>
+            <div class="rc-helpful">Helpful? <button><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:3px"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>31</button> <button><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:3px"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>1</button></div>
           </div>
 
           <div class="review-card">
             <div class="rc-top">
-              <div class="rc-avatar">👩</div>
+              <div class="rc-avatar"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=88&h=88&q=80" alt="Deepa K." style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
               <div>
                 <div class="rc-name">Deepa K.</div>
                 <div class="rc-meta">Hyderabad · Verified Purchase · Sep 2025</div>
@@ -562,7 +561,7 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
               <div class="rc-stars" style="margin-left:auto">★★★★★</div>
             </div>
             <p class="rc-text">I was sceptical about protein powder as a vegetarian but my obesity specialist suggested it. This product is great — I mix one scoop in my evening buttermilk and it disappears completely with the unflavoured version. No weird smell. Genuinely seeing results after 6 weeks.</p>
-            <div class="rc-helpful">Helpful? <button>👍 27</button> <button>👎 0</button></div>
+            <div class="rc-helpful">Helpful? <button><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:3px"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>27</button> <button><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:3px"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>0</button></div>
           </div>
         </div>
 
@@ -582,8 +581,8 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
   <div class="related-grid">
     <div class="product-card">
       <div class="card-badge"><span class="badge new">New</span></div>
-      <button class="card-wishlist">🤍</button>
-      <div class="card-img"><span>💪</span><span class="emoji-bg">💪</span></div>
+      <button class="card-wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <a href="product.html#2" class="card-img"><img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=400&h=300&q=80" alt="Whey Protein Isolate" loading="lazy"></a>
       <div class="card-body">
         <div class="card-category">Protein Powders</div>
         <div class="card-name">Whey Protein Isolate</div>
@@ -594,8 +593,8 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
     </div>
     <div class="product-card">
       <div class="card-badge"><span class="badge bestseller">Bestseller</span></div>
-      <button class="card-wishlist">🤍</button>
-      <div class="card-img"><span>🌿</span><span class="emoji-bg">🌿</span></div>
+      <button class="card-wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <a href="product.html#7" class="card-img"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&h=300&q=80" alt="Plant-Protein Blend" loading="lazy"></a>
       <div class="card-body">
         <div class="card-category">Protein Powders</div>
         <div class="card-name">Plant-Protein Blend</div>
@@ -606,8 +605,8 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
     </div>
     <div class="product-card">
       <div class="card-badge"><span class="badge bestseller">Bestseller</span></div>
-      <button class="card-wishlist">🤍</button>
-      <div class="card-img"><span>📦</span><span class="emoji-bg">📦</span></div>
+      <button class="card-wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <a href="product.html#9" class="card-img"><img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=400&h=300&q=80" alt="Single-Serve Protein Sachets" loading="lazy"></a>
       <div class="card-body">
         <div class="card-category">Convenience Protein</div>
         <div class="card-name">Single-Serve Protein Sachets</div>
@@ -617,8 +616,8 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
       </div>
     </div>
     <div class="product-card">
-      <button class="card-wishlist">🤍</button>
-      <div class="card-img"><span>🍶</span><span class="emoji-bg">🍶</span></div>
+      <button class="card-wishlist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <a href="product.html#30" class="card-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=400&h=300&q=80" alt="Protein Shaker Bottle" loading="lazy"></a>
       <div class="card-body">
         <div class="card-category">Accessories</div>
         <div class="card-name">Protein Shaker Bottle</div>
@@ -666,33 +665,33 @@ footer{background:var(--teal);color:#fff;margin-top:60px}
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/919999999999" title="Chat on WhatsApp" target="_blank" rel="noopener">💬</a>
+<a class="wa-float" href="https://wa.me/919999999999" title="Chat on WhatsApp" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <!-- Mobile nav drawer -->
 <div class="mob-overlay" id="mobOverlay"></div>
 <div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
   <div class="mob-drawer-header">
     <a href="index.html" class="logo">Obe<em>Well</em></a>
-    <button class="mob-close" id="mobClose" aria-label="Close menu">✕</button>
+    <button class="mob-close" id="mobClose" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <div class="mob-nav">
     <div class="mob-nav-section">Shop by category</div>
-    <a href="category.html#nutrition"><span class="mn-icon">🥛</span>Nutrition &amp; Protein</a>
-    <a href="category.html#fibre"><span class="mn-icon">🌾</span>Fibre &amp; Satiety</a>
-    <a href="category.html#monitoring"><span class="mn-icon">⚖️</span>Monitoring</a>
-    <a href="category.html#fitness"><span class="mn-icon">💪</span>Fitness Equipment</a>
-    <a href="category.html#activity"><span class="mn-icon">🚶</span>Activity &amp; Walking</a>
-    <a href="category.html#kitchen"><span class="mn-icon">🍽️</span>Healthy Kitchen</a>
-    <a href="category.html#mindset"><span class="mn-icon">📔</span>Mindset</a>
+    <a href="category.html#nutrition"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></span>Nutrition &amp; Protein</a>
+    <a href="category.html#fibre"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12"/><path d="M12 6v6l4 2"/></svg></span>Fibre &amp; Satiety</a>
+    <a href="category.html#monitoring"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>Monitoring</a>
+    <a href="category.html#fitness"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11M6.5 17.5h11M6.5 12h11M2 6.5h1.5M2 12h1.5M2 17.5h1.5M20.5 6.5H22M20.5 12H22M20.5 17.5H22"/></svg></span>Fitness Equipment</a>
+    <a href="category.html#activity"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M5 20l3-7 2 3 2-5 3 9"/><path d="M5 12l3-4h8l3 4"/></svg></span>Activity &amp; Walking</a>
+    <a href="category.html#kitchen"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2"/><path d="M18 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 22V15"/></svg></span>Healthy Kitchen</a>
+    <a href="category.html#mindset"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11.5A4.5 4.5 0 1 1 18 11.5c0 2.5-1.5 4-2.5 5H9"/><path d="M9 15h9"/><path d="M9 18h4"/></svg></span>Mindset</a>
     <div class="mob-nav-section">More</div>
-    <a href="bundles.html"><span class="mn-icon">🎁</span>Bundles &amp; Kits</a>
-    <a href="about.html"><span class="mn-icon">🏥</span>About ObeWell</a>
-    <a href="blog.html"><span class="mn-icon">📖</span>Blog</a>
-    <a href="cart.html"><span class="mn-icon">🛒</span>Your Cart</a>
+    <a href="bundles.html"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Bundles &amp; Kits</a>
+    <a href="about.html"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>About ObeWell</a>
+    <a href="blog.html"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Blog</a>
+    <a href="cart.html"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>Your Cart</a>
   </div>
   <div class="mob-nav-footer">
-    <button class="mob-nav-cta" onclick="location.href='cart.html'">🛒 View Cart</button>
-    <button class="mob-nav-cta secondary" onclick="location.href='bundles.html'">🎁 Shop Bundles</button>
+    <button class="mob-nav-cta" onclick="location.href='cart.html'">View Cart</button>
+    <button class="mob-nav-cta secondary" onclick="location.href='bundles.html'">Shop Bundles</button>
   </div>
 </div>
 <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
@@ -709,19 +708,21 @@ function selectVariant(btn){
   btn.classList.add('active');
 }
 
-function switchThumb(thumb,emoji){
+function switchThumb(thumb){
   document.querySelectorAll('.thumb').forEach(function(t){t.classList.remove('active');});
   thumb.classList.add('active');
-  var main=document.getElementById('main-img');
-  main.querySelector('span:first-child').textContent=emoji;
-  main.querySelector('.bg-emoji').textContent=emoji;
+  if (currentProduct && currentProduct.image) {
+    var base = currentProduct.image.split('?')[0];
+    var crop = thumb.getAttribute('data-crop') || '';
+    document.getElementById('main-product-img').src = base + '?auto=format&fit=crop&w=800&h=600&q=85' + crop;
+  }
 }
 
 function addCart(){
   var btn=document.getElementById('add-cart-btn');
-  btn.textContent='✓ Added to Cart!';
+  btn.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Added!';
   btn.style.background='var(--mint)';
-  setTimeout(function(){btn.innerHTML='🛒 Add to Cart';btn.style.background='';},2000);
+  setTimeout(function(){btn.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Add to Cart';btn.style.background='';},2000);
   if (window.ObeCart && currentProduct) {
     window.ObeCart.add({id:currentProduct.id,name:currentProduct.name,price:currentProduct.price,emoji:currentProduct.categoryEmoji}, qty);
   }
@@ -729,10 +730,12 @@ function addCart(){
 
 function buyNow(){ window.location.href='cart.html'; }
 
+var SVG_HEART_EMPTY='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+var SVG_HEART_FULL='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
 function toggleWish(){
   var btn=document.getElementById('wish-btn');
   btn.classList.toggle('active');
-  btn.textContent=btn.classList.contains('active')?'❤️':'🤍';
+  btn.innerHTML=btn.classList.contains('active')?SVG_HEART_FULL:SVG_HEART_EMPTY;
 }
 
 function switchTab(btn,panel){
@@ -770,22 +773,21 @@ function switchTab(btn,panel){
       } else {
         priceEl.textContent = 'Price on request';
       }
-      // Product image / emoji gallery
-      var e = p.categoryEmoji;
+      // Product image gallery
       var mainImg = document.getElementById('main-product-img');
-      var mainEmoji = document.getElementById('main-product-emoji');
       if (p.image) {
-        mainImg.src = p.image;
+        var baseUrl = p.image.split('?')[0];
+        mainImg.src = baseUrl + '?auto=format&fit=crop&w=800&h=600&q=85';
         mainImg.alt = p.name;
-        mainImg.style.display = 'block';
-        mainEmoji.style.display = 'none';
-      } else {
-        mainImg.style.display = 'none';
-        mainEmoji.style.display = '';
-        mainEmoji.textContent = e;
+        var crops = ['', '&crop=top', '&crop=entropy', '&crop=bottom'];
+        [0,1,2,3].forEach(function(i){
+          var thumbImg = document.getElementById('thumb-'+i);
+          if (thumbImg) {
+            thumbImg.src = baseUrl + '?auto=format&fit=crop&w=200&h=200&q=70' + crops[i];
+            thumbImg.alt = p.name;
+          }
+        });
       }
-      document.getElementById('main-img').querySelector('.bg-emoji').textContent = e;
-      document.querySelectorAll('.thumb').forEach(function(t){t.textContent=e;});
       // Breadcrumb
       var bc = document.querySelector('.breadcrumb-bar .bc-name');
       if (bc) bc.textContent = p.name;
@@ -796,18 +798,18 @@ function switchTab(btn,panel){
         var d = p.description;
         var dHtml = '';
         if (d.lead) dHtml += '<p class="desc-lead">' + d.lead + '</p>';
-        if (d.why) dHtml += '<div class="highlight-box">💡 <strong>Why it matters for obesity:</strong> ' + d.why + '</div>';
-        if (d.who && d.who.length) dHtml += '<div class="desc-section"><h4>🎯 Who is this for?</h4><ul>' + d.who.map(function(x){return '<li>'+x+'</li>';}).join('') + '</ul></div>';
-        if (d.benefits && d.benefits.length) dHtml += '<div class="desc-section"><h4>✅ Key benefits</h4><ul>' + d.benefits.map(function(x){return '<li>'+x+'</li>';}).join('') + '</ul></div>';
-        if (d.price) dHtml += '<div class="desc-section"><h4>💰 Price context</h4><p>' + d.price + '</p></div>';
-        if (d.caution) dHtml += '<div class="caution-box">⚠️ <strong>Important:</strong> ' + d.caution + '</div>';
+        if (d.why) dHtml += '<div class="highlight-box"><strong>Why it matters for obesity:</strong> ' + d.why + '</div>';
+        if (d.who && d.who.length) dHtml += '<div class="desc-section"><h4>Who is this for?</h4><ul>' + d.who.map(function(x){return '<li>'+x+'</li>';}).join('') + '</ul></div>';
+        if (d.benefits && d.benefits.length) dHtml += '<div class="desc-section"><h4>Key benefits</h4><ul>' + d.benefits.map(function(x){return '<li>'+x+'</li>';}).join('') + '</ul></div>';
+        if (d.price) dHtml += '<div class="desc-section"><h4>Price context</h4><p>' + d.price + '</p></div>';
+        if (d.caution) dHtml += '<div class="caution-box"><strong>Important:</strong> ' + d.caution + '</div>';
         var descTab = document.getElementById('tab-desc');
         if (descTab) descTab.innerHTML = dHtml;
       }
       // Target user tag
       var targetTag = document.querySelector('.pi-tags');
       if (targetTag && p.targetUser) {
-        targetTag.insertAdjacentHTML('beforeend','<span class="pi-tag">👤 '+p.targetUser+'</span>');
+        targetTag.insertAdjacentHTML('beforeend','<span class="pi-tag">'+p.targetUser+'</span>');
       }
     })
     .catch(function(){});
