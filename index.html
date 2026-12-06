@@ -127,7 +127,8 @@ button { cursor: pointer; font-family: inherit; }
 }
 .announce-bar a { color: #76D7F0; font-weight: 700; margin-left: 6px; }
 .announce-items { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
-.announce-item::before { content: '⚡ '; }
+.announce-item { display:flex; align-items:center; gap:7px; }
+.announce-item svg { flex-shrink:0; opacity:.85; }
 
 /* ══════════════════════════════════════════
    HEADER
@@ -360,7 +361,7 @@ button { cursor: pointer; font-family: inherit; }
 }
 .product-card:hover .product-img img { transform: scale(1.06); }
 .product-img-badge {
-  position: absolute; top: 10px; left: 10px;
+  position: absolute; top: 10px; right: 10px;
 }
 .product-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
 .product-name { font-weight: 700; font-size: 14px; color: var(--fg); line-height: 1.35; }
@@ -639,6 +640,68 @@ button { cursor: pointer; font-family: inherit; }
 .hero-kit-btn { margin-top: 6px; }
 
 /* ══════════════════════════════════════════
+   OFFER STRIP (1mg style)
+══════════════════════════════════════════ */
+.offer-strip {
+  background: var(--bg2);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.offer-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.offer-card {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px;
+  transition: box-shadow .2s, transform .15s;
+}
+.offer-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.offer-card-icon {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.offer-card-icon.teal { background: var(--teal-lt); color: var(--teal); }
+.offer-card-icon.amber { background: var(--amber-lt); color: var(--amber); }
+.offer-card-icon.mint { background: var(--mint-lt); color: var(--mint); }
+.offer-card-icon.rose { background: #FFF0F3; color: #C2314D; }
+.offer-card-text strong { display: block; font-size: 13px; font-weight: 700; color: var(--fg); }
+.offer-card-text span { font-size: 11.5px; color: var(--fg3); line-height: 1.4; }
+
+/* ══════════════════════════════════════════
+   CATEGORY CIRCLES (1mg style)
+══════════════════════════════════════════ */
+.cat-circles-row {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  padding: 4px 0 32px; margin-top: 28px;
+}
+.cat-circ-item {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  text-decoration: none; cursor: pointer; min-width: 72px;
+  transition: transform .2s;
+}
+.cat-circ-item:hover { transform: translateY(-4px); }
+.cat-circ-wrap {
+  width: 72px; height: 72px; border-radius: 50%;
+  overflow: hidden; border: 2.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: border-color .2s, box-shadow .2s;
+  background: var(--bg3);
+}
+.cat-circ-item:hover .cat-circ-wrap {
+  border-color: var(--teal-mid);
+  box-shadow: 0 4px 16px rgba(10,74,107,.2);
+}
+.cat-circ-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cat-circ-label {
+  font-size: 11px; font-weight: 600; color: var(--fg2);
+  text-align: center; line-height: 1.3; max-width: 72px;
+}
+
+/* ══════════════════════════════════════════
    CATEGORY PHOTO CARDS
 ══════════════════════════════════════════ */
 .cat-photo-grid {
@@ -762,6 +825,7 @@ button { cursor: pointer; font-family: inherit; }
   .story-inner { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .cat-photo-grid { grid-template-columns: repeat(3, 1fr); }
+  .offer-cards { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
   .header-inner { flex-wrap: wrap; }
@@ -777,11 +841,14 @@ button { cursor: pointer; font-family: inherit; }
   .hero-stat-num { font-size: 18px; }
   .motive-items { gap: 10px 20px; }
   .blog-grid { grid-template-columns: 1fr 1fr; }
+  .offer-cards { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .offer-card { padding: 10px 12px; gap: 8px; }
 }
 @media (max-width: 400px) {
   .products-scroll { grid-template-columns: 1fr; }
   .cat-photo-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .blog-grid { grid-template-columns: 1fr; }
+  .offer-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
 }
 </style>
 <script type="application/ld+json">
@@ -823,9 +890,9 @@ button { cursor: pointer; font-family: inherit; }
 <!-- ══ ANNOUNCEMENT BAR ══ -->
 <div class="announce-bar">
   <div class="announce-items">
-    <span class="announce-item">Free expert consultation with every order</span>
-    <span class="announce-item">Science-backed, clinician-curated products</span>
-    <span class="announce-item">Pan-India delivery<a href="category.html">Shop Now →</a></span>
+    <span class="announce-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h3l4 4v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Free delivery above ₹499</span>
+    <span class="announce-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Clinician-curated products</span>
+    <span class="announce-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>COD available · Easy returns<a href="category.html" style="margin-left:6px">Shop Now →</a></span>
   </div>
 </div>
 
@@ -882,7 +949,11 @@ button { cursor: pointer; font-family: inherit; }
         <a href="#categories" class="btn btn-amber">Shop All Categories</a>
         <a href="contact.html" class="btn" style="background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);">Free Consultation</a>
       </div>
-      <p class="hero-note">✓ Clinician-curated  ✓ Evidence-based  ✓ 30-day returns</p>
+      <p class="hero-note" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+        <span style="display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Clinician-curated</span>
+        <span style="display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Evidence-based</span>
+        <span style="display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>30-day returns</span>
+      </p>
     </div>
     <div class="hero-visual">
       <img class="hero-visual-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=840&h=600&q=80" alt="Wellness journey">
@@ -908,6 +979,30 @@ button { cursor: pointer; font-family: inherit; }
     </div>
   </div>
 </section>
+
+<!-- ══ OFFER STRIP ══ -->
+<div class="offer-strip">
+  <div class="inner">
+    <div class="offer-cards">
+      <div class="offer-card">
+        <div class="offer-card-icon teal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h3l4 4v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div class="offer-card-text"><strong>Free Delivery</strong><span>On orders above ₹499</span></div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-card-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div class="offer-card-text"><strong>30-Day Returns</strong><span>No-questions hassle-free</span></div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-card-icon mint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="offer-card-text"><strong>Doctor Verified</strong><span>Every product reviewed</span></div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-card-icon rose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="offer-card-text"><strong>COD Available</strong><span>Pay on delivery</span></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ══ TRUST BADGES ══ -->
 <div class="trust-strip">
@@ -958,6 +1053,19 @@ button { cursor: pointer; font-family: inherit; }
   <div class="inner" style="text-align:center">
     <div class="section-eyebrow">Browse by category</div>
     <div class="section-title">Everything for your <em>wellness journey</em></div>
+    <!-- Category circles (1mg style) -->
+    <div class="cat-circles-row">
+      <a href="category.html#nutrition" class="cat-circ-item"><div class="cat-circ-wrap"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=144&h=144&q=80" alt="Protein"></div><span class="cat-circ-label">Protein</span></a>
+      <a href="category.html#fibre" class="cat-circ-item"><div class="cat-circ-wrap"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=144&h=144&q=80" alt="Fibre"></div><span class="cat-circ-label">Fibre</span></a>
+      <a href="category.html#monitoring" class="cat-circ-item"><div class="cat-circ-wrap"><img src="https://images.unsplash.com/photo-1518611507536-73b17e1cf1c3?auto=format&fit=crop&w=144&h=144&q=80" alt="Monitoring"></div><span class="cat-circ-label">Monitoring</span></a>
+      <a href="category.html#fitness" class="cat-circ-item"><div class="cat-circ-wrap"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=144&h=144&q=80" alt="Fitness"></div><span class="cat-circ-label">Fitness</span></a>
+      <a href="category.html#activity" class="cat-circ-item"><div class="cat-circ-wrap"><img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=144&h=144&q=80" alt="Activity"></div><span class="cat-circ-label">Activity</span></a>
+      <a href="category.html#kitchen" class="cat-circ-item"><div class="cat-circ-wrap"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=144&h=144&q=80" alt="Kitchen"></div><span class="cat-circ-label">Kitchen</span></a>
+      <a href="category.html#mindset" class="cat-circ-item"><div class="cat-circ-wrap"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=144&h=144&q=80" alt="Mindset"></div><span class="cat-circ-label">Mindset</span></a>
+      <a href="bundles.html" class="cat-circ-item"><div class="cat-circ-wrap"><img src="https://images.unsplash.com/photo-1540553016-d3caf3cf7e0c?auto=format&fit=crop&w=144&h=144&q=80" alt="Bundles"></div><span class="cat-circ-label">Bundles</span></a>
+      <a href="category.html#digital" class="cat-circ-item"><div class="cat-circ-wrap"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=144&h=144&q=80" alt="Digital"></div><span class="cat-circ-label">Digital</span></a>
+    </div>
+
     <div class="cat-photo-grid">
       <a href="category.html#nutrition" class="cat-card">
         <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=400&h=300&q=80" alt="Protein & Nutrition" loading="lazy">
@@ -1049,20 +1157,19 @@ button { cursor: pointer; font-family: inherit; }
       <div class="product-card">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1593095948574-05f04db3c576?auto=format&fit=crop&w=400&h=400&q=80" alt="Whey Protein Concentrate" loading="lazy">
-          <div class="product-img-badge"><span class="badge-sale">SALE</span></div>
+          <div class="product-img-badge"><span class="badge-sale">28% off</span></div>
         </div>
         <div class="product-body">
           <div class="product-name">Whey Protein Concentrate</div>
           <div class="product-desc">High-quality protein for muscle preservation during weight loss</div>
-          <div class="product-rating"><span class="stars">★★★★★</span><span>4.8</span><span class="count">| 312</span></div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>4.8</span><span class="count">| 312 reviews</span></div>
           <div class="product-price">
             <span class="current">₹1,299</span>
             <span class="original">₹1,799</span>
-            <span class="discount">28% off</span>
           </div>
           <div class="product-action">
-            <a href="category.html#nutrition" class="btn-add">View Product</a>
-            <button class="btn-wish">♡</button>
+            <a href="category.html#nutrition" class="btn-add">Add to Cart</a>
+            <button class="btn-wish"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           </div>
         </div>
       </div>
@@ -1070,20 +1177,19 @@ button { cursor: pointer; font-family: inherit; }
       <div class="product-card">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1518611507536-73b17e1cf1c3?auto=format&fit=crop&w=400&h=400&q=80" alt="Bluetooth Smart Scale" loading="lazy">
-          <div class="product-img-badge"><span class="badge-sale">SALE</span></div>
+          <div class="product-img-badge"><span class="badge-sale">29% off</span></div>
         </div>
         <div class="product-body">
           <div class="product-name">Bluetooth Smart Scale</div>
           <div class="product-desc">Tracks weight, BMI, body fat, muscle mass via app</div>
-          <div class="product-rating"><span class="stars">★★★★★</span><span>4.9</span><span class="count">| 189</span></div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>4.9</span><span class="count">| 189 reviews</span></div>
           <div class="product-price">
             <span class="current">₹2,499</span>
             <span class="original">₹3,500</span>
-            <span class="discount">29% off</span>
           </div>
           <div class="product-action">
-            <a href="category.html#monitoring" class="btn-add">View Product</a>
-            <button class="btn-wish">♡</button>
+            <a href="category.html#monitoring" class="btn-add">Add to Cart</a>
+            <button class="btn-wish"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           </div>
         </div>
       </div>
@@ -1091,20 +1197,19 @@ button { cursor: pointer; font-family: inherit; }
       <div class="product-card">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=400&h=400&q=80" alt="Psyllium Husk fibre" loading="lazy">
-          <div class="product-img-badge"><span class="badge-new">NEW</span></div>
+          <div class="product-img-badge"><span class="badge-new">30% off</span></div>
         </div>
         <div class="product-body">
           <div class="product-name">Psyllium Husk</div>
           <div class="product-desc">Increases satiety, supports gut health and regularity</div>
-          <div class="product-rating"><span class="stars">★★★★☆</span><span>4.6</span><span class="count">| 241</span></div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span>4.6</span><span class="count">| 241 reviews</span></div>
           <div class="product-price">
             <span class="current">₹349</span>
             <span class="original">₹499</span>
-            <span class="discount">30% off</span>
           </div>
           <div class="product-action">
-            <a href="category.html#fibre" class="btn-add">View Product</a>
-            <button class="btn-wish">♡</button>
+            <a href="category.html#fibre" class="btn-add">Add to Cart</a>
+            <button class="btn-wish"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           </div>
         </div>
       </div>
@@ -1112,20 +1217,19 @@ button { cursor: pointer; font-family: inherit; }
       <div class="product-card">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=400&h=400&q=80" alt="Resistance Bands Set" loading="lazy">
-          <div class="product-img-badge"><span class="badge-sale">SALE</span></div>
+          <div class="product-img-badge"><span class="badge-sale">30% off</span></div>
         </div>
         <div class="product-body">
           <div class="product-name">Resistance Bands Set</div>
           <div class="product-desc">5-band progressive set for home strength training</div>
-          <div class="product-rating"><span class="stars">★★★★★</span><span>4.7</span><span class="count">| 158</span></div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>4.7</span><span class="count">| 158 reviews</span></div>
           <div class="product-price">
             <span class="current">₹699</span>
             <span class="original">₹999</span>
-            <span class="discount">30% off</span>
           </div>
           <div class="product-action">
-            <a href="category.html#fitness" class="btn-add">View Product</a>
-            <button class="btn-wish">♡</button>
+            <a href="category.html#fitness" class="btn-add">Add to Cart</a>
+            <button class="btn-wish"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           </div>
         </div>
       </div>
@@ -1133,19 +1237,19 @@ button { cursor: pointer; font-family: inherit; }
       <div class="product-card">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?auto=format&fit=crop&w=400&h=400&q=80" alt="Fitness Band" loading="lazy">
+          <div class="product-img-badge"><span class="badge-sale">29% off</span></div>
         </div>
         <div class="product-body">
           <div class="product-name">Fitness Band</div>
           <div class="product-desc">Step tracking, heart rate & calorie monitoring all day</div>
-          <div class="product-rating"><span class="stars">★★★★☆</span><span>4.5</span><span class="count">| 97</span></div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span>4.5</span><span class="count">| 97 reviews</span></div>
           <div class="product-price">
             <span class="current">₹1,999</span>
             <span class="original">₹2,799</span>
-            <span class="discount">29% off</span>
           </div>
           <div class="product-action">
-            <a href="category.html#activity" class="btn-add">View Product</a>
-            <button class="btn-wish">♡</button>
+            <a href="category.html#activity" class="btn-add">Add to Cart</a>
+            <button class="btn-wish"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           </div>
         </div>
       </div>
@@ -1153,20 +1257,19 @@ button { cursor: pointer; font-family: inherit; }
       <div class="product-card">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&h=400&q=80" alt="Portion-Control Plate" loading="lazy">
-          <div class="product-img-badge"><span class="badge-new">NEW</span></div>
+          <div class="product-img-badge"><span class="badge-new">31% off</span></div>
         </div>
         <div class="product-body">
           <div class="product-name">Portion-Control Plate</div>
           <div class="product-desc">Divided sections for balanced Indian meal portions</div>
-          <div class="product-rating"><span class="stars">★★★★★</span><span>4.8</span><span class="count">| 203</span></div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>4.8</span><span class="count">| 203 reviews</span></div>
           <div class="product-price">
             <span class="current">₹549</span>
             <span class="original">₹799</span>
-            <span class="discount">31% off</span>
           </div>
           <div class="product-action">
-            <a href="category.html#kitchen" class="btn-add">View Product</a>
-            <button class="btn-wish">♡</button>
+            <a href="category.html#kitchen" class="btn-add">Add to Cart</a>
+            <button class="btn-wish"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           </div>
         </div>
       </div>
@@ -1174,19 +1277,19 @@ button { cursor: pointer; font-family: inherit; }
       <div class="product-card">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1517842645780-f73d4a8e6faa?auto=format&fit=crop&w=400&h=400&q=80" alt="Weight-Management Diary" loading="lazy">
+          <div class="product-img-badge"><span class="badge-sale">33% off</span></div>
         </div>
         <div class="product-body">
           <div class="product-name">Weight-Management Diary</div>
           <div class="product-desc">Structured weekly tracker for food, mood and progress</div>
-          <div class="product-rating"><span class="stars">★★★★☆</span><span>4.6</span><span class="count">| 134</span></div>
+          <div class="product-rating"><span class="stars">★★★★☆</span><span>4.6</span><span class="count">| 134 reviews</span></div>
           <div class="product-price">
             <span class="current">₹299</span>
             <span class="original">₹449</span>
-            <span class="discount">33% off</span>
           </div>
           <div class="product-action">
-            <a href="category.html#mindset" class="btn-add">View Product</a>
-            <button class="btn-wish">♡</button>
+            <a href="category.html#mindset" class="btn-add">Add to Cart</a>
+            <button class="btn-wish"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           </div>
         </div>
       </div>
@@ -1194,20 +1297,19 @@ button { cursor: pointer; font-family: inherit; }
       <div class="product-card">
         <div class="product-img">
           <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&h=400&q=80" alt="Dietitian Consultation" loading="lazy">
-          <div class="product-img-badge"><span class="badge-new">NEW</span></div>
+          <div class="product-img-badge"><span class="badge-new">33% off</span></div>
         </div>
         <div class="product-body">
           <div class="product-name">Dietitian Consultation</div>
           <div class="product-desc">1-on-1 video session with a registered obesity dietitian</div>
-          <div class="product-rating"><span class="stars">★★★★★</span><span>4.9</span><span class="count">| 76</span></div>
+          <div class="product-rating"><span class="stars">★★★★★</span><span>4.9</span><span class="count">| 76 reviews</span></div>
           <div class="product-price">
             <span class="current">₹999</span>
             <span class="original">₹1,500</span>
-            <span class="discount">33% off</span>
           </div>
           <div class="product-action">
             <a href="category.html#digital" class="btn-add">Book Now</a>
-            <button class="btn-wish">♡</button>
+            <button class="btn-wish"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
           </div>
         </div>
       </div>
@@ -1546,8 +1648,8 @@ button { cursor: pointer; font-family: inherit; }
         <div class="logo">Obe<em style="font-style:italic;color:rgba(255,255,255,.5)">Well</em></div>
         <p>India's first dedicated obesity wellness store. Every product science-backed, every listing clinician-reviewed. Your complete weight management companion.</p>
         <div class="footer-badges" style="margin-top:16px">
-          <div class="footer-badge">🔬 Evidence-based</div>
-          <div class="footer-badge">🇮🇳 Made for India</div>
+          <div class="footer-badge">Evidence-based</div>
+          <div class="footer-badge">Made for India</div>
         </div>
       </div>
       <div class="footer-col">
