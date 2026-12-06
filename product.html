@@ -251,13 +251,34 @@ footer{background:#1a1a1a;color:#ccc;margin-top:48px}
 .wa-float{position:fixed;bottom:24px;right:24px;z-index:999;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .2s}
 .wa-float:hover{transform:scale(1.08)}
 
+/* Prevent iOS input zoom */
+input,select,textarea{font-size:16px}
+
+/* Mobile sticky CTA bar */
+.mob-cta-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);padding:10px 16px;gap:10px;z-index:200;box-shadow:0 -4px 16px rgba(0,0,0,.12);align-items:center}
+.mob-cta-bar .mcb-price{flex:0 0 auto;display:flex;flex-direction:column}
+.mob-cta-bar .mcb-price .mcb-now{font-size:18px;font-weight:700;color:#333;line-height:1.1}
+.mob-cta-bar .mcb-price .mcb-mrp{font-size:11px;color:#888;text-decoration:line-through}
+.mob-cta-bar .btn-primary{flex:1;padding:12px}
+
+@media(max-width:768px){
+  .mob-cta-bar{display:flex}
+  .gallery{position:static!important}
+  /* push content above sticky bar */
+  body{padding-bottom:72px}
+  .product-main{padding:16px 14px;gap:16px}
+}
 @media(max-width:600px){
   .header-top{gap:10px;padding:8px 14px}
   .h-btn:not(.cart-btn):not(.mob-menu-btn) span{display:none}
-  .cta-row{flex-wrap:wrap}
-  .btn-primary,.btn-secondary{flex:1 1 auto}
+  .search-wrap input{font-size:16px}
+  .cta-row{display:none}
+  .qty-row{margin-bottom:10px}
   .review-summary{grid-template-columns:1fr}
   .review-big-num{font-size:36px}
+  .related-section{padding:24px 12px}
+  .pi-name{font-size:20px}
+  .price-big{font-size:24px}
 }
 </style>
 </head>
@@ -679,6 +700,18 @@ footer{background:#1a1a1a;color:#ccc;margin-top:48px}
   </div>
 </footer>
 
+<!-- Mobile sticky CTA bar -->
+<div class="mob-cta-bar" id="mob-cta-bar">
+  <div class="mcb-price">
+    <span class="mcb-now" id="mob-price">₹—</span>
+    <span class="mcb-mrp" id="mob-mrp"></span>
+  </div>
+  <button class="btn-primary" onclick="addCart()">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    Add to Cart
+  </button>
+</div>
+
 <a class="wa-float" href="https://wa.me/919999999999" title="Chat on WhatsApp" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
 <!-- Mobile nav drawer -->
@@ -777,15 +810,21 @@ function switchTab(btn,panel){
       document.querySelector('.rating-num').innerHTML = p.rating + ' &nbsp;·&nbsp; <a href="#reviews">' + p.reviews + ' reviews</a>';
       // Price
       var priceEl = document.querySelector('.price-big');
+      var mobPrice = document.getElementById('mob-price');
+      var mobMrp = document.getElementById('mob-mrp');
       if (p.price) {
-        priceEl.textContent = '₹' + p.price.toLocaleString('en-IN');
+        var priceStr = '₹' + p.price.toLocaleString('en-IN');
+        priceEl.textContent = priceStr;
+        if (mobPrice) mobPrice.textContent = priceStr;
         if (p.mrp && p.mrp > p.price) {
           document.querySelector('.price-orig').textContent = 'MRP ₹' + p.mrp.toLocaleString('en-IN');
           var pct = Math.round((1-p.price/p.mrp)*100);
           document.querySelector('.price-save').textContent = pct + '% off';
+          if (mobMrp) mobMrp.textContent = 'MRP ₹' + p.mrp.toLocaleString('en-IN');
         }
       } else {
         priceEl.textContent = 'Price on request';
+        if (mobPrice) mobPrice.textContent = 'Price on request';
       }
       // Product image gallery
       var mainImg = document.getElementById('main-product-img');
