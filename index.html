@@ -502,22 +502,24 @@ function toggleDrawer() {
 }
 
 function prodCardHtml(p) {
-  var disc = p.mrp ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+  var hasPrice = p.price != null && p.price > 0;
+  var disc = (hasPrice && p.mrp && p.mrp > p.price) ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+  var priceBlock = hasPrice
+    ? '<span class="price-now">&#8377;' + p.price + '</span>'
+      + (p.mrp && p.mrp > p.price ? '<span class="price-mrp">&#8377;' + p.mrp + '</span>' : '')
+      + (disc > 0 ? '<span class="price-pct">' + disc + '% off</span>' : '')
+    : '<span class="price-now" style="font-size:12px;color:#888;font-weight:500">Price on request</span>';
   return '<a href="product.html#' + p.id + '" class="prod-card">'
     + '<div class="prod-card-img">'
-    + '<img src="' + p.image + '?auto=format&fit=crop&w=200&h=200&q=80" alt="' + p.name + '" loading="lazy">'
+    + '<img src="' + (p.image || '') + '?auto=format&fit=crop&w=200&h=200&q=80" alt="' + p.name + '" loading="lazy">'
     + (disc > 0 ? '<span class="pct-badge">' + disc + '% off</span>' : '')
     + '</div>'
     + '<div class="prod-card-body">'
     + '<div class="prod-name">' + p.name + '</div>'
     + '<div class="prod-brand">' + p.categoryLabel + '</div>'
     + '<div class="verified-badge">&#10003; DOCTOR VERIFIED</div>'
-    + '<div class="prod-price-row">'
-    + '<span class="price-now">&#8377;' + p.price + '</span>'
-    + (p.mrp ? '<span class="price-mrp">&#8377;' + p.mrp + '</span>' : '')
-    + (disc > 0 ? '<span class="price-pct">' + disc + '% off</span>' : '')
-    + '</div>'
-    + '<button class="btn-add-cart" onclick="event.preventDefault();event.stopPropagation()">Add to Cart</button>'
+    + '<div class="prod-price-row">' + priceBlock + '</div>'
+    + '<button class="btn-add-cart" onclick="event.preventDefault();event.stopPropagation()">' + (hasPrice ? 'Add to Cart' : 'View Details') + '</button>'
     + '</div></a>';
 }
 

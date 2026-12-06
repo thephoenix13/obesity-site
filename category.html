@@ -477,7 +477,8 @@ function starsHtml(r) {
 function fmt(n) { return '₹' + n.toLocaleString('en-IN'); }
 
 function cardHtml(p) {
-  var disc = p.mrp && p.mrp > p.price ? Math.round((1 - p.price/p.mrp)*100) : 0;
+  var hasPrice = p.price != null && p.price > 0;
+  var disc = (hasPrice && p.mrp && p.mrp > p.price) ? Math.round((1 - p.price/p.mrp)*100) : 0;
   var imgSrc = p.image ? p.image + '?auto=format&fit=crop&w=200&h=200&q=80' : '';
   return '<div class="product-card" data-id="' + p.id + '" data-price="' + (p.price||0) + '" data-rating="' + p.rating + '" data-subcat="' + p.subcategory + '">' +
     (disc > 0 ? '<div class="card-badge"><span class="badge off">' + disc + '% off</span></div>' : '') +
