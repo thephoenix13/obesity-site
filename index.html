@@ -19,6 +19,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 /* ANNOUNCE */
 .announce-bar{background:#fff9e6;border-bottom:1px solid #ffe9a0;text-align:center;padding:7px 16px;font-size:12.5px;color:#7a5900;font-weight:500}
 .announce-bar a{color:var(--primary);font-weight:700;text-decoration:underline}
+.announce-bar span{display:none}.announce-bar span.active{display:inline}
 
 /* HEADER */
 .site-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.06)}
@@ -83,10 +84,18 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 /* HEALTH CONCERNS */
 .concern-scroll{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .concern-scroll::-webkit-scrollbar{display:none}
-.concern-card{flex-shrink:0;width:90px;cursor:pointer;text-align:center}
-.concern-card-img{width:90px;height:100px;border-radius:12px;overflow:hidden;background:#f0f0f0;margin-bottom:8px}
+.concern-card{flex-shrink:0;width:100px;cursor:pointer;text-align:center;text-decoration:none}
+.concern-card-img{width:100px;height:110px;border-radius:14px;overflow:hidden;margin-bottom:8px}
 .concern-card-img img{width:100%;height:100%;object-fit:cover}
 .concern-card-label{font-size:12px;font-weight:600;color:var(--fg);line-height:1.3}
+.concern-card:nth-child(1) .concern-card-img{background:#fce8e8}
+.concern-card:nth-child(2) .concern-card-img{background:#e8f4e8}
+.concern-card:nth-child(3) .concern-card-img{background:#e8edf8}
+.concern-card:nth-child(4) .concern-card-img{background:#fdf0e3}
+.concern-card:nth-child(5) .concern-card-img{background:#f4e8f8}
+.concern-card:nth-child(6) .concern-card-img{background:#e3f4f8}
+.concern-card:nth-child(7) .concern-card-img{background:#f0f8e3}
+.concern-card:nth-child(8) .concern-card-img{background:#f8e8ee}
 
 /* PRODUCT CARDS */
 .prod-scroll{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
@@ -117,10 +126,12 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .offer-divider{width:1px;background:var(--border);flex-shrink:0;align-self:stretch}
 
 /* BRANDS */
-.brands-scroll{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
-.brands-scroll::-webkit-scrollbar{display:none}
-.brand-pill{flex-shrink:0;padding:10px 20px;background:#fff;border:1px solid var(--border);border-radius:24px;font-size:13px;font-weight:600;color:var(--fg);cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s}
-.brand-pill:hover{border-color:var(--primary);color:var(--primary)}
+.brands-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.brand-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:box-shadow .2s,transform .2s;text-decoration:none}
+.brand-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.brand-card-img{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#f5f5f5;margin-bottom:10px;border:1px solid var(--border)}
+.brand-card-img img{width:100%;height:100%;object-fit:cover}
+.brand-card-name{font-size:12px;font-weight:600;color:var(--fg);line-height:1.3}
 
 /* BLOG */
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
@@ -192,8 +203,10 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 </head>
 <body>
 
-<div class="announce-bar">
-  Free delivery on orders above &#8377;499 &middot; Use code <strong>OBEWELL10</strong> for 10% off &middot; <a href="category.html">Shop Now &rarr;</a>
+<div class="announce-bar" id="announce-bar">
+  <span id="a0" class="active">Free delivery on orders above &#8377;499 &middot; Use code <strong>OBEWELL10</strong> for 10% off &middot; <a href="category.html">Shop Now &rarr;</a></span>
+  <span id="a1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:5px"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>All products doctor-verified by certified obesity specialists</span>
+  <span id="a2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:5px"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-5.02"/></svg>7-day hassle-free returns &middot; COD available across India</span>
 </div>
 
 <header class="site-header">
@@ -378,19 +391,19 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 
   <!-- Featured Brands -->
   <section class="section">
-    <div class="section-header"><h2 class="section-title">Featured Brands</h2></div>
-    <div class="brands-scroll">
-      <div class="brand-pill">MuscleBlaze</div>
-      <div class="brand-pill">Himalaya</div>
-      <div class="brand-pill">Fittr</div>
-      <div class="brand-pill">HealthKart</div>
-      <div class="brand-pill">Kapiva</div>
-      <div class="brand-pill">The Good Bug</div>
-      <div class="brand-pill">Troo Good</div>
-      <div class="brand-pill">Sattvic Foods</div>
-      <div class="brand-pill">True Elements</div>
-      <div class="brand-pill">Wellbeing Nutrition</div>
-      <div class="brand-pill">Oziva</div>
+    <div class="section-header"><h2 class="section-title">Featured Brands</h2><a href="category.html" class="section-link">View All &rarr;</a></div>
+    <div class="brands-grid">
+      <a href="category.html#nutrition" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=128&h=128&q=80" alt="MuscleBlaze" loading="lazy"></div><div class="brand-card-name">MuscleBlaze</div></a>
+      <a href="category.html#vitamins" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=128&h=128&q=80" alt="Himalaya" loading="lazy"></div><div class="brand-card-name">Himalaya</div></a>
+      <a href="category.html#fitness" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=128&h=128&q=80" alt="Fittr" loading="lazy"></div><div class="brand-card-name">Fittr</div></a>
+      <a href="category.html#nutrition" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1505751172474-8f75f1a4c2a8?auto=format&fit=crop&w=128&h=128&q=80" alt="HealthKart" loading="lazy"></div><div class="brand-card-name">HealthKart</div></a>
+      <a href="category.html#nutrition" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=128&h=128&q=80" alt="Kapiva" loading="lazy"></div><div class="brand-card-name">Kapiva</div></a>
+      <a href="category.html#nutrition" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=128&h=128&q=80" alt="The Good Bug" loading="lazy"></div><div class="brand-card-name">The Good Bug</div></a>
+      <a href="category.html#foods" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=128&h=128&q=80" alt="Troo Good" loading="lazy"></div><div class="brand-card-name">Troo Good</div></a>
+      <a href="category.html#foods" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=128&h=128&q=80" alt="Sattvic Foods" loading="lazy"></div><div class="brand-card-name">Sattvic Foods</div></a>
+      <a href="category.html#foods" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=128&h=128&q=80" alt="True Elements" loading="lazy"></div><div class="brand-card-name">True Elements</div></a>
+      <a href="category.html#nutrition" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=128&h=128&q=80" alt="Wellbeing Nutrition" loading="lazy"></div><div class="brand-card-name">Wellbeing Nutrition</div></a>
+      <a href="category.html#nutrition" class="brand-card"><div class="brand-card-img"><img src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?auto=format&fit=crop&w=128&h=128&q=80" alt="Oziva" loading="lazy"></div><div class="brand-card-name">Oziva</div></a>
     </div>
   </section>
 
@@ -492,6 +505,18 @@ function slideBanner(dir) { clearInterval(bannerTimer); showSlide(currentSlide +
 function goSlide(n) { clearInterval(bannerTimer); showSlide(n); startTimer(); }
 function startTimer() { bannerTimer = setInterval(function(){ showSlide(currentSlide + 1); }, 5000); }
 startTimer();
+
+// Announce bar rotation
+(function(){
+  var msgs = document.querySelectorAll('#announce-bar span');
+  if (!msgs.length) return;
+  var cur = 0;
+  setInterval(function(){
+    msgs[cur].classList.remove('active');
+    cur = (cur + 1) % msgs.length;
+    msgs[cur].classList.add('active');
+  }, 4000);
+})();
 
 function toggleDrawer() {
   document.getElementById('mobile-drawer').classList.toggle('open');
