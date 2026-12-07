@@ -38,6 +38,19 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .cart-badge{position:absolute;top:-4px;right:-6px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .hdr-hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px}
 .hdr-hamburger span{display:block;width:22px;height:2px;background:var(--primary);border-radius:2px}
+.diet-chart-btn{display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ff6b35,#f7c948);color:#fff;font-weight:800;font-size:12px;padding:7px 13px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 10px rgba(255,107,53,.45);transition:transform .2s,box-shadow .2s;text-decoration:none;letter-spacing:.2px;animation:pulse-cta 2.5s ease-in-out infinite}
+.diet-chart-btn:hover{transform:scale(1.06);box-shadow:0 4px 16px rgba(255,107,53,.6);color:#fff}
+@keyframes pulse-cta{0%,100%{box-shadow:0 2px 10px rgba(255,107,53,.45)}50%{box-shadow:0 2px 18px rgba(255,107,53,.8)}}
+/* Diet chart modal */
+.diet-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:center;justify-content:center;padding:20px}
+.diet-modal{background:#fff;border-radius:16px;padding:32px 28px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2);position:relative}
+.diet-modal h3{font-size:20px;font-weight:800;color:var(--primary);margin-bottom:6px}
+.diet-modal p{font-size:13px;color:var(--fg2);margin-bottom:18px}
+.diet-modal-form input{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:14px;margin-bottom:10px;font-family:inherit;outline:none;transition:border-color .2s}
+.diet-modal-form input:focus{border-color:var(--primary)}
+.diet-modal-form button{width:100%;padding:11px;background:linear-gradient(135deg,#ff6b35,#f7c948);color:#fff;font-weight:800;font-size:14px;border-radius:8px;border:none;cursor:pointer;transition:opacity .2s}
+.diet-modal-form button:hover{opacity:.9}
+.diet-modal-close{position:absolute;top:14px;right:16px;font-size:20px;cursor:pointer;color:#999;line-height:1;background:none;border:none}
 
 /* HEADER ROW 2 */
 .header-row2{border-top:1px solid #f0f0f0;background:#fff}
@@ -226,6 +239,10 @@ input,select,textarea{font-size:16px}
       <input type="search" placeholder="Search for products, brands and more..." aria-label="Search products">
     </div>
     <div class="header-actions">
+      <a href="#diet-chart-modal" class="diet-chart-btn" onclick="document.getElementById('diet-chart-modal').style.display='flex';return false;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        7 Days Free Diet Chart
+      </a>
       <a href="#" class="hdr-btn">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span>Account</span>
@@ -345,7 +362,7 @@ input,select,textarea{font-size:16px}
       <a href="category.html#fitness" class="cat-tile"><div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=200&h=90&q=80" alt="Fitness" loading="lazy"></div><div class="cat-tile-label">Fitness Equipment</div></a>
       <a href="category.html#kitchen" class="cat-tile"><div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=200&h=90&q=80" alt="Kitchen" loading="lazy"></div><div class="cat-tile-label">Healthy Kitchen</div></a>
       <a href="category.html#foods" class="cat-tile"><div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=200&h=90&q=80" alt="Foods" loading="lazy"></div><div class="cat-tile-label">Healthy Foods</div></a>
-      <a href="category.html#mindset" class="cat-tile"><div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=200&h=90&q=80" alt="Mindset" loading="lazy"></div><div class="cat-tile-label">Mindset &amp; Sleep</div></a>
+      <a href="category.html#mindset" class="cat-tile"><div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=200&h=90&q=80" alt="Mindset" loading="lazy"></div><div class="cat-tile-label">Mindset</div></a>
       <a href="category.html#bundles" class="cat-tile"><div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=200&h=90&q=80" alt="Bundles" loading="lazy"></div><div class="cat-tile-label">Value Bundles</div></a>
     </div>
   </section>
@@ -447,6 +464,23 @@ input,select,textarea{font-size:16px}
     </div>
   </div>
 </footer>
+
+<!-- Diet Chart Modal -->
+<div class="diet-modal-overlay" id="diet-chart-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="diet-modal">
+    <button class="diet-modal-close" onclick="document.getElementById('diet-chart-modal').style.display='none'">&times;</button>
+    <div style="font-size:36px;margin-bottom:10px">🥗</div>
+    <h3>Get Your Free 7-Day Diet Chart</h3>
+    <p>Customised by our obesity specialists. Enter your details and receive a personalised plan in your inbox within 24 hours — completely free.</p>
+    <div class="diet-modal-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="tel" placeholder="Mobile Number (optional)">
+      <button onclick="this.textContent='✓ Sent! Check your inbox';this.style.background='#01A551'">Send Me My Diet Chart →</button>
+    </div>
+    <p style="font-size:11px;color:#aaa;margin-top:12px;text-align:center">No spam. Unsubscribe anytime. ★ Reviewed by certified obesity dietitians.</p>
+  </div>
+</div>
 
 <script src="site.js" defer></script>
 <script>

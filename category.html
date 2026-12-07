@@ -267,7 +267,6 @@ input,select,textarea{font-size:16px}
       <a href="category.html#kitchen">Healthy Kitchen</a>
       <a href="category.html#foods">Foods &amp; Snacks</a>
       <a href="category.html#mindset">Mindset</a>
-      <a href="category.html#sleep">Sleep</a>
       <a href="bundles.html">Bundles</a>
     </div>
   </nav>
@@ -474,7 +473,6 @@ var CAT_META = {
   activity:   { label: 'Activity & Walking',         photo: '1476480862126-209bfaa8edc8', desc: 'Gear and gadgets to keep you active throughout the day.' },
   kitchen:    { label: 'Healthy Kitchen',            photo: '1556909114-f6e7ad7d3136', desc: 'Portion-control tools, meal-prep equipment and healthy cooking essentials.' },
   foods:      { label: 'Healthy Foods & Snacks',    photo: '1546069901-ba9599a7e63c', desc: 'Nutritious snacks and functional foods that satisfy without the extra calories.' },
-  sleep:      { label: 'Sleep & Recovery',           photo: '1541480301-5c59869d4f28', desc: 'Better sleep, better weight loss — tools and supplements for quality rest.' },
   comfort:    { label: 'Comfort Support',            photo: '1559757148-5c350d0d3c56', desc: 'Products to manage aches, fatigue and other symptoms of obesity.' },
   mindset:    { label: 'Mindset & Behaviour',       photo: '1544367567-0f2fcb009e0b', desc: 'Books, journals and tools to build lasting healthy habits.' },
   lifestyle:  { label: 'Clothing & Lifestyle',      photo: '1571019613454-1cb2f99b2d8b', desc: 'Comfortable, supportive clothing designed for active living.' },
@@ -598,7 +596,7 @@ fetch('products.json')
       var bc = document.getElementById('breadcrumb-cat');
       if (bc) bc.textContent = 'All Categories';
 
-      var catOrder = ['nutrition','fibre','vitamins','monitoring','fitness','activity','kitchen','foods','sleep','comfort','mindset','lifestyle','medical','bundles'];
+      var catOrder = ['nutrition','fibre','vitamins','monitoring','fitness','activity','kitchen','foods','comfort','mindset','lifestyle','medical','bundles'];
       var grid = document.getElementById('all-cats-grid');
       grid.innerHTML = catOrder.map(function(slug) {
         var m = CAT_META[slug];
