@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bundles & Kits — ObeWell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header>
+  <div class="hdr-row1">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <div class="hdr-loc">
+      <span class="hdr-loc-icon">📍</span>
+      <div>
+        <small>Deliver to</small>
+        <strong>Select Location ▾</strong>
+      </div>
+    </div>
+    <div class="hdr-search">
+      <input type="search" placeholder="Search supplements, devices, protein powders…">
+      <button class="hdr-search-btn" onclick="location='category.html'">🔍</button>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn-cart" onclick="location='../cart.html'">
+        🛒 Cart
+        <span class="cart-badge cart-count">0</span>
+      </button>
+      <button class="btn-login">Login</button>
+    </div>
+  </div>
+  <div class="hdr-svc">
+    <div class="hdr-svc-inner">
+      <a href="index.html" class="svc-link">🏠 Home</a>
+      <a href="category.html" class="svc-link">💊 Shop Products</a>
+      <a href="bundles.html" class="svc-link active">🎁 Bundles & Kits</a>
+      <a href="../blog.html" class="svc-link">📝 Blog</a>
+      <a href="../about.html" class="svc-link">ℹ️ About</a>
+      <a href="../contact.html" class="svc-link">📞 Contact</a>
+    </div>
+  </div>
+  <div class="hdr-catnav">
+    <div class="hdr-catnav-inner">
+      <a href="category.html?cat=nutrition" class="catnav-link">🥗 Nutrition & Protein</a>
+      <a href="category.html?cat=fibre" class="catnav-link">🌾 Fibre & Satiety</a>
+      <a href="category.html?cat=monitoring" class="catnav-link">📊 Monitoring Devices</a>
+      <a href="category.html?cat=fitness" class="catnav-link">🏋️ Fitness Equipment</a>
+      <a href="category.html?cat=kitchen" class="catnav-link">🍳 Healthy Kitchen</a>
+      <a href="category.html?cat=mindset" class="catnav-link">🧘 Mindset & Sleep</a>
+      <a href="category.html?cat=vitamins" class="catnav-link">💊 Vitamins & Minerals</a>
+      <a href="bundles.html" class="catnav-link active">🎁 Bundles</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="bundles-hero">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="bc" style="color:rgba(255,255,255,.65);padding:0 0 10px;justify-content:center">
+      <a href="index.html" style="color:rgba(255,255,255,.65)">Home</a>
+      <span class="sep" style="color:rgba(255,255,255,.4)">/</span>
+      <span style="color:#fff">Bundles & Kits</span>
+    </div>
+    <h1>Doctor-Curated Wellness Bundles</h1>
+    <p>Everything you need in one expertly assembled kit — save up to 35% vs. buying individually</p>
+    <div class="bundles-hero-badge">🩺 Every bundle approved by obesity specialists</div>
+  </div>
+</div>
+
+<!-- Filter tabs -->
+<div class="bundle-tabs-bar">
+  <div class="bundle-tabs-inner">
+    <button class="b-tab on" data-cat="all">All Bundles</button>
+    <button class="b-tab" data-cat="glp1">💊 GLP-1 Support</button>
+    <button class="b-tab" data-cat="weightloss">⚖️ Weight Loss</button>
+    <button class="b-tab" data-cat="monitoring">📊 Monitoring</button>
+    <button class="b-tab" data-cat="kitchen">🍳 Healthy Kitchen</button>
+    <button class="b-tab" data-cat="mindset">🧘 Mindset & Sleep</button>
+  </div>
+</div>
+
+<!-- Bundles grid -->
+<div class="bundles-grid" id="bundles-grid">
+  <!-- Filled by JS -->
+</div>
+
+<!-- Value proposition strip -->
+<div style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;margin-top:0">
+  <div style="max-width:1280px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center">
+    <div>
+      <div style="font-size:28px;margin-bottom:4px">🩺</div>
+      <div style="font-size:13px;font-weight:800;color:var(--fg);margin-bottom:3px">Clinician Reviewed</div>
+      <div style="font-size:11.5px;color:var(--fg3)">Every kit vetted by obesity physicians</div>
+    </div>
+    <div>
+      <div style="font-size:28px;margin-bottom:4px">💰</div>
+      <div style="font-size:13px;font-weight:800;color:var(--fg);margin-bottom:3px">Save up to 35%</div>
+      <div style="font-size:11.5px;color:var(--fg3)">Vs. buying individual products</div>
+    </div>
+    <div>
+      <div style="font-size:28px;margin-bottom:4px">🚚</div>
+      <div style="font-size:13px;font-weight:800;color:var(--fg);margin-bottom:3px">Free Delivery</div>
+      <div style="font-size:11.5px;color:var(--fg3)">All bundles ship free</div>
+    </div>
+    <div>
+      <div style="font-size:28px;margin-bottom:4px">↩️</div>
+      <div style="font-size:13px;font-weight:800;color:var(--fg);margin-bottom:3px">7-Day Returns</div>
+      <div style="font-size:11.5px;color:var(--fg3)">Easy hassle-free returns</div>
+    </div>
+  </div>
+</div>
+
+<!-- Featured products from bundles category -->
+<div class="wrap">
+  <div class="section">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Also Popular — <span>Individual Products</span></h2>
+      <a href="category.html" class="view-all">View All →</a>
+    </div>
+    <div class="prod-scroll" id="indiv-scroll">
+      <div style="color:#999;padding:20px 0;font-size:13px">Loading products…</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="index.html" class="footer-logo">Obe<em>Well</em></a>
+      <p class="footer-desc">India's first obesity wellness store. Every product reviewed by our specialist panel of obesity physicians, dietitians, and bariatric experts.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="category.html?cat=nutrition">Nutrition & Protein</a>
+      <a href="category.html?cat=monitoring">Monitoring Devices</a>
+      <a href="category.html?cat=fitness">Fitness Equipment</a>
+      <a href="bundles.html">Bundles & Kits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About ObeWell</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Returns Policy</a>
+      <a href="#">FAQs</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 ObeWell. All rights reserved.</span>
+    <span>🩺 Every product clinically reviewed by obesity specialists</span>
+  </div>
+</footer>
+
+<a href="#" class="wa-btn" title="Chat on WhatsApp">💬</a>
+
+<script src="site.js"></script>
+<script>
+const BUNDLES = [
+  {
+    id: 'b1', cat: 'glp1',
+    name: 'GLP-1 Starter Kit',
+    desc: 'Essential support pack for semaglutide or tirzepatide users. Clinician-curated with everything your body needs on a GLP-1 journey.',
+    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&h=225&q=80',
+    items: ['Whey Protein Isolate','Multivitamin Complex','Glucometer + Strips','Measuring Tape'],
+    price: 2499, mrp: 3799, badge: 'BESTSELLER'
+  },
+  {
+    id: 'b2', cat: 'weightloss',
+    name: 'Weight Loss Essentials',
+    desc: 'A complete starter kit with everything you need to kickstart your weight loss journey, vetted by our obesity physician panel.',
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&h=225&q=80',
+    items: ['Protein Powder 1kg','Resistance Band Set','Food Weighing Scale','Smart Water Bottle'],
+    price: 1899, mrp: 2800, badge: 'NEW'
+  },
+  {
+    id: 'b3', cat: 'monitoring',
+    name: 'Home Monitoring Kit',
+    desc: 'Track all vital health parameters at home. Blood sugar, blood pressure, weight, and oxygen — everything in one comprehensive kit.',
+    image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=400&h=225&q=80',
+    items: ['Glucometer + Strips','BP Monitor','Smart Scale','Pulse Oximeter'],
+    price: 3199, mrp: 4600, badge: 'POPULAR'
+  },
+  {
+    id: 'b4', cat: 'kitchen',
+    name: 'Healthy Kitchen Starter',
+    desc: 'Equip your kitchen with doctor-recommended tools for healthy, low-calorie cooking that makes weight management easier and tastier.',
+    image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=400&h=225&q=80',
+    items: ['Air Fryer 2.5L','Meal Prep Containers (5)','Portion Control Plate','Oil Mist Spray'],
+    price: 2199, mrp: 3200, badge: '35% OFF'
+  },
+  {
+    id: 'b5', cat: 'glp1',
+    name: 'Post-Bariatric Recovery Pack',
+    desc: 'Specially curated for post-surgery patients. High-protein, easy-absorb nutrition with micronutrient supplements for optimal recovery.',
+    image: 'https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?auto=format&fit=crop&w=400&h=225&q=80',
+    items: ['Protein Isolate 500g','Iron Supplement','Calcium + Vitamin D3','B12 Sublingual Drops'],
+    price: 1699, mrp: 2400, badge: 'DOCTOR REC'
+  },
+  {
+    id: 'b6', cat: 'weightloss',
+    name: 'Fitness at Home Bundle',
+    desc: 'Create a complete home gym setup for LISS cardio and strength training — specifically designed for sustainable weight management.',
+    image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=400&h=225&q=80',
+    items: ['Resistance Bands (5 levels)','Non-slip Yoga Mat','Foam Roller','Skipping Rope'],
+    price: 999, mrp: 1499, badge: 'HOT DEAL'
+  },
+  {
+    id: 'b7', cat: 'mindset',
+    name: 'Mindset & Sleep Kit',
+    desc: 'Stress and poor sleep are major drivers of weight gain. This doctor-designed kit addresses both with science-backed tools and supplements.',
+    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=400&h=225&q=80',
+    items: ['Sleep Tracker Band','Melatonin Drops 5mg','Ashwagandha KSM-66','Mindful Eating Journal'],
+    price: 1399, mrp: 2000, badge: 'NEW'
+  },
+  {
+    id: 'b8', cat: 'weightloss',
+    name: 'High-Protein Nutrition Pack',
+    desc: 'Clinician-approved protein sources for muscle preservation while losing fat — the most critical part of effective, healthy weight loss.',
+    image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=400&h=225&q=80',
+    items: ['Whey Protein 1kg','Pea Protein 500g','Protein Bars (12)','Protein Shaker Bottle'],
+    price: 2799, mrp: 3999, badge: 'BESTSELLER'
+  }
+];
+
+function bundleCardHTML(b) {
+  const save = Math.round((1 - b.price/b.mrp)*100);
+  return `<div class="bundle-card" data-cat="${b.cat}" onclick="this.style.boxShadow='0 8px 32px rgba(0,0,0,.18)'">
+    <div class="bundle-img">
+      <img src="${b.image}" alt="${b.name}" loading="lazy">
+      ${b.badge ? `<div class="bundle-badge">${b.badge}</div>` : ''}
+    </div>
+    <div class="bundle-body">
+      <h3>${b.name}</h3>
+      <p>${b.desc}</p>
+      <div class="bundle-items">
+        ${b.items.map(i => `<span class="b-item-pill">✓ ${i}</span>`).join('')}
+      </div>
+      <div class="bundle-prow">
+        <span class="bundle-price">₹${b.price.toLocaleString('en-IN')}</span>
+        <span class="bundle-mrp">₹${b.mrp.toLocaleString('en-IN')}</span>
+        <span class="bundle-save">Save ${save}%</span>
+      </div>
+      <button class="btn-bundle" onclick="event.stopPropagation();bundleAddCart('${b.id}',this)">
+        🛒 Add Bundle to Cart
+      </button>
+    </div>
+  </div>`;
+}
+
+function bundleAddCart(id, btn) {
+  btn.textContent = '✓ Bundle Added!';
+  btn.style.background = 'var(--green)';
+  updateCartCount();
+  setTimeout(() => { btn.textContent = '🛒 Add Bundle to Cart'; btn.style.background = ''; }, 2200);
+}
+
+function renderBundles(cat) {
+  const grid = document.getElementById('bundles-grid');
+  const list = cat === 'all' ? BUNDLES : BUNDLES.filter(b => b.cat === cat);
+  grid.innerHTML = list.map(b => bundleCardHTML(b)).join('');
+}
+
+renderBundles('all');
+
+document.querySelectorAll('.b-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.b-tab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    renderBundles(btn.dataset.cat);
+  });
+});
+
+// Load some individual products
+(async function(){
+  try {
+    const products = await loadProducts();
+    document.getElementById('indiv-scroll').innerHTML =
+      products.slice(0,10).map(p => prodCardHTML(p, true)).join('');
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

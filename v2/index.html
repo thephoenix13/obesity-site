@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ObeWell — India's Obesity Wellness Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header>
+  <div class="hdr-row1">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <div class="hdr-loc">
+      <span class="hdr-loc-icon">📍</span>
+      <div>
+        <small>Deliver to</small>
+        <strong>Select Location ▾</strong>
+      </div>
+    </div>
+    <div class="hdr-search">
+      <input type="search" placeholder="Search supplements, devices, protein powders…">
+      <button class="hdr-search-btn">🔍</button>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn-cart" onclick="location='../cart.html'">
+        🛒 Cart
+        <span class="cart-badge cart-count">0</span>
+      </button>
+      <button class="btn-login">Login</button>
+    </div>
+  </div>
+  <div class="hdr-svc">
+    <div class="hdr-svc-inner">
+      <a href="index.html" class="svc-link active">🏠 Home</a>
+      <a href="category.html" class="svc-link">💊 Shop Products</a>
+      <a href="bundles.html" class="svc-link">🎁 Bundles & Kits</a>
+      <a href="../blog.html" class="svc-link">📝 Blog</a>
+      <a href="../about.html" class="svc-link">ℹ️ About</a>
+      <a href="../contact.html" class="svc-link">📞 Contact</a>
+    </div>
+  </div>
+  <div class="hdr-catnav">
+    <div class="hdr-catnav-inner">
+      <a href="category.html?cat=nutrition" class="catnav-link">🥗 Nutrition & Protein</a>
+      <a href="category.html?cat=fibre" class="catnav-link">🌾 Fibre & Satiety</a>
+      <a href="category.html?cat=monitoring" class="catnav-link">📊 Monitoring Devices</a>
+      <a href="category.html?cat=fitness" class="catnav-link">🏋️ Fitness Equipment</a>
+      <a href="category.html?cat=kitchen" class="catnav-link">🍳 Healthy Kitchen</a>
+      <a href="category.html?cat=mindset" class="catnav-link">🧘 Mindset & Sleep</a>
+      <a href="category.html?cat=vitamins" class="catnav-link">💊 Vitamins & Minerals</a>
+      <a href="bundles.html" class="catnav-link">🎁 Bundles</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">India's First Obesity Wellness Store</div>
+      <h1 class="hero-h1">Your Journey to<br>a Healthier Weight</h1>
+      <p class="hero-sub">218 clinician-reviewed products for effective, sustainable weight management</p>
+      <div class="hero-searchbar">
+        <input type="text" placeholder="Search protein powder, glucometer, meal kits…" id="hero-search-inp">
+        <button onclick="location='category.html?q='+encodeURIComponent(document.getElementById('hero-search-inp').value)">Search</button>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=320&h=220&q=80" alt="Wellness">
+    </div>
+  </div>
+</div>
+
+<!-- Service cards -->
+<div class="svc-cards-wrap">
+  <div class="svc-cards-inner">
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#fff9e6">🎁</div>
+      <div>
+        <h3>Get 15% Off</h3>
+        <p>On your first order</p>
+        <div class="svc-cta">USE: OBEWELL15 →</div>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#edfaf3">👨‍⚕️</div>
+      <div>
+        <h3>Doctor Reviewed</h3>
+        <p>Every product vetted</p>
+        <div class="svc-cta">Know More →</div>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#e3f2f8">🚚</div>
+      <div>
+        <h3>Free Delivery</h3>
+        <p>Orders above ₹499</p>
+        <div class="svc-cta">View Plans →</div>
+      </div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon" style="background:#fff4e6">📦</div>
+      <div>
+        <h3>Bundle Savings</h3>
+        <p>Save up to 35%</p>
+        <div class="svc-cta">Explore →</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- Health Concerns -->
+  <div class="section">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Shop by <span>Health Concern</span></h2>
+      <a href="category.html" class="view-all">View All →</a>
+    </div>
+    <div class="h-chips">
+      <a href="category.html" class="h-chip">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=44&h=44&q=80" alt="">
+        <span>Weight Loss</span>
+      </a>
+      <a href="category.html?cat=monitoring" class="h-chip">
+        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=44&h=44&q=80" alt="">
+        <span>Diabetes Care</span>
+      </a>
+      <a href="category.html?cat=monitoring" class="h-chip">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=44&h=44&q=80" alt="">
+        <span>Heart Health</span>
+      </a>
+      <a href="category.html?cat=vitamins" class="h-chip">
+        <img src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?auto=format&fit=crop&w=44&h=44&q=80" alt="">
+        <span>Thyroid Support</span>
+      </a>
+      <a href="category.html?cat=nutrition" class="h-chip">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=44&h=44&q=80" alt="">
+        <span>PCOS Support</span>
+      </a>
+      <a href="category.html?cat=mindset" class="h-chip">
+        <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=44&h=44&q=80" alt="">
+        <span>Sleep & Rest</span>
+      </a>
+      <a href="category.html?cat=fitness" class="h-chip">
+        <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?auto=format&fit=crop&w=44&h=44&q=80" alt="">
+        <span>Joint Health</span>
+      </a>
+      <a href="category.html?cat=fibre" class="h-chip">
+        <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?auto=format&fit=crop&w=44&h=44&q=80" alt="">
+        <span>Gut Health</span>
+      </a>
+      <a href="bundles.html" class="h-chip">
+        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=44&h=44&q=80" alt="">
+        <span>GLP-1 Support</span>
+      </a>
+      <a href="category.html?cat=fitness" class="h-chip">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=44&h=44&q=80" alt="">
+        <span>Muscle Mass</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Promo Banner 1 -->
+  <div class="section" style="padding-top:0">
+    <a href="bundles.html" class="promo" style="display:flex">
+      <div>
+        <h3>GLP-1 Starter Kit</h3>
+        <p>Everything you need while on semaglutide or tirzepatide. Doctor curated bundle — protein, vitamins, monitoring device.</p>
+        <div class="promo-btn">Explore Bundle →</div>
+      </div>
+      <div class="promo-deco">💊🩺⚖️</div>
+    </a>
+  </div>
+
+  <!-- Shop by Category -->
+  <div class="section">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Shop by <span>Category</span></h2>
+      <a href="category.html" class="view-all">View All →</a>
+    </div>
+    <div class="cat-grid">
+      <a href="category.html?cat=nutrition" class="cat-tile">
+        <div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=200&h=130&q=80" alt="Nutrition" loading="lazy"></div>
+        <div class="cat-tile-lbl">Nutrition & Protein</div>
+      </a>
+      <a href="category.html?cat=monitoring" class="cat-tile">
+        <div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1518611507536-73b17e1cf1c3?auto=format&fit=crop&w=200&h=130&q=80" alt="Monitoring" loading="lazy"></div>
+        <div class="cat-tile-lbl">Monitoring Devices</div>
+      </a>
+      <a href="category.html?cat=fitness" class="cat-tile">
+        <div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=200&h=130&q=80" alt="Fitness" loading="lazy"></div>
+        <div class="cat-tile-lbl">Fitness Equipment</div>
+      </a>
+      <a href="category.html?cat=kitchen" class="cat-tile">
+        <div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=200&h=130&q=80" alt="Kitchen" loading="lazy"></div>
+        <div class="cat-tile-lbl">Healthy Kitchen</div>
+      </a>
+      <a href="category.html?cat=mindset" class="cat-tile">
+        <div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=200&h=130&q=80" alt="Mindset" loading="lazy"></div>
+        <div class="cat-tile-lbl">Mindset & Sleep</div>
+      </a>
+      <a href="category.html?cat=fibre" class="cat-tile">
+        <div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=200&h=130&q=80" alt="Fibre" loading="lazy"></div>
+        <div class="cat-tile-lbl">Fibre & Satiety</div>
+      </a>
+      <a href="category.html?cat=vitamins" class="cat-tile">
+        <div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=200&h=130&q=80" alt="Vitamins" loading="lazy"></div>
+        <div class="cat-tile-lbl">Vitamins & Minerals</div>
+      </a>
+      <a href="category.html?cat=digital" class="cat-tile">
+        <div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1540553016922-983e1b6a773a?auto=format&fit=crop&w=200&h=130&q=80" alt="Digital" loading="lazy"></div>
+        <div class="cat-tile-lbl">Digital Services</div>
+      </a>
+      <a href="category.html?cat=activity" class="cat-tile">
+        <div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=200&h=130&q=80" alt="Activity" loading="lazy"></div>
+        <div class="cat-tile-lbl">Activity & Walking</div>
+      </a>
+      <a href="bundles.html" class="cat-tile">
+        <div class="cat-tile-img"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=200&h=130&q=80" alt="Bundles" loading="lazy"></div>
+        <div class="cat-tile-lbl">Bundles & Kits</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Bestsellers -->
+  <div class="section">
+    <div class="sec-hdr">
+      <h2 class="sec-title">🔥 <span>Bestsellers</span></h2>
+      <a href="category.html" class="view-all">View All →</a>
+    </div>
+    <div class="prod-scroll" id="bestsellers">
+      <!-- filled by JS -->
+      <div style="color:#999;padding:20px 0;font-size:13px">Loading products…</div>
+    </div>
+  </div>
+
+  <!-- New Arrivals -->
+  <div class="section">
+    <div class="sec-hdr">
+      <h2 class="sec-title">✨ <span>New Arrivals</span></h2>
+      <a href="category.html" class="view-all">View All →</a>
+    </div>
+    <div class="prod-scroll" id="new-arrivals">
+      <div style="color:#999;padding:20px 0;font-size:13px">Loading products…</div>
+    </div>
+  </div>
+
+  <!-- Promo Banner 2 -->
+  <div class="section" style="padding-top:0">
+    <a href="bundles.html" class="promo" style="display:flex;background:linear-gradient(135deg,#b34000,#f27c00)">
+      <div>
+        <h3>Save Up to 35% on Bundles</h3>
+        <p>Doctor-curated wellness kits for weight loss, muscle preservation, GLP-1 support & more.</p>
+        <div class="promo-btn" style="color:var(--orange)">Shop Bundles →</div>
+      </div>
+      <div class="promo-deco">🎁💪🥗</div>
+    </a>
+  </div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="index.html" class="footer-logo">Obe<em>Well</em></a>
+      <p class="footer-desc">India's first obesity wellness store. Every product reviewed by our specialist panel of obesity physicians, dietitians, and bariatric experts.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="category.html?cat=nutrition">Nutrition & Protein</a>
+      <a href="category.html?cat=monitoring">Monitoring Devices</a>
+      <a href="category.html?cat=fitness">Fitness Equipment</a>
+      <a href="bundles.html">Bundles & Kits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About ObeWell</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Returns Policy</a>
+      <a href="#">FAQs</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 ObeWell. All rights reserved.</span>
+    <span>🩺 Every product clinically reviewed by obesity specialists</span>
+  </div>
+</footer>
+
+<a href="#" class="wa-btn" title="Chat on WhatsApp">💬</a>
+
+<script src="site.js"></script>
+<script>
+(async function(){
+  try {
+    const products = await loadProducts();
+    document.getElementById('bestsellers').innerHTML =
+      products.slice(0,10).map(p => prodCardHTML(p,true)).join('');
+    document.getElementById('new-arrivals').innerHTML =
+      products.slice(10,20).map(p => prodCardHTML(p,true)).join('');
+  } catch(e) {
+    console.error(e);
+  }
+})();
+</script>
+</body>
+</html>

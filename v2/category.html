@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop Products — ObeWell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header>
+  <div class="hdr-row1">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <div class="hdr-loc">
+      <span class="hdr-loc-icon">📍</span>
+      <div>
+        <small>Deliver to</small>
+        <strong>Select Location ▾</strong>
+      </div>
+    </div>
+    <div class="hdr-search">
+      <input type="search" placeholder="Search supplements, devices, protein powders…" id="search-inp">
+      <button class="hdr-search-btn" onclick="applySearch()">🔍</button>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn-cart" onclick="location='../cart.html'">
+        🛒 Cart
+        <span class="cart-badge cart-count">0</span>
+      </button>
+      <button class="btn-login">Login</button>
+    </div>
+  </div>
+  <div class="hdr-svc">
+    <div class="hdr-svc-inner">
+      <a href="index.html" class="svc-link">🏠 Home</a>
+      <a href="category.html" class="svc-link active">💊 Shop Products</a>
+      <a href="bundles.html" class="svc-link">🎁 Bundles & Kits</a>
+      <a href="../blog.html" class="svc-link">📝 Blog</a>
+      <a href="../about.html" class="svc-link">ℹ️ About</a>
+      <a href="../contact.html" class="svc-link">📞 Contact</a>
+    </div>
+  </div>
+  <div class="hdr-catnav">
+    <div class="hdr-catnav-inner">
+      <a href="category.html?cat=nutrition" class="catnav-link">🥗 Nutrition & Protein</a>
+      <a href="category.html?cat=fibre" class="catnav-link">🌾 Fibre & Satiety</a>
+      <a href="category.html?cat=monitoring" class="catnav-link">📊 Monitoring Devices</a>
+      <a href="category.html?cat=fitness" class="catnav-link">🏋️ Fitness Equipment</a>
+      <a href="category.html?cat=kitchen" class="catnav-link">🍳 Healthy Kitchen</a>
+      <a href="category.html?cat=mindset" class="catnav-link">🧘 Mindset & Sleep</a>
+      <a href="category.html?cat=vitamins" class="catnav-link">💊 Vitamins & Minerals</a>
+      <a href="bundles.html" class="catnav-link">🎁 Bundles</a>
+    </div>
+  </div>
+</header>
+
+<!-- Page hero -->
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="bc">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <span id="bc-cat">All Products</span>
+    </div>
+    <h1 id="page-title">All Products</h1>
+    <p>Clinician-reviewed products for your weight wellness journey</p>
+  </div>
+</div>
+
+<!-- Cat quick-filter chips -->
+<div style="background:#fff;border-bottom:1px solid var(--border)">
+  <div style="max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none">
+    <a href="category.html" class="cat-chip" data-cat="">All</a>
+    <a href="category.html?cat=nutrition" class="cat-chip" data-cat="nutrition">🥗 Nutrition</a>
+    <a href="category.html?cat=fibre" class="cat-chip" data-cat="fibre">🌾 Fibre</a>
+    <a href="category.html?cat=monitoring" class="cat-chip" data-cat="monitoring">📊 Monitoring</a>
+    <a href="category.html?cat=fitness" class="cat-chip" data-cat="fitness">🏋️ Fitness</a>
+    <a href="category.html?cat=kitchen" class="cat-chip" data-cat="kitchen">🍳 Kitchen</a>
+    <a href="category.html?cat=mindset" class="cat-chip" data-cat="mindset">🧘 Mindset</a>
+    <a href="category.html?cat=vitamins" class="cat-chip" data-cat="vitamins">💊 Vitamins</a>
+  </div>
+</div>
+
+<style>
+.cat-chip{
+  white-space:nowrap;padding:7px 14px;font-size:12px;font-weight:700;
+  border:1.5px solid var(--border);border-radius:999px;
+  color:var(--fg2);transition:all .2s;cursor:pointer;
+}
+.cat-chip:hover,.cat-chip.on{
+  background:var(--primary);border-color:var(--primary);color:#fff;
+}
+</style>
+
+<!-- Layout -->
+<div class="cat-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3>Filter By</h3>
+
+    <!-- Brand -->
+    <div class="filter-sec">
+      <h4>Brand</h4>
+      <div class="filter-opt"><input type="checkbox" class="brand-chk" value="obewell" id="b1"><label for="b1">ObeWell</label><span class="fcount">(42)</span></div>
+      <div class="filter-opt"><input type="checkbox" class="brand-chk" value="dymatize" id="b2"><label for="b2">Dymatize</label><span class="fcount">(18)</span></div>
+      <div class="filter-opt"><input type="checkbox" class="brand-chk" value="muscleblaze" id="b3"><label for="b3">MuscleBlaze</label><span class="fcount">(23)</span></div>
+      <div class="filter-opt"><input type="checkbox" class="brand-chk" value="on" id="b4"><label for="b4">Optimum Nutrition</label><span class="fcount">(15)</span></div>
+      <div class="filter-opt"><input type="checkbox" class="brand-chk" value="omron" id="b5"><label for="b5">Omron</label><span class="fcount">(9)</span></div>
+    </div>
+
+    <div class="sidebar-sep"></div>
+
+    <!-- Price -->
+    <div class="filter-sec">
+      <h4>Price Range (₹)</h4>
+      <div class="pr-row">
+        <input type="number" class="pr-input" id="pr-min" placeholder="Min" min="0">
+        <input type="number" class="pr-input" id="pr-max" placeholder="Max" min="0">
+      </div>
+    </div>
+
+    <div class="sidebar-sep"></div>
+
+    <!-- Rating -->
+    <div class="filter-sec">
+      <h4>Customer Rating</h4>
+      <div class="filter-opt"><input type="radio" name="rating" id="r4" value="4"><label for="r4">★ 4 & above</label></div>
+      <div class="filter-opt"><input type="radio" name="rating" id="r3" value="3"><label for="r3">★ 3 & above</label></div>
+      <div class="filter-opt"><input type="radio" name="rating" id="rall" value="0" checked><label for="rall">All ratings</label></div>
+    </div>
+
+    <div class="sidebar-sep"></div>
+
+    <!-- Discount -->
+    <div class="filter-sec">
+      <h4>Discount</h4>
+      <div class="filter-opt"><input type="radio" name="disc" id="d30" value="30"><label for="d30">30% or more</label></div>
+      <div class="filter-opt"><input type="radio" name="disc" id="d20" value="20"><label for="d20">20% or more</label></div>
+      <div class="filter-opt"><input type="radio" name="disc" id="d0" value="0" checked><label for="d0">Any discount</label></div>
+    </div>
+
+    <button class="btn-apply" id="apply-btn">Apply Filters</button>
+  </aside>
+
+  <!-- Main grid -->
+  <div>
+    <div class="grid-top">
+      <p class="res-count">Showing <strong id="res-n">0</strong> products</p>
+      <select class="sort-sel" id="sort-sel">
+        <option value="default">Sort: Recommended</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="discount">Highest Discount</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+    <div class="prod-grid" id="prod-grid">
+      <div style="grid-column:1/-1;padding:40px;text-align:center;color:#999">Loading products…</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="index.html" class="footer-logo">Obe<em>Well</em></a>
+      <p class="footer-desc">India's first obesity wellness store. Every product reviewed by our specialist panel of obesity physicians, dietitians, and bariatric experts.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="category.html?cat=nutrition">Nutrition & Protein</a>
+      <a href="category.html?cat=monitoring">Monitoring Devices</a>
+      <a href="category.html?cat=fitness">Fitness Equipment</a>
+      <a href="bundles.html">Bundles & Kits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About ObeWell</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Returns Policy</a>
+      <a href="#">FAQs</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 ObeWell. All rights reserved.</span>
+    <span>🩺 Every product clinically reviewed by obesity specialists</span>
+  </div>
+</footer>
+
+<a href="#" class="wa-btn" title="Chat on WhatsApp">💬</a>
+
+<script src="site.js"></script>
+<script>
+(async function(){
+  const params = new URLSearchParams(location.search);
+  const catParam = (params.get('cat') || '').toLowerCase();
+
+  const products = await loadProducts();
+  let filtered = catParam
+    ? products.filter(p => (p.categorySlug||'').toLowerCase() === catParam)
+    : products;
+
+  // Update title / breadcrumb
+  const catName = filtered.length && filtered[0].categoryLabel
+    ? filtered[0].categoryLabel
+    : (catParam ? catParam.replace(/-/g,' ') : 'All Products');
+
+  document.title = catName + ' — ObeWell';
+  document.getElementById('bc-cat').textContent = catName;
+  document.getElementById('page-title').textContent = catName;
+
+  // Mark active chip
+  document.querySelectorAll('.cat-chip').forEach(c => {
+    c.classList.toggle('on', c.dataset.cat === catParam);
+  });
+  // Mark active catnav
+  document.querySelectorAll('.catnav-link').forEach(a => {
+    const href = a.getAttribute('href') || '';
+    const c = new URLSearchParams(href.split('?')[1] || '').get('cat') || '';
+    a.classList.toggle('active', c === catParam);
+  });
+
+  function render(arr) {
+    document.getElementById('res-n').textContent = arr.length;
+    document.getElementById('prod-grid').innerHTML = arr.length
+      ? arr.map(p => prodCardHTML(p, false)).join('')
+      : '<div style="grid-column:1/-1;padding:40px;text-align:center;color:#999">No products found for this filter.</div>';
+  }
+
+  render(filtered);
+
+  // Sort
+  document.getElementById('sort-sel').addEventListener('change', e => {
+    const val = e.target.value;
+    let arr = [...filtered];
+    if(val === 'price-asc') arr.sort((a,b) => a.price - b.price);
+    else if(val === 'price-desc') arr.sort((a,b) => b.price - a.price);
+    else if(val === 'discount') arr.sort((a,b) => {
+      const da = a.mrp ? (1 - a.price/a.mrp) : 0;
+      const db = b.mrp ? (1 - b.price/b.mrp) : 0;
+      return db - da;
+    });
+    else if(val === 'rating') arr.sort((a,b) => (b.rating||0) - (a.rating||0));
+    render(arr);
+  });
+
+  // Apply filters
+  document.getElementById('apply-btn').addEventListener('click', () => {
+    const minP = Number(document.getElementById('pr-min').value) || 0;
+    const maxP = Number(document.getElementById('pr-max').value) || Infinity;
+    const minR = Number(document.querySelector('input[name=rating]:checked')?.value || 0);
+    const minD = Number(document.querySelector('input[name=disc]:checked')?.value || 0);
+    const arr = filtered.filter(p => {
+      const inPrice = p.price >= minP && p.price <= maxP;
+      const inRating = !minR || (p.rating || 0) >= minR;
+      const disc = p.mrp && p.mrp > p.price ? Math.round((1 - p.price/p.mrp)*100) : 0;
+      const inDisc = disc >= minD;
+      return inPrice && inRating && inDisc;
+    });
+    render(arr);
+  });
+
+  // Search
+  function applySearch() {
+    const q = document.getElementById('search-inp').value.trim().toLowerCase();
+    if(!q) return render(filtered);
+    render(filtered.filter(p => p.name.toLowerCase().includes(q)));
+  }
+  window.applySearch = applySearch;
+  document.getElementById('search-inp').addEventListener('keydown', e => {
+    if(e.key === 'Enter') applySearch();
+  });
+})();
+</script>
+</body>
+</html>

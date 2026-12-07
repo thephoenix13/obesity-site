@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product — ObeWell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header>
+  <div class="hdr-row1">
+    <a href="index.html" class="logo">Obe<em>Well</em></a>
+    <div class="hdr-loc">
+      <span class="hdr-loc-icon">📍</span>
+      <div>
+        <small>Deliver to</small>
+        <strong>Select Location ▾</strong>
+      </div>
+    </div>
+    <div class="hdr-search">
+      <input type="search" placeholder="Search supplements, devices, protein powders…">
+      <button class="hdr-search-btn" onclick="location='category.html'">🔍</button>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn-cart" onclick="location='../cart.html'">
+        🛒 Cart
+        <span class="cart-badge cart-count">0</span>
+      </button>
+      <button class="btn-login">Login</button>
+    </div>
+  </div>
+  <div class="hdr-svc">
+    <div class="hdr-svc-inner">
+      <a href="index.html" class="svc-link">🏠 Home</a>
+      <a href="category.html" class="svc-link">💊 Shop Products</a>
+      <a href="bundles.html" class="svc-link">🎁 Bundles & Kits</a>
+      <a href="../blog.html" class="svc-link">📝 Blog</a>
+      <a href="../about.html" class="svc-link">ℹ️ About</a>
+      <a href="../contact.html" class="svc-link">📞 Contact</a>
+    </div>
+  </div>
+  <div class="hdr-catnav">
+    <div class="hdr-catnav-inner">
+      <a href="category.html?cat=nutrition" class="catnav-link">🥗 Nutrition & Protein</a>
+      <a href="category.html?cat=fibre" class="catnav-link">🌾 Fibre & Satiety</a>
+      <a href="category.html?cat=monitoring" class="catnav-link">📊 Monitoring Devices</a>
+      <a href="category.html?cat=fitness" class="catnav-link">🏋️ Fitness Equipment</a>
+      <a href="category.html?cat=kitchen" class="catnav-link">🍳 Healthy Kitchen</a>
+      <a href="category.html?cat=mindset" class="catnav-link">🧘 Mindset & Sleep</a>
+      <a href="category.html?cat=vitamins" class="catnav-link">💊 Vitamins & Minerals</a>
+      <a href="bundles.html" class="catnav-link">🎁 Bundles</a>
+    </div>
+  </div>
+</header>
+
+<!-- Breadcrumb bar -->
+<div style="background:#fff;border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="bc">
+      <a href="index.html">Home</a>
+      <span class="sep">/</span>
+      <a href="category.html" id="bc-cat-link">Products</a>
+      <span class="sep">/</span>
+      <span id="bc-name">Loading…</span>
+    </div>
+  </div>
+</div>
+
+<!-- Product detail -->
+<div class="pd-wrap" id="pd-wrap">
+  <!-- Gallery -->
+  <div class="pd-gallery">
+    <div class="pd-main">
+      <img id="pd-main-img" src="" alt="Product">
+    </div>
+    <div class="pd-thumbs">
+      <div class="pd-thumb on"><img src="" alt=""></div>
+      <div class="pd-thumb"><img src="" alt=""></div>
+      <div class="pd-thumb"><img src="" alt=""></div>
+    </div>
+  </div>
+
+  <!-- Info panel -->
+  <div class="pd-info">
+    <div class="pd-tag" id="pd-tag">Wellness</div>
+    <h1 id="pd-name">Loading product…</h1>
+
+    <div class="pd-rrow">
+      <div class="pd-stars" id="pd-stars">★ 4.2</div>
+      <span class="pd-revs" id="pd-revs">— ratings</span>
+    </div>
+
+    <div class="pd-pbox">
+      <div class="pd-price" id="pd-price">₹—</div>
+      <div class="pd-mrprow" id="pd-mrprow">
+        <span class="pd-mrp" id="pd-mrp">₹—</span>
+        <span class="pd-off" id="pd-off">—% off</span>
+      </div>
+      <div class="pd-tax">Inclusive of all taxes</div>
+    </div>
+
+    <!-- Offer chips -->
+    <div class="offer-chips">
+      <div class="offer-chip"><span>🏦</span> <div><strong>5% cashback</strong> with HDFC Credit Card</div></div>
+      <div class="offer-chip"><span>🎁</span> <div><strong>Extra 5% off</strong> for new users · USE: OBEWELL15</div></div>
+    </div>
+
+    <!-- Quantity -->
+    <div class="qty-row">
+      <span class="qty-lbl">Quantity</span>
+      <div class="qty-ctrl">
+        <button class="qty-btn" id="qty-minus">−</button>
+        <input class="qty-val" id="qty-val" value="1" readonly>
+        <button class="qty-btn" id="qty-plus">+</button>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cart-row">
+      <button class="btn-addcart" id="btn-addcart">🛒 Add to Cart</button>
+      <button class="btn-wish" id="btn-wish" title="Add to Wishlist">♡</button>
+    </div>
+
+    <!-- Delivery -->
+    <div class="delivery-box">
+      <div class="del-row">
+        <span class="del-icon">🚚</span>
+        <div>
+          <strong>Free delivery</strong> on orders above ₹499
+          <div style="font-size:11px;color:var(--fg3)">Usually ships within 1-2 business days</div>
+        </div>
+      </div>
+      <div class="del-row">
+        <span class="del-icon">↩️</span>
+        <div>
+          <strong>7-day easy returns</strong>
+          <div style="font-size:11px;color:var(--fg3)">Hassle-free returns if not satisfied</div>
+        </div>
+      </div>
+      <div class="del-row">
+        <span class="del-icon">✅</span>
+        <div>
+          <strong>100% genuine product</strong>
+          <div style="font-size:11px;color:var(--fg3)">Clinician reviewed · ObeWell certified</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="prod-tabs" style="margin-top:20px">
+      <div class="tab-nav">
+        <button class="tab-btn on" data-tab="tab-desc">Description</button>
+        <button class="tab-btn" data-tab="tab-benefits">Benefits</button>
+        <button class="tab-btn" data-tab="tab-usage">Usage</button>
+        <button class="tab-btn" data-tab="tab-reviews">Reviews</button>
+      </div>
+      <div class="tab-panel on" id="tab-desc">
+        <p id="tab-desc-body">Loading product details…</p>
+      </div>
+      <div class="tab-panel" id="tab-benefits">
+        <ul id="tab-benefits-body">
+          <li>Clinician reviewed for safe, effective use</li>
+          <li>Supports healthy weight management goals</li>
+          <li>High quality, pharmaceutical-grade ingredients</li>
+          <li>No banned substances or hidden additives</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="tab-usage">
+        <h4>Recommended Dosage</h4>
+        <p>Consult your healthcare provider or dietitian for personalised guidance. General dosage instructions are on the product label.</p>
+        <h4>Important Notes</h4>
+        <ul>
+          <li>Not a substitute for a balanced diet</li>
+          <li>Keep out of reach of children</li>
+          <li>Store in a cool, dry place away from direct sunlight</li>
+          <li>Discontinue use if adverse reactions occur</li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="tab-reviews">
+        <div id="reviews-list">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="border:1px solid var(--border);border-radius:8px;padding:14px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <span style="background:var(--green);color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px">★ 5.0</span>
+                <strong style="font-size:13px">Ravi K.</strong>
+                <span style="font-size:11px;color:var(--fg3)">Verified Purchase</span>
+              </div>
+              <p style="font-size:13px;color:var(--fg2)">Excellent product, exactly what my dietitian recommended. Noticed a difference within 3 weeks.</p>
+            </div>
+            <div style="border:1px solid var(--border);border-radius:8px;padding:14px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                <span style="background:var(--green);color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px">★ 4.0</span>
+                <strong style="font-size:13px">Priya M.</strong>
+                <span style="font-size:11px;color:var(--fg3)">Verified Purchase</span>
+              </div>
+              <p style="font-size:13px;color:var(--fg2)">Good quality, packaging could be better but the product itself is effective and tastes decent.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Related Products -->
+<div class="wrap">
+  <div class="section">
+    <div class="sec-hdr">
+      <h2 class="sec-title">Similar <span>Products</span></h2>
+      <a href="category.html" class="view-all" id="related-view-all">View All →</a>
+    </div>
+    <div class="prod-scroll" id="related-scroll">
+      <div style="color:#999;padding:20px 0;font-size:13px">Loading…</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="index.html" class="footer-logo">Obe<em>Well</em></a>
+      <p class="footer-desc">India's first obesity wellness store. Every product reviewed by our specialist panel of obesity physicians, dietitians, and bariatric experts.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="category.html?cat=nutrition">Nutrition & Protein</a>
+      <a href="category.html?cat=monitoring">Monitoring Devices</a>
+      <a href="category.html?cat=fitness">Fitness Equipment</a>
+      <a href="bundles.html">Bundles & Kits</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="../about.html">About ObeWell</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Track Order</a>
+      <a href="#">Returns Policy</a>
+      <a href="#">FAQs</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2025 ObeWell. All rights reserved.</span>
+    <span>🩺 Every product clinically reviewed by obesity specialists</span>
+  </div>
+</footer>
+
+<a href="#" class="wa-btn" title="Chat on WhatsApp">💬</a>
+
+<script src="site.js"></script>
+<script>
+function safeEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+(async function(){
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const products = await loadProducts();
+  const p = id ? products.find(x => String(x.id) === String(id)) : products[0];
+
+  if(!p){
+    document.getElementById('pd-wrap').innerHTML =
+      '<p style="grid-column:1/-1;padding:60px;text-align:center;color:#999">Product not found. <a href="category.html" style="color:var(--primary)">Browse all products →</a></p>';
+    return;
+  }
+
+  const disc = p.mrp && p.mrp > p.price ? Math.round((1 - p.price / p.mrp) * 100) : 0;
+  const stars = p.rating ? Number(p.rating).toFixed(1) : '4.2';
+  const revs  = p.reviews ? Number(p.reviews).toLocaleString('en-IN') : '128';
+
+  // Page title + breadcrumb
+  document.title = p.name + ' — ObeWell';
+  document.getElementById('bc-name').textContent = p.name;
+  document.getElementById('bc-cat-link').textContent = p.categoryLabel || 'Products';
+  document.getElementById('bc-cat-link').href = 'category.html?cat=' + (p.categorySlug || '');
+
+  // Gallery
+  const mainImg = document.getElementById('pd-main-img');
+  mainImg.src = p.image; mainImg.alt = p.name;
+  document.querySelectorAll('.pd-thumb').forEach(t => {
+    t.querySelector('img').src = p.image;
+    t.querySelector('img').alt = p.name;
+  });
+  document.querySelectorAll('.pd-thumb').forEach((t,i) => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.pd-thumb').forEach(x => x.classList.remove('on'));
+      t.classList.add('on');
+      mainImg.src = t.querySelector('img').src;
+    });
+  });
+
+  // Info
+  document.getElementById('pd-tag').textContent = p.categoryLabel || 'Wellness';
+  document.getElementById('pd-name').textContent = p.name;
+  document.getElementById('pd-stars').innerHTML = '★ ' + stars;
+  document.getElementById('pd-revs').textContent = revs + ' ratings';
+  document.getElementById('pd-price').textContent = '₹' + Number(p.price).toLocaleString('en-IN');
+
+  if(p.mrp && p.mrp > p.price){
+    document.getElementById('pd-mrp').textContent = '₹' + Number(p.mrp).toLocaleString('en-IN');
+    document.getElementById('pd-off').textContent = disc + '% off';
+  } else {
+    document.getElementById('pd-mrprow').style.display = 'none';
+  }
+
+  // Description tab
+  if(p.description){
+    document.getElementById('tab-desc-body').innerHTML = safeEsc(p.description);
+  } else {
+    document.getElementById('tab-desc-body').textContent = 'Product description not available.';
+  }
+
+  // Related products
+  const related = products.filter(x => x.categorySlug === p.categorySlug && x.id !== p.id).slice(0,8);
+  const relatedEl = document.getElementById('related-scroll');
+  relatedEl.innerHTML = related.length
+    ? related.map(r => prodCardHTML(r, true)).join('')
+    : '<div style="color:#999;font-size:13px">No similar products found.</div>';
+  document.getElementById('related-view-all').href = 'category.html?cat=' + (p.categorySlug || '');
+
+  // Qty controls
+  const qtyEl = document.getElementById('qty-val');
+  document.getElementById('qty-minus').onclick = () => {
+    const v = parseInt(qtyEl.value);
+    if(v > 1) qtyEl.value = v - 1;
+  };
+  document.getElementById('qty-plus').onclick = () => {
+    qtyEl.value = parseInt(qtyEl.value) + 1;
+  };
+
+  // Add to cart
+  document.getElementById('btn-addcart').addEventListener('click', () => {
+    const qty = parseInt(qtyEl.value) || 1;
+    addToCart(p.id, qty);
+    const btn = document.getElementById('btn-addcart');
+    btn.innerHTML = '✓ Added to Cart';
+    btn.style.background = 'var(--green)';
+    setTimeout(() => { btn.innerHTML = '🛒 Add to Cart'; btn.style.background = ''; }, 2200);
+  });
+
+  // Wishlist
+  let wished = false;
+  document.getElementById('btn-wish').addEventListener('click', () => {
+    wished = !wished;
+    document.getElementById('btn-wish').textContent = wished ? '❤️' : '♡';
+    document.getElementById('btn-wish').style.borderColor = wished ? 'var(--red)' : '';
+    document.getElementById('btn-wish').style.color = wished ? 'var(--red)' : '';
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('on'));
+      btn.classList.add('on');
+      document.getElementById(btn.dataset.tab).classList.add('on');
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
