@@ -268,7 +268,6 @@ input,select,textarea{font-size:16px}
       <a href="category.html#foods">Foods &amp; Snacks</a>
       <a href="category.html#mindset">Mindset</a>
       <a href="category.html#sleep">Sleep</a>
-      <a href="category.html#digital">Digital</a>
       <a href="bundles.html">Bundles</a>
     </div>
   </nav>
@@ -438,7 +437,6 @@ input,select,textarea{font-size:16px}
     <a href="category.html#activity"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="M5 20l3-7 2 3 2-5 3 9"/><path d="M5 12l3-4h8l3 4"/></svg></span>Activity &amp; Walking</a>
     <a href="category.html#kitchen"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2"/><path d="M18 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 22V15"/></svg></span>Healthy Kitchen</a>
     <a href="category.html#mindset"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11.5A4.5 4.5 0 1 1 18 11.5c0 2.5-1.5 4-2.5 5H9"/><path d="M9 15h9"/><path d="M9 18h4"/></svg></span>Mindset &amp; Behaviour</a>
-    <a href="category.html#digital"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>Digital Services</a>
     <div class="mob-nav-section">More</div>
     <a href="bundles.html"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>Bundles &amp; Kits</a>
     <a href="about.html"><span class="mn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>About ObeWell</a>
@@ -480,7 +478,6 @@ var CAT_META = {
   comfort:    { label: 'Comfort Support',            photo: '1559757148-5c350d0d3c56', desc: 'Products to manage aches, fatigue and other symptoms of obesity.' },
   mindset:    { label: 'Mindset & Behaviour',       photo: '1544367567-0f2fcb009e0b', desc: 'Books, journals and tools to build lasting healthy habits.' },
   lifestyle:  { label: 'Clothing & Lifestyle',      photo: '1571019613454-1cb2f99b2d8b', desc: 'Comfortable, supportive clothing designed for active living.' },
-  digital:    { label: 'Digital & Services',        photo: '1512941937669-90a1b58e7e9c', desc: 'Apps, coaching subscriptions and digital tools for your wellness journey.' },
   medical:    { label: 'Medical Support',           photo: '1576091160399-112ba8d25d1d', desc: 'Accessories and support products for medically-managed obesity treatment.' },
   bundles:    { label: 'Bundles & Kits',            photo: '1540553016-d3caf3cf7e0c', desc: 'Curated product kits for a head-start on your wellness goals.' },
 };
@@ -601,7 +598,7 @@ fetch('products.json')
       var bc = document.getElementById('breadcrumb-cat');
       if (bc) bc.textContent = 'All Categories';
 
-      var catOrder = ['nutrition','fibre','vitamins','monitoring','fitness','activity','kitchen','foods','sleep','comfort','mindset','lifestyle','digital','medical','bundles'];
+      var catOrder = ['nutrition','fibre','vitamins','monitoring','fitness','activity','kitchen','foods','sleep','comfort','mindset','lifestyle','medical','bundles'];
       var grid = document.getElementById('all-cats-grid');
       grid.innerHTML = catOrder.map(function(slug) {
         var m = CAT_META[slug];
